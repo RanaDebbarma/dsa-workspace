@@ -1,10 +1,9 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 153
 
-// time: O(log(n))
-// space: O(1)
-// Elegent version
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(log n), Space: O(1)
 function findMin(nums: number[]): number {
   let l = 0;
   let r = nums.length - 1;
@@ -32,7 +31,7 @@ function findMin(nums: number[]): number {
 // const max = nums[l - 1];
 // console.log(max);
 
-// My soln
+// ────────────────────────────────────────────────────────────────────────────
 // function findMin(nums: number[]): number {
 //   let l = 0;
 //   let r = nums.length - 1;
@@ -54,7 +53,8 @@ function findMin(nums: number[]): number {
 //   return min;
 // };
 
-runTests(findMin, [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof findMin>[] = [
   // Leetcode
   { input: [[3, 4, 5, 1, 2]], output: 1 },
   { input: [[4, 5, 6, 7, 0, 1, 2]], output: 0 },
@@ -67,4 +67,6 @@ runTests(findMin, [
 
   // Edge
   { input: [[4, 5, 1, 2, 3]], output: 1 },
-]);
+];
+
+runTests(findMin, cases);

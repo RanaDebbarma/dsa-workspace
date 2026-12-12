@@ -1,8 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
 // LeetCode 124
-
+// Time: O(n), Space: O(h) (h = tree height)
 function maxPathSum(root: TreeNode | null): number {
   let maxSum = -Infinity;
 
@@ -28,7 +28,7 @@ function maxPathSum(root: TreeNode | null): number {
   }
 }
 
-runTests(maxPathSum, [
+const cases: TestCase<typeof maxPathSum>[] = [
   { input: [createBinaryTree([1, 2, 3])], output: 6 },
   {
     input: [createBinaryTree([-15, 10, 20, null, null, 15, 5, -5])],
@@ -36,4 +36,6 @@ runTests(maxPathSum, [
   },
   { input: [createBinaryTree([1, 2, 3])], output: 6 },
   { input: [createBinaryTree([-10, 9, 20, null, null, 15, 7])], output: 42 },
-]);
+];
+
+runTests(maxPathSum, cases);

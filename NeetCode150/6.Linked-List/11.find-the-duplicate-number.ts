@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 287
-
+// Time: O(n), Space: O(1)
 function findDuplicate(nums: number[]): number {
   let slow = nums[0];
   let fast = nums[0];
@@ -20,10 +20,12 @@ function findDuplicate(nums: number[]): number {
   return slow;
 }
 
-runTests(findDuplicate, [
+const cases: TestCase<typeof findDuplicate>[] = [
   { input: [[1, 2, 3, 2, 2]], output: 2 },
   { input: [[1, 2, 3, 4, 4]], output: 4 },
   { input: [[1, 3, 4, 2, 2]], output: 2 },
   { input: [[3, 1, 3, 4, 2]], output: 3 },
   { input: [[3, 3, 3, 3, 3]], output: 3 },
-]);
+];
+
+runTests(findDuplicate, cases);

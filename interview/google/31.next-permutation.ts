@@ -1,9 +1,7 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 31
-
-// time: o(n)
-// space: o(n)
+// Time: O(n), Space: O(1)
 function nextPermutation(nums: number[]): number[] {
   const n = nums.length;
 
@@ -39,8 +37,8 @@ function nextPermutation(nums: number[]): number[] {
   return nums;
 }
 
-// time: o(n)
-// space: o(1)
+// LeetCode 31
+// Time: O(n), Space: O(1)
 function nextPermutation_OPT(nums: number[]): number[] {
   const n = nums.length;
 

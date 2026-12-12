@@ -1,7 +1,5 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { createLinkedList, ListNode } from "dsa-runner/ds/linked-list.js";
-
-// LeetCode 25
 
 // recursive
 // function reverseKGroup(head: ListNode | null, k: number): ListNode | null {
@@ -32,6 +30,8 @@ import { createLinkedList, ListNode } from "dsa-runner/ds/linked-list.js";
 //   return prev;
 // }
 
+// LeetCode 25
+// Time: O(n), Space: O(1)
 // itterative
 function reverseKGroup(head: ListNode | null, k: number): ListNode | null {
   if (!head || k === 1) return head;
@@ -70,7 +70,7 @@ function reverseKGroup(head: ListNode | null, k: number): ListNode | null {
   }
 }
 
-runTests(reverseKGroup, [
+const cases: TestCase<typeof reverseKGroup>[] = [
   {
     input: [createLinkedList([1, 2, 3, 4, 5, 6]), 3],
     output: createLinkedList([3, 2, 1, 6, 5, 4]),
@@ -83,4 +83,6 @@ runTests(reverseKGroup, [
     input: [createLinkedList([1, 2, 3, 4, 5]), 2],
     output: createLinkedList([2, 1, 4, 3, 5]),
   },
-]);
+];
+
+runTests(reverseKGroup, cases);

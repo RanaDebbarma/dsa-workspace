@@ -1,11 +1,8 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
-// LeetCode 322
-
-// A = amount, C = coins.length
-// time: O(A x C)
-// space: O(A)
 // BFS solution
+// LeetCode 322
+// Time: O(A * C), Space: O(A) (A = amount, C = coins.length)
 function coinChange_BFS(coins: number[], amount: number): number {
   const que = [0];
   const visited = new Set<number>([0]);
@@ -37,10 +34,9 @@ function coinChange_BFS(coins: number[], amount: number): number {
   return -1;
 }
 
-// A = amount, C = coins.length
-// time: O(A x C)
-// space: O(A)
 // Bottom-Up + tabulation
+// LeetCode 322
+// Time: O(A * C), Space: O(A) (A = amount, C = coins.length)
 function coinChange_BUT(coins: number[], amount: number): number {
 
   // amount + 1 acts like infinity

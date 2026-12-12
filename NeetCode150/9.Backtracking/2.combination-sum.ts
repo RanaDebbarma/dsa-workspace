@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 39
-
+// Time: O(2^(t / m)), Space: O(t / m) (t = target, m = min(nums), excluding output)
 function combinationSum(nums: number[], target: number): number[][] {
   const res: number[][] = [];
 
@@ -31,20 +31,18 @@ function combinationSum(nums: number[], target: number): number[][] {
   }
 }
 
-runTests(
-  combinationSum,
-  [
-    { input: [[2, 5, 6, 9], 9], output: [[2, 2, 5], [9]] },
-    {
-      input: [[3, 4, 5], 16],
-      output: [
-        [3, 3, 3, 3, 4],
-        [3, 3, 5, 5],
-        [4, 4, 4, 4],
-        [3, 4, 4, 5],
-      ],
-    },
-    { input: [[3], 5], output: [] },
-  ],
-  { showHint: false },
-);
+const cases: TestCase<typeof combinationSum>[] = [
+  { input: [[2, 5, 6, 9], 9], output: [[2, 2, 5], [9]] },
+  {
+    input: [[3, 4, 5], 16],
+    output: [
+      [3, 3, 3, 3, 4],
+      [3, 3, 5, 5],
+      [4, 4, 4, 4],
+      [3, 4, 4, 5],
+    ],
+  },
+  { input: [[3], 5], output: [] },
+];
+
+runTests(combinationSum, cases, { showHint: false });

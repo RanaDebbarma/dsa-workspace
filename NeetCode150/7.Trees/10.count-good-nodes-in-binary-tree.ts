@@ -1,9 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
 // LeetCode 1448
-
-// o(n) time and o(h) space ----- (optimal soln)
+// Time: O(n), Space: O(h) (h = tree height)
 const solve = function goodNodes(root: TreeNode | null): number {
   let numberOfGoodNodes = 0;
 
@@ -21,21 +20,19 @@ const solve = function goodNodes(root: TreeNode | null): number {
   }
 };
 
-runTests(
-  solve,
-  [
-    {
-      input: [createBinaryTree([3, 1, 4, 3, null, 1, 5])],
-      output: 4,
-    },
-    {
-      input: [createBinaryTree([3, 3, null, 4, 2])],
-      output: 3,
-    },
-    {
-      input: [createBinaryTree([1])],
-      output: 1,
-    },
-  ],
-  { visualizeInput: true },
-);
+const cases: TestCase<typeof solve>[] = [
+  {
+    input: [createBinaryTree([3, 1, 4, 3, null, 1, 5])],
+    output: 4,
+  },
+  {
+    input: [createBinaryTree([3, 3, null, 4, 2])],
+    output: 3,
+  },
+  {
+    input: [createBinaryTree([1])],
+    output: 1,
+  },
+];
+
+runTests(solve, cases, { visualizeInput: true });

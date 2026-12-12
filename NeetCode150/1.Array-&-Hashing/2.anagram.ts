@@ -1,10 +1,15 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 242
+
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n)
+// Space: O(1)
 function isAnagram(s: string, t: string): boolean {
   if (s.length !== t.length) return false;
 
   const count = new Int32Array(26);
-  const OFFSET = 97
+  const OFFSET = 97;
 
   for (let i = 0; i < s.length; i++) {
     const idx = s.codePointAt(i)! - OFFSET;
@@ -19,6 +24,7 @@ function isAnagram(s: string, t: string): boolean {
   return true;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // for unicode
 // function isAnagram(s: string, t: string): boolean {
 //   if (s.length !== t.length) return false;
@@ -37,7 +43,8 @@ function isAnagram(s: string, t: string): boolean {
 //   return true;
 // }
 
-runTests(isAnagram, [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof isAnagram>[] = [
   { input: ["anagram", "nagaram"], output: true },
   { input: ["rat", "car"], output: false },
 
@@ -48,4 +55,6 @@ runTests(isAnagram, [
 
   // edge
   { input: ["aab", "abb"], output: false },
-]);
+];
+
+runTests(isAnagram, cases);

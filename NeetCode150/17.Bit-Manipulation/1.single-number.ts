@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 136
-
+// Time: O(n), Space: O(1)
 function singleNumber(nums: number[]): number {
   let res = 0;
 
@@ -12,10 +12,12 @@ function singleNumber(nums: number[]): number {
   return res;
 }
 
-runTests(singleNumber, [
+const cases: TestCase<typeof singleNumber>[] = [
   { input: [[2, 2, 1]], output: 1 },
   { input: [[4, 1, 2, 1, 2]], output: 4 },
   { input: [[1]], output: 1 },
   { input: [[3, 2, 3]], output: 2 },
   { input: [[7, 6, 6, 7, 8]], output: 8 },
-]);
+];
+
+runTests(singleNumber, cases);

@@ -1,10 +1,9 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 1143
 
 // ────────────────────────────────────────────────────────────────────────────
-// Time: O(2^(n+m))
-// Space: O(n + m)
+// Time: O(2^(n + m)), Space: O(n + m)
 function lowestCommonSubsequence_BF(text1: string, text2: string): number {
   const n = text1.length;
   const m = text2.length;
@@ -24,8 +23,7 @@ function lowestCommonSubsequence_BF(text1: string, text2: string): number {
 
 // ────────────────────────────────────────────────────────────────────────────
 // Top-Down Memoization
-// Time: O(m * n)
-// Space: O(n * m)
+// Time: O(m * n), Space: O(n * m)
 function lowestCommonSubsequence_TDM(text1: string, text2: string): number {
   const n = text1.length;
   const m = text2.length;
@@ -49,8 +47,7 @@ function lowestCommonSubsequence_TDM(text1: string, text2: string): number {
 
 // ────────────────────────────────────────────────────────────────────────────
 // Bottom-up tabulation
-// Time: O(m * n)
-// Space: O(n * m)
+// Time: O(m * n), Space: O(n * m)
 function lowestCommonSubsequence_BUT(text1: string, text2: string): number {
   const n = text1.length;
   const m = text2.length;

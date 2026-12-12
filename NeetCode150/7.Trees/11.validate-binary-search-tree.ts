@@ -1,8 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
 // LeetCode 98
-
+// Time: O(n), Space: O(h) (h = tree height)
 const solve = function isValidBST(root: TreeNode | null): boolean {
   if (!root) return true;
 
@@ -27,7 +27,8 @@ const solve = function isValidBST(root: TreeNode | null): boolean {
   return true;
 };
 
-// inorder approach
+// LeetCode 98
+// Time: O(n), Space: O(h) (h = tree height, iterative inorder)
 function isValidBST(root: TreeNode | null): boolean {
   const stack: TreeNode[] = [];
   let current: TreeNode | null = root;
@@ -53,32 +54,17 @@ function isValidBST(root: TreeNode | null): boolean {
   return true;
 }
 
-runTests(
-  solve,
-  [
-    {
-      input: [createBinaryTree([2, 1, 3])],
-      output: true,
-    },
-    {
-      input: [createBinaryTree([5, 1, 4, null, null, 3, 6])],
-      output: false,
-    },
-  ],
-  { visualizeInput: true },
-);
+const cases: TestCase<typeof solve>[] = [
+  {
+    input: [createBinaryTree([2, 1, 3])],
+    output: true,
+  },
+  {
+    input: [createBinaryTree([5, 1, 4, null, null, 3, 6])],
+    output: false,
+  },
+];
 
-runTests(
-  isValidBST,
-  [
-    {
-      input: [createBinaryTree([2, 1, 3])],
-      output: true,
-    },
-    {
-      input: [createBinaryTree([5, 1, 4, null, null, 3, 6])],
-      output: false,
-    },
-  ],
-  { visualizeInput: true },
-);
+runTests(solve, cases, { visualizeInput: true });
+
+runTests(isValidBST, cases, { visualizeInput: true });

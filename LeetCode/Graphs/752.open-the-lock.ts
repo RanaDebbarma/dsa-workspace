@@ -1,9 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 752
-
-// time: O(n)
-// space: O(n)
+// Time: O(d + 10^4), Space: O(d + 10^4) (d = deadends.length)
 function openLock(deadends: string[], target: string): number {
   const deadendsSet = new Set(deadends);
 
@@ -56,26 +54,24 @@ function openLock(deadends: string[], target: string): number {
   }
 }
 
-runTests(
-  openLock,
-  [
-    { input: [["1111", "0120", "2020", "3333"], "5555"], output: 20 },
-    {
-      input: [
-        ["4443", "4445", "4434", "4454", "4344", "4544", "3444", "5444"],
-        "4444",
-      ],
-      output: -1,
-    },
-    { input: [["0201", "0101", "0102", "1212", "2002"], "0202"], output: 6 },
-    { input: [["8888"], "0009"], output: 1 },
-    {
-      input: [
-        ["8887", "8889", "8878", "8898", "8788", "8988", "7888", "9888"],
-        "8888",
-      ],
-      output: -1,
-    },
-  ],
-  { showStringInput: false },
-);
+const cases: TestCase<typeof openLock>[] = [
+  { input: [["1111", "0120", "2020", "3333"], "5555"], output: 20 },
+  {
+    input: [
+      ["4443", "4445", "4434", "4454", "4344", "4544", "3444", "5444"],
+      "4444",
+    ],
+    output: -1,
+  },
+  { input: [["0201", "0101", "0102", "1212", "2002"], "0202"], output: 6 },
+  { input: [["8888"], "0009"], output: 1 },
+  {
+    input: [
+      ["8887", "8889", "8878", "8898", "8788", "8988", "7888", "9888"],
+      "8888",
+    ],
+    output: -1,
+  },
+];
+
+runTests(openLock, cases, { showStringInput: false });

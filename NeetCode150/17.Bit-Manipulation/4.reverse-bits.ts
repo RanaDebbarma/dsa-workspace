@@ -1,9 +1,7 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 190
-
-// time: O(1) — always processes exactly 32 bits
-// space: O(1) — uses constant extra space
+// Time: O(1), Space: O(1) (always processes exactly 32 bits)
 function reverseBits_1(n: number): number {
   let rev = 0;
 
@@ -19,8 +17,8 @@ function reverseBits_1(n: number): number {
   return rev >>> 0;
 }
 
-// time: O(1) — always processes exactly 32 bits
-// space: O(1) — uses constant extra space
+// LeetCode 190
+// Time: O(1), Space: O(1) (always processes exactly 32 bits)
 function reverseBits_2(n: number): number {
   let rev = 0;
 

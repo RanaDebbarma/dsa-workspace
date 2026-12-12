@@ -1,51 +1,55 @@
-import { runTests } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
+
 // LeetCode 424
 
+// ────────────────────────────────────────────────────────────────────────────
 // BruteForce o(n^2) time and o(n) space
-// const myFunc = function characterReplacement(s: string, k: number): number {
-//   let l = 0;
-//   let r = 1;
-//   let max_length = 0;
+function characterReplacement_BF(s: string, k: number): number {
+  let l = 0;
+  let r = 1;
+  let max_length = 0;
 
-//   while (s.length && r < s.length) {
-//     const current_window = s.substring(l, r + 1);
-//     const max_freq = findMaxFreq(current_window);
-//     const replacements = current_window.length - max_freq;
+  while (s.length && r < s.length) {
+    const current_window = s.substring(l, r + 1);
+    const max_freq = findMaxFreq(current_window);
+    const replacements = current_window.length - max_freq;
 
-//     if (replacements <= k) {
-//       if (max_length < current_window.length)
-//         max_length = current_window.length;
-//       r++;
-//     } else {
-//       l++;
-//       r++;
-//     }
-//   }
+    if (replacements <= k) {
+      if (max_length < current_window.length)
+        max_length = current_window.length;
+      r++;
+    } else {
+      l++;
+      r++;
+    }
+  }
 
-//   return max_length;
+  return max_length;
 
-//   // Helper
-//   function findMaxFreq(s: string) {
-//     const hash = new Int32Array(26);
-//     for (const ch of s) {
-//       hash[ch.charCodeAt(0) - 65]++;
-//     }
+  // Helper
+  function findMaxFreq(s: string) {
+    const hash = new Int32Array(26);
+    for (const ch of s) {
+      hash[ch.charCodeAt(0) - 65]++;
+    }
 
-//     // extract max frequency;
-//     let maxFreq = 0;
-//     for (let i = 0; i < hash.length; i++) {
-//       const freq = hash[i];
-//       if (freq) {
-//         if (maxFreq < freq) maxFreq = freq;
-//       }
-//     }
+    // extract max frequency;
+    let maxFreq = 0;
+    for (let i = 0; i < hash.length; i++) {
+      const freq = hash[i];
+      if (freq) {
+        if (maxFreq < freq) maxFreq = freq;
+      }
+    }
 
-//     return maxFreq;
-//   }
-// };
+    return maxFreq;
+  }
+}
 
-// Optimal solution O(n) time and o(1) space
-const myFunc = function characterReplacement(s: string, k: number): number {
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n), Space: O(1)
+// (fixed array of size 26)
+function characterReplacement_OPT(s: string, k: number): number {
   let l = 0;
   // let max_length = 0;
   let max_freq = 0;
@@ -74,9 +78,10 @@ const myFunc = function characterReplacement(s: string, k: number): number {
 
   return s.length - l;
   // return max_length;
-};
+}
 
-runTests(myFunc, [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof characterReplacement_OPT>[] = [
   // Leetcode
   { input: ["ABAB", 2], output: 4 },
   { input: ["AABABBA", 1], output: 4 },
@@ -86,4 +91,7 @@ runTests(myFunc, [
   { input: ["AAABABB", 1], output: 5 },
 
   // Edge
-]);
+];
+
+runTests(characterReplacement_OPT, cases);
+runCompare([characterReplacement_BF, characterReplacement_OPT], cases);

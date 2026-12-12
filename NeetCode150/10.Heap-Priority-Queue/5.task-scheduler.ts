@@ -1,6 +1,4 @@
-import { runTests } from "dsa-runner";
-
-// LeetCode 621
+import { runTests, type TestCase } from "dsa-runner";
 
 // intuitive approach
 type Task = {
@@ -9,6 +7,8 @@ type Task = {
   readyAt?: number;
 };
 
+// LeetCode 621
+// Time: O(t * (n + 1)), Space: O(t) (t = tasks.length, <= 26 unique tasks)
 function leastInterval(tasks: string[], n: number): number {
   const freqMap = new Map<string, number>();
 
@@ -59,7 +59,9 @@ function leastInterval(tasks: string[], n: number): number {
 //   readyAt?: number;
 // };
 
-// function leastInterval(tasks: string[], n: number): number {
+// // LeetCode 621
+// Time: O(t * (n + 1)), Space: O(t) (t = tasks.length, <= 26 unique tasks)
+function leastInterval(tasks: string[], n: number): number {
 //   const countArr = new Array<number>(26).fill(0);
 
 //   for (const task of tasks) {
@@ -159,10 +161,12 @@ class Heap<T = number> {
   }
 }
 
-runTests(leastInterval, [
+const cases: TestCase<typeof leastInterval>[] = [
   { input: [["X", "X", "Y", "Y"], 2], output: 5 },
   { input: [["A", "A", "A", "B", "C"], 3], output: 9 },
   { input: [["A", "A", "A", "B", "B", "B"], 2], output: 8 },
   { input: [["A", "C", "A", "B", "D", "B"], 1], output: 6 },
   { input: [["A", "A", "A", "B", "B", "B"], 3], output: 10 },
-]);
+];
+
+runTests(leastInterval, cases);

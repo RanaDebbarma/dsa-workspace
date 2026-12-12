@@ -1,14 +1,16 @@
-import { runTests, TestCase } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 150
 
+// Time: O(n)
+// Space: O(n)
 function evalRPN(tokens: string[]): number {
   const stack: number[] = [];
   const operators = new Set(["+", "-", "*", "/"]);
 
   for (const token of tokens) {
     // const num = Number(token);
-    
+
     // if (Number.isNaN(num)) {
     if (operators.has(token)) {
       const right = stack.pop()!;
@@ -35,7 +37,7 @@ function evalRPN(tokens: string[]): number {
   return stack.pop()!;
 }
 
-const inputs: TestCase<typeof evalRPN>[] = [
+const cases: TestCase<typeof evalRPN>[] = [
   { input: [["2", "1", "+", "3", "*"]], output: 9 },
   { input: [["4", "13", "5", "/", "+"]], output: 6 },
   { input: [["1", "2", "+", "3", "*", "4", "-"]], output: 5 },
@@ -49,4 +51,4 @@ const inputs: TestCase<typeof evalRPN>[] = [
   },
 ];
 
-runTests(evalRPN, inputs, true);
+runTests(evalRPN, cases, true);

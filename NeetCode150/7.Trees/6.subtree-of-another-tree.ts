@@ -1,10 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
 // LeetCode 572
-
-// o(n * m) time & o(h) space
-// where [ n = nodes in root, m = nodes in subRoot, h = height ]
+// Time: O(n * m), Space: O(h) (n = nodes in root, m = nodes in subRoot, h = tree height)
 const solve = function isSubtree(
   root: TreeNode | null,
   subRoot: TreeNode | null,
@@ -42,28 +40,26 @@ const solve = function isSubtree(
 //   }
 // };
 
-runTests(
-  solve,
-  [
-    {
-      input: [createBinaryTree([3, 4, 5, 1, 2]), createBinaryTree([4, 1, 2])],
-      output: true,
-    },
-    {
-      input: [
-        createBinaryTree([3, 4, 5, 1, 2, null, null, null, null, 0]),
-        createBinaryTree([4, 1, 2]),
-      ],
-      output: false,
-    },
-    // Edge
-    {
-      input: [
-        createBinaryTree([1, 2, null, 3, null, 4, null]),
-        createBinaryTree([3, 4]),
-      ],
-      output: true,
-    },
-  ],
-  { visualizeInput: true },
-);
+const cases: TestCase<typeof solve>[] = [
+  {
+    input: [createBinaryTree([3, 4, 5, 1, 2]), createBinaryTree([4, 1, 2])],
+    output: true,
+  },
+  {
+    input: [
+      createBinaryTree([3, 4, 5, 1, 2, null, null, null, null, 0]),
+      createBinaryTree([4, 1, 2]),
+    ],
+    output: false,
+  },
+  // Edge
+  {
+    input: [
+      createBinaryTree([1, 2, null, 3, null, 4, null]),
+      createBinaryTree([3, 4]),
+    ],
+    output: true,
+  },
+];
+
+runTests(solve, cases, { visualizeInput: true });

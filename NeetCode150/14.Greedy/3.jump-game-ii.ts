@@ -1,9 +1,7 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 45
-
-// time: O(n)
-// space: O(1)
+// Time: O(n), Space: O(1)
 // Greedy
 function jump(nums: number[]): number {
   const n = nums.length;

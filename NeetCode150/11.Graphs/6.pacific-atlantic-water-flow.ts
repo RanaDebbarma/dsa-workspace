@@ -1,4 +1,4 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 417
 
@@ -66,6 +66,7 @@ import { runTests } from "dsa-runner";
 // }
 
 // iterative version
+// Time: O(m * n), Space: O(m * n)
 function pacificAtlantic(heights: number[][]): number[][] {
   const ROWS = heights.length;
   const COLS = heights[0].length;
@@ -235,56 +236,54 @@ function pacificAtlantic(heights: number[][]): number[][] {
 //   return res;
 // }
 
-runTests(
-  pacificAtlantic,
-  [
-    {
-      input: [
-        [
-          [4, 2, 7, 3, 4],
-          [7, 4, 6, 4, 7],
-          [6, 3, 5, 3, 6],
-        ],
+const cases: TestCase<typeof pacificAtlantic>[] = [
+  {
+    input: [
+      [
+        [4, 2, 7, 3, 4],
+        [7, 4, 6, 4, 7],
+        [6, 3, 5, 3, 6],
       ],
-      output: [
-        [0, 2],
-        [0, 4],
-        [1, 0],
-        [1, 1],
-        [1, 2],
-        [1, 3],
-        [1, 4],
-        [2, 0],
+    ],
+    output: [
+      [0, 2],
+      [0, 4],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [1, 4],
+      [2, 0],
+    ],
+  },
+  {
+    input: [[[1], [1]]],
+    output: [
+      [0, 0],
+      [1, 0],
+    ],
+  },
+  {
+    input: [
+      [
+        [1, 2, 2, 3, 5],
+        [3, 2, 3, 4, 4],
+        [2, 4, 5, 3, 1],
+        [6, 7, 1, 4, 5],
+        [5, 1, 1, 2, 4],
       ],
-    },
-    {
-      input: [[[1], [1]]],
-      output: [
-        [0, 0],
-        [1, 0],
-      ],
-    },
-    {
-      input: [
-        [
-          [1, 2, 2, 3, 5],
-          [3, 2, 3, 4, 4],
-          [2, 4, 5, 3, 1],
-          [6, 7, 1, 4, 5],
-          [5, 1, 1, 2, 4],
-        ],
-      ],
-      output: [
-        [0, 4],
-        [1, 3],
-        [1, 4],
-        [2, 2],
-        [3, 0],
-        [3, 1],
-        [4, 0],
-      ],
-    },
-    { input: [[[1]]], output: [[0, 0]] },
-  ],
-  { showStringInput: false, rawOutput: true },
-);
+    ],
+    output: [
+      [0, 4],
+      [1, 3],
+      [1, 4],
+      [2, 2],
+      [3, 0],
+      [3, 1],
+      [4, 0],
+    ],
+  },
+  { input: [[[1]]], output: [[0, 0]] },
+];
+
+runTests(pacificAtlantic, cases, { showStringInput: false, rawOutput: true });

@@ -1,9 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 71
-
-// time: O(n)
-// space: O(n)
+// Time: O(n), Space: O(n)
 function simplifyPath(path: string): string {
   const len = path.length;
   const simplifiedPath: string[] = [];
@@ -24,18 +22,16 @@ function simplifyPath(path: string): string {
   return `/${simplifiedPath.join("/")}`;
 }
 
-runTests(
-  simplifyPath,
-  [
-    { input: ["/home/"], output: "/home" },
-    { input: ["/home//foo/"], output: "/home/foo" },
-    {
-      input: ["/home/user/Documents/../Pictures"],
-      output: "/home/user/Pictures",
-    },
-    { input: ["/../"], output: "/" },
-    { input: ["/.../a/../b/c/../d/./"], output: "/.../b/d" },
-    { input: ["/a/b/../../.."], output: "/" },
-  ],
-  { showHint: false },
-);
+const cases: TestCase<typeof simplifyPath>[] = [
+  { input: ["/home/"], output: "/home" },
+  { input: ["/home//foo/"], output: "/home/foo" },
+  {
+    input: ["/home/user/Documents/../Pictures"],
+    output: "/home/user/Pictures",
+  },
+  { input: ["/../"], output: "/" },
+  { input: ["/.../a/../b/c/../d/./"], output: "/.../b/d" },
+  { input: ["/a/b/../../.."], output: "/" },
+];
+
+runTests(simplifyPath, cases, { showHint: false });

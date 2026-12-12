@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 22
-
+// Time: O(4^n / sqrt(n)), Space: O(n)
 function generateParentheses(n: number): string[] {
   let strs: string[] = [];
 
@@ -28,11 +28,9 @@ function generateParentheses(n: number): string[] {
   }
 }
 
-runTests(
-  generateParentheses,
-  [
-    { input: [1], output: ["()"] },
-    { input: [3], output: ["((()))", "(()())", "(())()", "()(())", "()()()"] },
-  ],
-  { showHint: false },
-);
+const cases: TestCase<typeof generateParentheses>[] = [
+  { input: [1], output: ["()"] },
+  { input: [3], output: ["((()))", "(()())", "(())()", "()(())", "()()()"] },
+];
+
+runTests(generateParentheses, cases, { showHint: false });

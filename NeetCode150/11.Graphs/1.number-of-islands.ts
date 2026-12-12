@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 200
-
+// Time: O(m * n), Space: O(m * n)
 function numIslands(grid: string[][]): number {
   let islands = 0;
 
@@ -32,31 +32,29 @@ function numIslands(grid: string[][]): number {
   }
 }
 
-runTests(
-  numIslands,
-  [
-    {
-      input: [
-        [
-          ["0", "1", "1", "1", "0"],
-          ["0", "1", "0", "1", "0"],
-          ["1", "1", "0", "0", "0"],
-          ["0", "0", "0", "0", "0"],
-        ],
+const cases: TestCase<typeof numIslands>[] = [
+  {
+    input: [
+      [
+        ["0", "1", "1", "1", "0"],
+        ["0", "1", "0", "1", "0"],
+        ["1", "1", "0", "0", "0"],
+        ["0", "0", "0", "0", "0"],
       ],
-      output: 1,
-    },
-    {
-      input: [
-        [
-          ["1", "1", "0", "0", "1"],
-          ["1", "1", "0", "0", "1"],
-          ["0", "0", "1", "0", "0"],
-          ["0", "0", "0", "1", "1"],
-        ],
+    ],
+    output: 1,
+  },
+  {
+    input: [
+      [
+        ["1", "1", "0", "0", "1"],
+        ["1", "1", "0", "0", "1"],
+        ["0", "0", "1", "0", "0"],
+        ["0", "0", "0", "1", "1"],
       ],
-      output: 4,
-    },
-  ],
-  { showStringInput: false },
-);
+    ],
+    output: 4,
+  },
+];
+
+runTests(numIslands, cases, { showStringInput: false });

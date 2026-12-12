@@ -1,4 +1,4 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 46
 
@@ -35,6 +35,8 @@ import { runTests } from "dsa-runner";
 //   }
 // }
 
+// LeetCode 46
+// Time: O(n * n!), Space: O(n) (excluding output)
 // alternate
 function permute(nums: number[]): number[][] {
   const res: number[][] = [];
@@ -63,28 +65,26 @@ function permute(nums: number[]): number[][] {
   }
 }
 
-runTests(
-  permute,
-  [
-    {
-      input: [[1, 2, 3]],
-      output: [
-        [1, 2, 3],
-        [1, 3, 2],
-        [2, 1, 3],
-        [2, 3, 1],
-        [3, 1, 2],
-        [3, 2, 1],
-      ],
-    },
-    {
-      input: [[0, 1]],
-      output: [
-        [0, 1],
-        [1, 0],
-      ],
-    },
-    { input: [[1]], output: [[1]] },
-  ],
-  { showHint: false },
-);
+const cases: TestCase<typeof permute>[] = [
+  {
+    input: [[1, 2, 3]],
+    output: [
+      [1, 2, 3],
+      [1, 3, 2],
+      [2, 1, 3],
+      [2, 3, 1],
+      [3, 1, 2],
+      [3, 2, 1],
+    ],
+  },
+  {
+    input: [[0, 1]],
+    output: [
+      [0, 1],
+      [1, 0],
+    ],
+  },
+  { input: [[1]], output: [[1]] },
+];
+
+runTests(permute, cases, { showHint: false });

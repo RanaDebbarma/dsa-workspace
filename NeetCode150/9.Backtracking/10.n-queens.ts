@@ -1,4 +1,4 @@
-import { matrixToString, runTests } from "dsa-runner";
+import { matrixToString, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 51
 
@@ -41,6 +41,8 @@ import { matrixToString, runTests } from "dsa-runner";
 //   }
 // }
 
+// LeetCode 51
+// Time: O(n!), Space: O(n^2)
 // using boolean array instead of set
 function solveNQueens(n: number): string[][] {
   const boards: string[][] = [];
@@ -96,17 +98,15 @@ function solveNQueens(n: number): string[][] {
   }
 }
 
-runTests(
-  solveNQueens,
-  [
-    {
-      input: [4],
-      output: [
-        [".Q..", "...Q", "Q...", "..Q."],
-        ["..Q.", "Q...", "...Q", ".Q.."],
-      ],
-    },
-    { input: [1], output: [["Q"]] },
-  ],
-  { showHint: false },
-);
+const cases: TestCase<typeof solveNQueens>[] = [
+  {
+    input: [4],
+    output: [
+      [".Q..", "...Q", "Q...", "..Q."],
+      ["..Q.", "Q...", "...Q", ".Q.."],
+    ],
+  },
+  { input: [1], output: [["Q"]] },
+];
+
+runTests(solveNQueens, cases, { showHint: false });

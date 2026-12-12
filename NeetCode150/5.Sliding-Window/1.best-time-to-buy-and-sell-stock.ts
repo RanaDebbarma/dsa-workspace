@@ -1,8 +1,9 @@
-import { runTests, TestCase } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 121
 
-// const myFunc = function maxProfit(prices: number[]): number {
+// ────────────────────────────────────────────────────────────────────────────
+// function maxProfit_1(prices: number[]): number {
 // let max = 0;
 
 // let buy = 0;
@@ -22,8 +23,9 @@ import { runTests, TestCase } from "dsa-runner";
 // return max;
 // };
 
-// GPT soln
-const myFunc = function maxProfit(prices: number[]): number {
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n), Space: O(1)
+function maxProfit_2(prices: number[]): number {
   let minPrice = Infinity;
   let maxProfit = 0;
 
@@ -35,8 +37,9 @@ const myFunc = function maxProfit(prices: number[]): number {
   return maxProfit;
 };
 
-// my soln
-function maxProfit(prices: number[]): number {
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n), Space: O(1)
+function maxProfit_3(prices: number[]): number {
   let buy = prices[0];
   let max = 0;
 
@@ -48,7 +51,8 @@ function maxProfit(prices: number[]): number {
   return max;
 }
 
-const cases: TestCase<typeof maxProfit>[] = [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof maxProfit_3>[] = [
   // Leetcode
   { input: [[7, 1, 5, 3, 6, 4]], output: 5 },
   { input: [[7, 6, 4, 3, 1]], output: 0 },
@@ -58,4 +62,4 @@ const cases: TestCase<typeof maxProfit>[] = [
   { input: [[10, 8, 7, 5, 2]], output: 0 },
 ];
 
-runTests(maxProfit, cases);
+runTests(maxProfit_3, cases);

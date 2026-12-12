@@ -1,10 +1,9 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 239
 
-// time: O(n)
-// space: O(n) -- O(k) with actual que
 // monotonic decreasing deque
+// Time: O(n), Space: O(n) (O(k) with actual queue)
 function maxSlidingWindow(nums: number[], k: number): number[] {
   const ans: number[] = [];
   const deque: number[] = [];
@@ -29,11 +28,13 @@ function maxSlidingWindow(nums: number[], k: number): number[] {
   return ans;
 }
 
-runTests(maxSlidingWindow, [
+const cases: TestCase<typeof maxSlidingWindow>[] = [
   { input: [[1, 2, 1, 0, 4, 2, 6], 3], output: [2, 2, 4, 4, 6] },
   { input: [[1, 3, -1, -3, 5, 3, 6, 7], 3], output: [3, 3, 5, 5, 6, 7] },
   { input: [[1], 1], output: [1] },
 
   // edge
   { input: [[2, 0, 1, 0], 3], output: [2, 1] },
-]);
+];
+
+runTests(maxSlidingWindow, cases);

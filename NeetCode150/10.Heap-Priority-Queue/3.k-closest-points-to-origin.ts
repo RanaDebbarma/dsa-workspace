@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 973
-
+// Time: O(n + k log n), Space: O(n)
 function kClosest(points: number[][], k: number): number[][] {
   const res = new Array<number[]>(k);
   const distances = new Array(points.length);
@@ -83,7 +83,7 @@ class Heap<T = number> {
   }
 }
 
-runTests(kClosest, [
+const cases: TestCase<typeof kClosest>[] = [
   {
     input: [
       [
@@ -108,4 +108,6 @@ runTests(kClosest, [
       [-2, 4],
     ],
   },
-]);
+];
+
+runTests(kClosest, cases);

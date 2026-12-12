@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 215
-
+// Time: O(n log k), Space: O(k)
 function findKthLargest(nums: number[], k: number): number {
   const minHeap = new MinHeap<number>();
 
@@ -85,9 +85,11 @@ class MinHeap<T = number> {
   }
 }
 
-runTests(findKthLargest, [
+const cases: TestCase<typeof findKthLargest>[] = [
   { input: [[2, 3, 1, 5, 4], 2], output: 4 },
   { input: [[3, 2, 1, 5, 6, 4], 2], output: 5 },
   { input: [[2, 3, 1, 1, 5, 5, 4], 3], output: 4 },
   { input: [[3, 2, 3, 1, 2, 4, 5, 5, 6], 4], output: 4 },
-]);
+];
+
+runTests(findKthLargest, cases);

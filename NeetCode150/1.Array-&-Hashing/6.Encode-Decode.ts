@@ -1,5 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 271
+
+// ────────────────────────────────────────────────────────────────────────────
 // class Solution {
 //   encode(strs: string[]): string {
 //     const encoded = encodeURIComponent(JSON.stringify(strs));
@@ -12,7 +15,10 @@ import { runTests } from "dsa-runner";
 //   }
 // }
 
-// Intended Leetcode solution
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n)
+// Space: O(n)
+// (n = total characters)
 class Solution {
   encode(strs: string[]): string {
     const result: string[] = [];
@@ -80,8 +86,11 @@ function customTest(input: string[]): string[] {
   return sol.decode(sol.encode(input));
 }
 
-runTests(customTest, [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof customTest>[] = [
   { input: [["Hello", "World"]], output: ["Hello", "World"] },
   { input: [["Hello", "World!"]], output: ["Hello", "World!"] },
   { input: [["1Hello", "#$World!"]], output: ["1Hello", "#$World!"] },
-]);
+];
+
+runTests(customTest, cases);

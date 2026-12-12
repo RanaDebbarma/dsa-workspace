@@ -1,65 +1,68 @@
-import { runTests } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 76
 
+// ────────────────────────────────────────────────────────────────────────────
 // o(m + n) time where [m = s.length & n = t.length]
 // o(u) space where [u = unique characters]
-// function minWindow(s: string, t: string): string {
-//   if (t.length > s.length || t === "") return "";
+function minWindow_BF(s: string, t: string): string {
+  if (t.length > s.length || t === "") return "";
 
-//   const need = new Map<string, number>();
-//   const window = new Map<string, number>();
+  const need = new Map<string, number>();
+  const window = new Map<string, number>();
 
-//   for (const ch of t) {
-//     need.set(ch, (need.get(ch) ?? 0) + 1);
-//   }
+  for (const ch of t) {
+    need.set(ch, (need.get(ch) ?? 0) + 1);
+  }
 
-//   let have = 0;
-//   const needCount = need.size;
+  let have = 0;
+  const needCount = need.size;
 
-//   let l = 0;
+  let l = 0;
 
-//   let minStart = 0;
-//   let minLength = Infinity;
+  let minStart = 0;
+  let minLength = Infinity;
 
-//   for (let r = 0; r < s.length; r++) {
-//     const ch = s[r];
+  for (let r = 0; r < s.length; r++) {
+    const ch = s[r];
 
-//     if (need.has(ch)) {
-//       window.set(ch, (window.get(ch) ?? 0) + 1);
+    if (need.has(ch)) {
+      window.set(ch, (window.get(ch) ?? 0) + 1);
 
-//       if (window.get(ch) === need.get(ch)) {
-//         have++;
-//       }
-//     }
+      if (window.get(ch) === need.get(ch)) {
+        have++;
+      }
+    }
 
-//     while (have === needCount) {
-//       const windowLength = r - l + 1;
+    while (have === needCount) {
+      const windowLength = r - l + 1;
 
-//       if (windowLength < minLength) {
-//         minLength = windowLength;
-//         minStart = l;
-//       }
+      if (windowLength < minLength) {
+        minLength = windowLength;
+        minStart = l;
+      }
 
-//       const leftChar = s[l];
+      const leftChar = s[l];
 
-//       if (window.has(leftChar)) {
-//         window.set(leftChar, window.get(leftChar)! - 1);
+      if (window.has(leftChar)) {
+        window.set(leftChar, window.get(leftChar)! - 1);
 
-//         if (window.get(leftChar)! < need.get(leftChar)!) {
-//           have--;
-//         }
-//       }
+        if (window.get(leftChar)! < need.get(leftChar)!) {
+          have--;
+        }
+      }
 
-//       l++;
-//     }
-//   }
+      l++;
+    }
+  }
 
-//   return minLength === Infinity ? "" : s.slice(minStart, minStart + minLength);
-// }
+  return minLength === Infinity ? "" : s.slice(minStart, minStart + minLength);
+}
 
-// o(1) space optmization with constraints
-function minWindow(s: string, t: string): string {
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(m + n), Space: O(1)
+// (m = s.length, n = t.length, fixed ASCII arrays of size 128)
+function minWindow_OPT(s: string, t: string): string {
   if (t.length > s.length) return "";
 
   const need = new Int32Array(128);
@@ -122,9 +125,13 @@ function minWindow(s: string, t: string): string {
   return minLength === Infinity ? "" : s.slice(minStart, minStart + minLength);
 }
 
-runTests(minWindow, [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof minWindow_OPT>[] = [
   { input: ["OUZODYXAZV", "XYZ"], output: "YXAZ" },
   { input: ["xyz", "xyz"], output: "xyz" },
   { input: ["x", "xy"], output: "" },
   { input: ["ADOBECODEBANC", "ABC"], output: "BANC" },
-]);
+];
+
+runTests(minWindow_OPT, cases);
+runCompare([minWindow_BF, minWindow_OPT], cases);

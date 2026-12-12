@@ -1,4 +1,4 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 210
 
@@ -40,6 +40,7 @@ import { runTests } from "dsa-runner";
 // }
 
 // Kahn's Algorithm (BFS)
+// Time: O(V + E), Space: O(V + E)
 function findOrder(numCourses: number, prerequisites: number[][]): number[] {
   // Edge: prerequisite → course
   const graph: number[][] = Array.from({ length: numCourses }, () => []);
@@ -79,35 +80,33 @@ function findOrder(numCourses: number, prerequisites: number[][]): number[] {
   return order.length === numCourses ? order : [];
 }
 
-runTests(
-  findOrder,
-  [
-    { input: [1, []], output: [0] },
-    { input: [2, [[1, 0]]], output: [0, 1] },
-    { input: [3, [[1, 0]]], output: [0, 1, 2] },
-    {
-      input: [
-        3,
-        [
-          [0, 1],
-          [1, 2],
-          [2, 0],
-        ],
+const cases: TestCase<typeof findOrder>[] = [
+  { input: [1, []], output: [0] },
+  { input: [2, [[1, 0]]], output: [0, 1] },
+  { input: [3, [[1, 0]]], output: [0, 1, 2] },
+  {
+    input: [
+      3,
+      [
+        [0, 1],
+        [1, 2],
+        [2, 0],
       ],
-      output: [],
-    },
-    {
-      input: [
-        4,
-        [
-          [1, 0],
-          [2, 0],
-          [3, 1],
-          [3, 2],
-        ],
+    ],
+    output: [],
+  },
+  {
+    input: [
+      4,
+      [
+        [1, 0],
+        [2, 0],
+        [3, 1],
+        [3, 2],
       ],
-      output: [0, 2, 1, 3],
-    },
-  ],
-  { showHint: false, reverseEdges: true },
-);
+    ],
+    output: [0, 2, 1, 3],
+  },
+];
+
+runTests(findOrder, cases, { showHint: false, reverseEdges: true });

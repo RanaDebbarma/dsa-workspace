@@ -1,9 +1,7 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 57
-
-// Time: O(n)
-// Space: O(n)
+// Time: O(n), Space: O(n)
 function insert(intervals: number[][], newInterval: number[]): number[][] {
   const n = intervals.length;
   const result: number[][] = [];

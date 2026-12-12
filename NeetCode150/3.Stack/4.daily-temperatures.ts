@@ -1,29 +1,33 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 739
 
-// Brute Force O(n^2) time and o(1) space
-// function dailyTemperatures(temperatures: number[]): number[] {
-//   const result: number[] = [];
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n^2) time
+// Space: O(1) space
+function dailyTemperatures_1(temperatures: number[]): number[] {
+  const result: number[] = [];
 
-//   for (let i = 0; i < temperatures.length; i++) {
-//     let days = 0;
+  for (let i = 0; i < temperatures.length; i++) {
+    let days = 0;
 
-//     for (let j = i + 1; j < temperatures.length; j++) {
-//       if (temperatures[i] < temperatures[j]) {
-//         days = j - i;
-//         break;
-//       }
-//     }
+    for (let j = i + 1; j < temperatures.length; j++) {
+      if (temperatures[i] < temperatures[j]) {
+        days = j - i;
+        break;
+      }
+    }
 
-//     result.push(days);
-//   }
+    result.push(days);
+  }
 
-//   return result;
-// }
+  return result;
+}
 
+// ────────────────────────────────────────────────────────────────────────────
 // Optimal (monotonic stack)
-function dailyTemperatures(temperatures: number[]): number[] {
+// Time: O(n), Space: O(n)
+function dailyTemperatures_2(temperatures: number[]): number[] {
   const result = new Array<number>(temperatures.length).fill(0);
   const stack: number[] = []; // stores indices
 
@@ -42,7 +46,9 @@ function dailyTemperatures(temperatures: number[]): number[] {
   return result;
 }
 
-function dailyTemperatures2(temperatures: number[]): number[] {
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n), Space: O(n)
+function dailyTemperatures_3(temperatures: number[]): number[] {
   const len = temperatures.length;
   const resut: number[] = new Array(len).fill(0);
   const monoStack: number[] = [];
@@ -62,7 +68,7 @@ function dailyTemperatures2(temperatures: number[]): number[] {
   return resut;
 }
 
-const cases: TestCase<typeof dailyTemperatures>[] = [
+const cases: TestCase<typeof dailyTemperatures_1>[] = [
   // Leetcode
   // {
   //   input: [[73, 74, 75, 71, 69, 72, 76, 73]],
@@ -90,5 +96,8 @@ const cases: TestCase<typeof dailyTemperatures>[] = [
   },
 ];
 
-runTests(dailyTemperatures, cases);
-runCompare([dailyTemperatures, dailyTemperatures2], cases);
+runTests(dailyTemperatures_2, cases);
+runCompare(
+  [dailyTemperatures_1, dailyTemperatures_2, dailyTemperatures_3],
+  cases,
+);

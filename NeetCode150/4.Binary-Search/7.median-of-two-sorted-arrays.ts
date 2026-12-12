@@ -1,7 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 4
 
+// Time: O(log(min(m, n))), Space: O(1)
 function findMedianSortedArrays(nums1: number[], nums2: number[]): number {
   // Always binary search the smaller array.
   if (nums1.length > nums2.length) {
@@ -61,7 +62,7 @@ function findMedianSortedArrays(nums1: number[], nums2: number[]): number {
   throw new Error("Something went wrong");
 }
 
-runTests(findMedianSortedArrays, [
+const cases: TestCase<typeof findMedianSortedArrays>[] = [
   // LeetCode
   { input: [[1, 3], [2]], output: 2 },
   {
@@ -80,4 +81,6 @@ runTests(findMedianSortedArrays, [
     ],
     output: 2.5,
   },
-]);
+];
+
+runTests(findMedianSortedArrays, cases);

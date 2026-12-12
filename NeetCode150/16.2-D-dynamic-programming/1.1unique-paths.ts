@@ -1,12 +1,11 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 import { serializeForDisplay } from "dsa-runner/render/display.js";
 
 // LeetCode 62
 
 // ─────────────────────────────────────────────────────────────────────────────────
 // Top-Down Memo
-// Time: O(m * n)
-// Space: O(m * n)
+// Time: O(m * n), Space: O(m * n)
 function uniquePaths_TDM(m: number, n: number): number {
   const memo = Array.from({ length: m }, () => Array(n).fill(0));
 
@@ -27,8 +26,7 @@ function uniquePaths_TDM(m: number, n: number): number {
 
 // ─────────────────────────────────────────────────────────────────────────────────
 // Bottom-up DP (Tabulation)
-// Time: O(m * n)
-// Space: O(m * n)
+// Time: O(m * n), Space: O(m * n)
 function uniquePaths_BUT(m: number, n: number): number {
   // dp[r][c] = number of unique paths from (r, c) to destination.
   const dp = Array.from({ length: m }, () => Array(n).fill(0));
@@ -57,8 +55,7 @@ function uniquePaths_BUT(m: number, n: number): number {
 
 // ─────────────────────────────────────────────────────────────────────────────────
 // Bottom-up tabulation [with padding]
-// Time: O(m * n)
-// Space: O(m * n)
+// Time: O(m * n), Space: O(m * n)
 function uniquePaths_BUTP(m: number, n: number): number {
   const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
   dp[m - 1][n - 1] = 1;
@@ -76,8 +73,7 @@ function uniquePaths_BUTP(m: number, n: number): number {
 
 // ─────────────────────────────────────────────────────────────────────────────────
 // Bottom-up DP (Space Optimized)
-// Time: O(m * n)
-// Space: O(n)
+// Time: O(m * n), Space: O(n)
 function uniquePaths_SO(m: number, n: number): number {
   // First row: each cell has exactly one path from the starting position.
   const dp = Array(n).fill(1);

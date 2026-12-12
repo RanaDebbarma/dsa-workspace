@@ -1,8 +1,9 @@
-import { runTests } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // Leetcode 875
 
-// const myFunc = function minEatingSpeed(piles: number[], h: number): number {
+// ────────────────────────────────────────────────────────────────────────────
+// function minEatingSpeed(piles: number[], h: number): number {
 //   let l = 1;
 //   let r =  Math.max(...piles);
 //   let minSpeed = r;
@@ -28,8 +29,10 @@ import { runTests } from "dsa-runner";
 //   return minSpeed;
 // };
 
-// Approach 2 (proffesional)
-const myFunc = function minEatingSpeed(piles: number[], h: number): number {
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n log m), Space: O(1)
+// (n = piles.length, m = max(piles))
+function minEatingSpeed_1(piles: number[], h: number): number {
   let l = 1;
   let r = Math.max(...piles);
 
@@ -44,7 +47,7 @@ const myFunc = function minEatingSpeed(piles: number[], h: number): number {
   }
 
   return l;
-};
+}
 
 // helper
 function canEatAll(piles: number[], speed: number, h: number) {
@@ -55,7 +58,10 @@ function canEatAll(piles: number[], speed: number, h: number) {
   return hours <= h;
 }
 
-function minEatingSpeed(piles: number[], h: number): number {
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n log m), Space: O(1)
+// (n = piles.length, m = max(piles))
+function minEatingSpeed_2(piles: number[], h: number): number {
   let low = 1;
   let high = Math.max(...piles);
 
@@ -81,7 +87,8 @@ function minEatingSpeed(piles: number[], h: number): number {
   }
 }
 
-runTests(minEatingSpeed, [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof minEatingSpeed_2>[] = [
   // Leetcode
   { input: [[3, 6, 7, 11], 8], output: 4 },
   { input: [[30, 11, 23, 4, 20], 5], output: 30 },
@@ -90,4 +97,7 @@ runTests(minEatingSpeed, [
   // // Neetcode
   { input: [[1, 4, 3, 2], 9], output: 2 },
   { input: [[25, 10, 23, 4], 4], output: 25 },
-]);
+];
+
+runTests(minEatingSpeed_2, cases);
+runCompare([minEatingSpeed_1, minEatingSpeed_2], cases);

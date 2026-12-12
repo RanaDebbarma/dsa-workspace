@@ -1,5 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 15
+
+// ────────────────────────────────────────────────────────────────────────────
 // function threeSum(nums: number[]): number[][] {
 //   const result: number[][] = [];
 //   nums.sort((a, b) => a - b);
@@ -22,7 +25,10 @@ import { runTests } from "dsa-runner";
 //   return result;
 // }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Optimized
+// Time: O(n^2)
+// Space: O(n)
 function threeSum(nums: number[]): number[][] {
   const result: number[][] = [];
   nums.sort((a, b) => a - b);
@@ -62,7 +68,8 @@ function threeSum(nums: number[]): number[][] {
   return result;
 }
 
-runTests(threeSum, [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof threeSum>[] = [
   {
     input: [[-1, 0, 1, 2, -1, -4]],
     output: [
@@ -82,4 +89,6 @@ runTests(threeSum, [
       [1, 0, -1],
     ],
   },
-]);
+];
+
+runTests(threeSum, cases);

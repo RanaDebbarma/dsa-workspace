@@ -1,10 +1,9 @@
 import { PriorityQueue } from "dsa-runner/ds/heap.js";
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 743
 
-// time: O((V + E) log E)
-// space: O(V + E)
+// Time: O((V + E) log E), Space: O(V + E)
 // Djikstra Algorithm
 function networkDelayTime(times: number[][], n: number, k: number): number {
   // 1-indexed adjacency list: graph[from] -> [to, weight]

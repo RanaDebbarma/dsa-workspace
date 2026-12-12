@@ -1,7 +1,5 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
-
-// LeetCode 543
 
 // o(n^2) time and o(n) space complexity
 // const solve = function diameterOfBinaryTree(root: TreeNode | null): number {
@@ -32,7 +30,8 @@ import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 //   }
 // };
 
-// o(n) time and space complexity
+// LeetCode 543
+// Time: O(n), Space: O(h) (h = tree height, worst case O(n))
 const solve = function diameterOfBinaryTree(root: TreeNode | null): number {
   let diameter = 0;
 
@@ -51,21 +50,19 @@ const solve = function diameterOfBinaryTree(root: TreeNode | null): number {
   }
 };
 
-runTests(
-  solve,
-  [
-    {
-      input: [createBinaryTree([1, null, 2, 3, 4, 5])],
-      output: 3,
-    },
-    {
-      input: [createBinaryTree([1, 2, 3])],
-      output: 2,
-    },
-    {
-      input: [createBinaryTree([])],
-      output: 0,
-    },
-  ],
-  { visualizeInput: true },
-);
+const cases: TestCase<typeof solve>[] = [
+  {
+    input: [createBinaryTree([1, null, 2, 3, 4, 5])],
+    output: 3,
+  },
+  {
+    input: [createBinaryTree([1, 2, 3])],
+    output: 2,
+  },
+  {
+    input: [createBinaryTree([])],
+    output: 0,
+  },
+];
+
+runTests(solve, cases, { visualizeInput: true });

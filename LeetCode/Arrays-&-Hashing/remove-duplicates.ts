@@ -1,5 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 26
+// Time: O(n), Space: O(1)
 function removeDuplicates(nums: number[]): number {
   const n = nums.length;
   let duplicates = 0;
@@ -14,7 +16,7 @@ function removeDuplicates(nums: number[]): number {
   return n - duplicates;
 }
 
-runTests(removeDuplicates, [
+const cases: TestCase<typeof removeDuplicates>[] = [
   { input: [[1, 1, 2]], output: 2 },
   // [1, 2, "_", "_"]
   {
@@ -22,4 +24,6 @@ runTests(removeDuplicates, [
     output: 5,
   },
   // [0, 1, 2, 3, 4, "_", "_", "_"]
-]);
+];
+
+runTests(removeDuplicates, cases);

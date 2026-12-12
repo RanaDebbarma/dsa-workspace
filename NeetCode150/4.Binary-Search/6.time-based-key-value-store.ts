@@ -1,7 +1,9 @@
-import { runClassTests } from "dsa-runner";
+import { runClassTests, type ClassTestCase } from "dsa-runner";
 
 // LeetCode 981
 
+// Time: O(1) set, O(log n) get, Space: O(m)
+// (n = timestamps per key, m = total entries)
 class TimeMap {
   private keyStore: Map<string, [number, string][]>;
 
@@ -50,7 +52,7 @@ class TimeMap {
   }
 }
 
-runClassTests(TimeMap, [
+const cases: ClassTestCase[] = [
   {
     operations: ["TimeMap", "set", "get", "get", "set", "get", "get"],
     args: [
@@ -76,4 +78,6 @@ runClassTests(TimeMap, [
     ],
     expected: [null, null, "happy", "happy", null, "sad"],
   },
-]);
+];
+
+runClassTests(TimeMap, cases);

@@ -1,12 +1,14 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 912
-
+// Time: O(1), Space: O(1) (stub)
 function shortArray(nums: number[]): number[] {
   return [];
 }
 
-runTests(shortArray, [
+const cases: TestCase<typeof shortArray>[] = [
   { input: [[10, 9, 1, 1, 1, 2, 3, 1]], output: [1, 1, 1, 1, 2, 3, 9, 10] },
   { input: [[5, 10, 2, 1, 3]], output: [1, 2, 3, 5, 10] },
-]);
+];
+
+runTests(shortArray, cases);

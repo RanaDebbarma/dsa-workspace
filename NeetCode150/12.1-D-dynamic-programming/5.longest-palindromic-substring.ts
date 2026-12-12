@@ -1,10 +1,8 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
-// LeetCode 5
-
-// time: O(n^3)
-// space: O(n)
 // Brute-Force
+// LeetCode 5
+// Time: O(n^3), Space: O(n)
 function longestPalindrome_BF(s: string): string {
   const n = s.length;
   let res = "";
@@ -30,9 +28,9 @@ function longestPalindrome_BF(s: string): string {
   }
 }
 
-// time: O(n^2)
-// space: O(n^2)
-// Bottom-Up --- Tabulation
+// Bottom-Up — Tabulation
+// LeetCode 5
+// Time: O(n^2), Space: O(n^2)
 function longestPalindrome_BU(s: string): string {
   const n = s.length;
   let res = "";
@@ -64,9 +62,9 @@ function longestPalindrome_BU(s: string): string {
   }
 }
 
-// Time: O(n²)
-// Space: O(1) auxiliary space (excluding the returned string)
 // Expand Around Center
+// LeetCode 5
+// Time: O(n^2), Space: O(1) auxiliary space (excluding the returned string)
 function longestPalindrome_EAC(s: string): string {
   const n = s.length;
   let res = "";

@@ -1,35 +1,39 @@
-import { runTests } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 84
 
-// O(n^2) time and o(1) space ------- BruteForce soln
-// function largestRectangleArea(heights: number[]): number {
-//   let largestRec = 0;
+// ────────────────────────────────────────────────────────────────────────────
+// BruteForce soln
+// O(n^2) time and o(1) space
+function largestRectangleArea_BF(heights: number[]): number {
+  let largestRec = 0;
 
-//   for (let i = 0; i < heights.length; i++) {
-//     let width = 1;
-//     const height = heights[i];
+  for (let i = 0; i < heights.length; i++) {
+    let width = 1;
+    const height = heights[i];
 
-//     let l = i - 1;
-//     let r = i + 1;
-//     while (l >= 0 && heights[l] >= height) {
-//       width++;
-//       l--;
-//     }
-//     while (r < heights.length && heights[r] >= height) {
-//       width++;
-//       r++;
-//     }
+    let l = i - 1;
+    let r = i + 1;
+    while (l >= 0 && heights[l] >= height) {
+      width++;
+      l--;
+    }
+    while (r < heights.length && heights[r] >= height) {
+      width++;
+      r++;
+    }
 
-//     const area = height * width;
-//     if (largestRec < area) largestRec = area;
-//   }
+    const area = height * width;
+    if (largestRec < area) largestRec = area;
+  }
 
-//   return largestRec;
-// }
+  return largestRec;
+}
 
-// O(n) time and space ------- MonotonicStack soln
-function largestRectangleArea(heights: number[]): number {
+// ────────────────────────────────────────────────────────────────────────────
+// MonotonicStack soln
+// Time: O(n), Space: O(n)
+function largestRectangleArea_OPT(heights: number[]): number {
   // Store indices of bars in increasing height order.
   // This lets us find the first smaller bar on the left
   // when we pop an index from the stack.
@@ -73,7 +77,8 @@ function largestRectangleArea(heights: number[]): number {
   return maxArea;
 }
 
-runTests(largestRectangleArea, [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof largestRectangleArea_OPT>[] = [
   // NeetCode
   { input: [[7, 1, 7, 2, 2, 4]], output: 8 },
   { input: [[1, 3, 7]], output: 7 },
@@ -81,4 +86,7 @@ runTests(largestRectangleArea, [
   // LeetCode
   { input: [[2, 1, 5, 6, 2, 3]], output: 10 },
   { input: [[2, 4]], output: 4 },
-]);
+];
+
+runTests(largestRectangleArea_OPT, cases);
+runCompare([largestRectangleArea_BF, largestRectangleArea_OPT], cases);

@@ -1,8 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { createLinkedList, ListNode } from "dsa-runner/ds/linked-list.js";
 
 // LeetCode 21
-
+// Time: O(n + m), Space: O(1)
 function mergeTwoLists(
   list1: ListNode | null,
   list2: ListNode | null,
@@ -32,25 +32,23 @@ function mergeTwoLists(
   // ---------------------- Approach 1 ------------------
 }
 
-runTests(
-  mergeTwoLists,
-  [
-    {
-      input: [createLinkedList([1, 2, 4]), createLinkedList([1, 3, 4])],
-      output: createLinkedList([1, 1, 2, 3, 4, 4]),
-    },
-    {
-      input: [createLinkedList([]), createLinkedList([])],
-      output: createLinkedList([]),
-    },
-    {
-      input: [createLinkedList([]), createLinkedList([0])],
-      output: createLinkedList([0]),
-    },
-    {
-      input: [createLinkedList([0]), createLinkedList([0])],
-      output: createLinkedList([0, 0]),
-    },
-  ],
-  true,
-);
+const cases: TestCase<typeof mergeTwoLists>[] = [
+  {
+    input: [createLinkedList([1, 2, 4]), createLinkedList([1, 3, 4])],
+    output: createLinkedList([1, 1, 2, 3, 4, 4]),
+  },
+  {
+    input: [createLinkedList([]), createLinkedList([])],
+    output: createLinkedList([]),
+  },
+  {
+    input: [createLinkedList([]), createLinkedList([0])],
+    output: createLinkedList([0]),
+  },
+  {
+    input: [createLinkedList([0]), createLinkedList([0])],
+    output: createLinkedList([0, 0]),
+  },
+];
+
+runTests(mergeTwoLists, cases, true);

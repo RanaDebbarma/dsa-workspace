@@ -1,11 +1,9 @@
 import { MinPriorityQueue } from "dsa-runner/ds/heap.js";
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 import { stressCases } from "dsa-runner/utils/gen.js";
 
 // LeetCode 1851
-
-// Time: O(n * m)
-// Space: O(n + m)
+// Time: O(n log n + n * m), Space: O(n + m)
 function minInterval_BF(intervals: number[][], queries: number[]): number[] {
   const n = intervals.length;
   const m = queries.length;
@@ -36,8 +34,8 @@ function minInterval_BF(intervals: number[][], queries: number[]): number[] {
   return result;
 }
 
-// Time: O(n log n + m log m)
-// Space: O(n + m)
+// LeetCode 1851
+// Time: O(n log n + m log m), Space: O(n + m)
 function minInterval_OPT(intervals: number[][], queries: number[]): number[] {
   const n = intervals.length;
   const m = queries.length;

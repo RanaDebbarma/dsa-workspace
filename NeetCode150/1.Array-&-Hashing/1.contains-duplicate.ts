@@ -1,5 +1,9 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 217
+
+// Time: O(n)
+// Space: O(n)
 function containsDuplicate(nums: number[]): boolean {
   const seen = new Set<number>();
 
@@ -10,8 +14,10 @@ function containsDuplicate(nums: number[]): boolean {
   return false;
 }
 
-runTests(containsDuplicate, [
+const cases: TestCase<typeof containsDuplicate>[] = [
   { input: [[1, 2, 3, 1]], output: true },
   { input: [[1, 2, 3, 4]], output: false },
   { input: [[1, 1, 1, 3, 3, 4, 3, 2, 4, 2]], output: true },
-]);
+];
+
+runTests(containsDuplicate, cases);

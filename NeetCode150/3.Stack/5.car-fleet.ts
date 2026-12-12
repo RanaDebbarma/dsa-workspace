@@ -1,7 +1,37 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 853
 
+// ────────────────────────────────────────────────────────────────────────────
+// same but different
+/*
+function carFleet(target: number, position: number[], speed: number[]): number {
+  const cars: [number, number][] = [];
+
+  for (let i = 0; i < position.length; i++) {
+    cars.push([position[i], speed[i]]);
+  }
+
+  cars.sort((a, b) => b[0] - a[0]);
+
+  let fleets = 0;
+  let fleetTime = 0;
+
+  for (const [pos, spd] of cars) {
+    const time = (target - pos) / spd;
+
+    if (time > fleetTime) {
+      fleetTime = time;
+      fleets++;
+    }
+  }
+
+  return fleets;
+}
+*/
+
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n log n), Space: O(n)
 function carFleet(target: number, position: number[], speed: number[]): number {
   // Store each car as [position, time needed to reach the target].
   const cars = position
@@ -32,34 +62,8 @@ function carFleet(target: number, position: number[], speed: number[]): number {
   return fleets;
 }
 
-// same but different
-/*
-function carFleet(target: number, position: number[], speed: number[]): number {
-  const cars: [number, number][] = [];
-
-  for (let i = 0; i < position.length; i++) {
-    cars.push([position[i], speed[i]]);
-  }
-
-  cars.sort((a, b) => b[0] - a[0]);
-
-  let fleets = 0;
-  let fleetTime = 0;
-
-  for (const [pos, spd] of cars) {
-    const time = (target - pos) / spd;
-
-    if (time > fleetTime) {
-      fleetTime = time;
-      fleets++;
-    }
-  }
-
-  return fleets;
-}
-*/
-
-runTests(carFleet, [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof carFleet>[] = [
   { input: [12, [10, 8, 0, 5, 3], [2, 4, 1, 1, 3]], output: 3 },
   { input: [10, [3], [3]], output: 1 },
   { input: [100, [0, 2, 4], [4, 2, 1]], output: 1 },
@@ -68,4 +72,6 @@ runTests(carFleet, [
 
   // edge
   { input: [10, [0, 5, 8], [10, 1, 2]], output: 2 },
-]);
+];
+
+runTests(carFleet, cases);

@@ -1,8 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { createLinkedList, ListNode } from "dsa-runner/ds/linked-list.js";
 
 // LeetCode 2
-
+// Time: O(max(n, m)), Space: O(max(n, m))
 const solve = function addTwoNumbers(
   l1: ListNode | null,
   l2: ListNode | null,
@@ -28,7 +28,7 @@ const solve = function addTwoNumbers(
   return dummy.next;
 };
 
-runTests(solve, [
+const cases: TestCase<typeof solve>[] = [
   {
     input: [createLinkedList([2, 4, 3]), createLinkedList([5, 6, 4])],
     output: createLinkedList([7, 0, 8]),
@@ -48,4 +48,6 @@ runTests(solve, [
     ],
     output: createLinkedList([8, 9, 9, 9, 0, 0, 0, 1]),
   },
-]);
+];
+
+runTests(solve, cases);

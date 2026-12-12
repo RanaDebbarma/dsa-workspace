@@ -1,12 +1,12 @@
-import { runClassTests } from "dsa-runner";
-
-// LeetCode 211
+import { runClassTests, type ClassTestCase } from "dsa-runner";
 
 class TrieNode {
   children = new Array(26);
   isWord = false;
 }
 
+// LeetCode 211
+// Time: O(m) for addWord, O(26^m) worst-case for search, Space: O(t) (m = word length, t = total Trie nodes)
 class WordDictionary {
   root: TrieNode;
 
@@ -58,7 +58,7 @@ class WordDictionary {
   }
 }
 
-runClassTests(WordDictionary, [
+const cases: ClassTestCase[] = [
   {
     operations: [
       "WordDictionary",
@@ -73,4 +73,6 @@ runClassTests(WordDictionary, [
     args: [[], ["day"], ["bay"], ["may"], ["say"], ["day"], [".ay"], ["b.."]],
     expected: [null, null, null, null, false, true, true, true],
   },
-]);
+];
+
+runClassTests(WordDictionary, cases);

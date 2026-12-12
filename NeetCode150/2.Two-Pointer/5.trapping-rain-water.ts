@@ -1,9 +1,35 @@
-import { runTests } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
-// Leetcode 42
+// LeetCode 42
 
-// O(n) time and o(1) space // Optimal solution
-const myFunc = function trap(height: number[]): number {
+// ────────────────────────────────────────────────────────────────────────────
+// O(n) time and space both
+function trap_BF(height: number[]): number {
+  let totalWater = 0;
+  const maxPrefix: number[] = [];
+
+  let prefix = 0;
+  for (const h of height) {
+    prefix = Math.max(prefix, h);
+    maxPrefix.push(prefix);
+  }
+
+  let suffix = 0;
+  for (let i = height.length - 1; i >= 0; i--) {
+    suffix = Math.max(suffix, height[i]);
+    maxPrefix[i] = Math.min(maxPrefix[i], suffix);
+
+    totalWater += maxPrefix[i] - height[i];
+  }
+
+  return totalWater;
+}
+
+// ────────────────────────────────────────────────────────────────────────────
+// Optimal solution
+// Time: O(n)
+// Space: O(1)
+function trap_OPT(height: number[]): number {
   let totalWater = 0;
 
   let l = 0;
@@ -26,35 +52,17 @@ const myFunc = function trap(height: number[]): number {
   }
 
   return totalWater;
-};
+}
 
-// O(n) time and space both
-// const myFunc = function trap(height: number[]): number {
-//   let totalWater = 0;
-//   const maxPrefix: number[] = [];
-
-//   let prefix = 0;
-//   for (const h of height) {
-//     prefix = Math.max(prefix, h);
-//     maxPrefix.push(prefix);
-//   }
-
-//   let suffix = 0;
-//   for (let i = height.length - 1; i >= 0; i--) {
-//     suffix = Math.max(suffix, height[i]);
-//     maxPrefix[i] = Math.min(maxPrefix[i], suffix);
-
-//     totalWater += maxPrefix[i] - height[i]
-//   }
-
-//   return totalWater;
-// };
-
-runTests(myFunc, [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof trap_OPT>[] = [
   // Leetcode
   { input: [[0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]], output: 6 },
   { input: [[4, 2, 0, 3, 2, 5]], output: 9 },
 
   // Neetcode
   { input: [[0, 2, 0, 3, 1, 0, 1, 3, 2, 1]], output: 9 },
-]);
+];
+
+runTests(trap_OPT, cases);
+runCompare([trap_BF, trap_OPT], cases);

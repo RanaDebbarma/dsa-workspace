@@ -1,6 +1,4 @@
-import { runClassTests } from "dsa-runner";
-
-// LeetCode 355
+import { runClassTests, type ClassTestCase } from "dsa-runner";
 
 type Post = { postId: number; time: number };
 type UserProfile = {
@@ -9,6 +7,8 @@ type UserProfile = {
   posts: Post[];
 };
 
+// LeetCode 355
+// Time: O(1) postTweet/follow/unfollow, O(f log f) getNewsFeed (f = followees), Space: O(u + p + e)
 class Twitter {
   users = new Map<number, UserProfile>();
   globalTime: number = 0;
@@ -142,7 +142,7 @@ class Heap<T = number> {
   }
 }
 
-runClassTests(Twitter, [
+const cases: ClassTestCase[] = [
   {
     operations: [
       "Twitter",
@@ -173,4 +173,6 @@ runClassTests(Twitter, [
     args: [[], [1, 5], [1], [1, 2], [2, 6], [1], [1, 2], [1]],
     expected: [null, null, [5], null, null, [6, 5], null, [5]],
   },
-]);
+];
+
+runClassTests(Twitter, cases);

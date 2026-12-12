@@ -1,9 +1,10 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
 // LeetCode 337
 
-// function rob(root: TreeNode | null): number {
+// // Time: O(n), Space: O(h) (h = tree height)
+function rob(root: TreeNode | null): number {
 //   if (!root) return 0;
 
 //   const res = dfs(root);
@@ -24,6 +25,7 @@ import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 //   }
 // }
 
+// Time: O(n), Space: O(h) (h = tree height)
 function rob(root: TreeNode | null): number {
   // Define a clear return type for our helper
   type Result = { rob: number; skip: number };
@@ -49,7 +51,9 @@ function rob(root: TreeNode | null): number {
   return Math.max(result.rob, result.skip);
 }
 
-runTests(rob, [
+const cases: TestCase<typeof rob>[] = [
   { input: [createBinaryTree([3, 2, 3, null, 3, null, 1])], output: 7 },
   { input: [createBinaryTree([3, 4, 5, 1, 3, null, 1])], output: 9 },
-]);
+];
+
+runTests(rob, cases);

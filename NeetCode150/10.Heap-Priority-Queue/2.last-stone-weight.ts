@@ -1,6 +1,4 @@
-import { runTests } from "dsa-runner";
-
-// LeetCode 1046
+import { runTests, type TestCase } from "dsa-runner";
 
 class Heap<T = number> {
   private h: T[] = [];
@@ -64,6 +62,8 @@ class Heap<T = number> {
   }
 }
 
+// LeetCode 1046
+// Time: O(n log n), Space: O(n)
 function lastStoneWeight(stones: number[]): number {
   const maxHeap = new Heap(stones, (a, b) => b - a);
 
@@ -79,10 +79,12 @@ function lastStoneWeight(stones: number[]): number {
   return maxHeap.peek() ?? 0;
 }
 
-runTests(lastStoneWeight, [
+const cases: TestCase<typeof lastStoneWeight>[] = [
   { input: [[2, 7, 4, 1, 8, 1]], output: 1 },
   { input: [[2, 3, 6, 2, 4]], output: 1 },
   { input: [[1, 2]], output: 1 },
   { input: [[2, 2]], output: 0 },
   { input: [[1]], output: 1 },
-]);
+];
+
+runTests(lastStoneWeight, cases);

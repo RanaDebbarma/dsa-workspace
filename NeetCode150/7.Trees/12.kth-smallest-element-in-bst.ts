@@ -1,7 +1,5 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
-
-// LeetCode 230
 
 // o(n) time and o(h + k) space --------- Reccursive
 // function kthSmallest(root: TreeNode | null, k: number): number {
@@ -19,7 +17,8 @@ import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 //   }
 // }
 
-// o(h + k) time and o(h) space ------ iterative
+// LeetCode 230
+// Time: O(h + k), Space: O(h) (h = tree height, iterative)
 function kthSmallest(root: TreeNode | null, k: number): number {
   const stack: TreeNode[] = [];
   let curr = root;
@@ -40,7 +39,7 @@ function kthSmallest(root: TreeNode | null, k: number): number {
   return -1;
 }
 
-runTests(kthSmallest, [
+const cases: TestCase<typeof kthSmallest>[] = [
   // NeetCode
   { input: [createBinaryTree([2, 1, 3]), 1], output: 1 },
   { input: [createBinaryTree([4, 3, 5, 2, null]), 4], output: 5 },
@@ -48,4 +47,6 @@ runTests(kthSmallest, [
   // LeetCode
   { input: [createBinaryTree([3, 1, 4, null, 2]), 1], output: 1 },
   { input: [createBinaryTree([5, 3, 6, 2, 4, null, null, 1]), 3], output: 3 },
-]);
+];
+
+runTests(kthSmallest, cases);

@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 131
-
+// Time: O(n * 2^n), Space: O(n)
 function partition(s: string): string[][] {
   const partitions: string[][] = [];
 
@@ -43,17 +43,15 @@ function partition(s: string): string[][] {
   }
 }
 
-runTests(
-  partition,
-  [
-    {
-      input: ["aab"],
-      output: [
-        ["a", "a", "b"],
-        ["aa", "b"],
-      ],
-    },
-    { input: ["a"], output: [["a"]] },
-  ],
-  { showHint: false },
-);
+const cases: TestCase<typeof partition>[] = [
+  {
+    input: ["aab"],
+    output: [
+      ["a", "a", "b"],
+      ["aa", "b"],
+    ],
+  },
+  { input: ["a"], output: [["a"]] },
+];
+
+runTests(partition, cases, { showHint: false });

@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 695
-
+// Time: O(m * n), Space: O(m * n)
 function maxAreaOfIsland(grid: number[][]): number {
   let maxArea = 0;
 
@@ -34,36 +34,34 @@ function maxAreaOfIsland(grid: number[][]): number {
   }
 }
 
-runTests(
-  maxAreaOfIsland,
-  [
-    {
-      input: [
-        [
-          [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
-          [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0],
-          [0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-          [0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0],
-          [0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0],
-          [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
-          [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0],
-          [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-        ],
+const cases: TestCase<typeof maxAreaOfIsland>[] = [
+  {
+    input: [
+      [
+        [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0],
+        [0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0],
+        [0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
       ],
-      output: 6,
-    },
-    { input: [[[0, 0, 0, 0, 0, 0, 0, 0]]], output: 0 },
-    {
-      input: [
-        [
-          [0, 1, 1, 0, 1],
-          [1, 0, 1, 0, 1],
-          [0, 1, 1, 0, 1],
-          [0, 1, 0, 0, 1],
-        ],
+    ],
+    output: 6,
+  },
+  { input: [[[0, 0, 0, 0, 0, 0, 0, 0]]], output: 0 },
+  {
+    input: [
+      [
+        [0, 1, 1, 0, 1],
+        [1, 0, 1, 0, 1],
+        [0, 1, 1, 0, 1],
+        [0, 1, 0, 0, 1],
       ],
-      output: 6,
-    },
-  ],
-  { showStringInput: false },
-);
+    ],
+    output: 6,
+  },
+];
+
+runTests(maxAreaOfIsland, cases, { showStringInput: false });

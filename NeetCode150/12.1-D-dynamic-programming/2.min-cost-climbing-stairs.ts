@@ -1,6 +1,4 @@
-import { runTests } from "dsa-runner";
-
-// LeetCode 746
+import { runTests, type TestCase } from "dsa-runner";
 
 // O(n) time & O(n) space complexity ---- Top-Down + Memoization
 // function minCostClimbingStairs(cost: number[]): number {
@@ -38,7 +36,9 @@ import { runTests } from "dsa-runner";
 //   return climbCost[n];
 // }
 
-// O(n) time & O(1) space complexity ---- Bottom-up + tabulation + space optimization
+// Bottom-up + tabulation + space optimization
+// LeetCode 746
+// Time: O(n), Space: O(1)
 function minCostClimbingStairs(cost: number[]): number {
   const n = cost.length;
 
@@ -61,7 +61,9 @@ function minCostClimbingStairs(cost: number[]): number {
   return prev1;
 }
 
-runTests(minCostClimbingStairs, [
+const cases: TestCase<typeof minCostClimbingStairs>[] = [
   { input: [[10, 15, 20]], output: 15 },
   { input: [[1, 100, 1, 1, 1, 100, 1, 1, 100, 1]], output: 6 },
-]);
+];
+
+runTests(minCostClimbingStairs, cases);

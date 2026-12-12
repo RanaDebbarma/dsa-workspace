@@ -1,5 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 122
+// Time: O(n), Space: O(1)
 function maxProfit(prices: number[]): number {
   let totalProfit = 0;
 
@@ -12,8 +14,10 @@ function maxProfit(prices: number[]): number {
   return totalProfit;
 }
 
-runTests(maxProfit, [
+const cases: TestCase<typeof maxProfit>[] = [
   { input: [[7, 1, 5, 3, 6, 4]], output: 7 },
   { input: [[1, 2, 3, 4, 5]], output: 4 },
   { input: [[7, 6, 4, 3, 1]], output: 0 },
-]);
+];
+
+runTests(maxProfit, cases);

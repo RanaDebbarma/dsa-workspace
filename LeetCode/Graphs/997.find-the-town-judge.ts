@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 997
-
+// Time: O(n + t), Space: O(n) (t = trust.length)
 function findJudge(n: number, trust: number[][]): number {
   // Track net score: in-degree minus out-degree for each person
   const trustScores = new Array(n + 1).fill(0);
@@ -20,54 +20,52 @@ function findJudge(n: number, trust: number[][]): number {
   return -1;
 }
 
-runTests(
-  findJudge,
-  [
-    {
-      input: [
-        4,
-        [
-          [1, 3],
-          [4, 3],
-          [2, 3],
-        ],
+const cases: TestCase<typeof findJudge>[] = [
+  {
+    input: [
+      4,
+      [
+        [1, 3],
+        [4, 3],
+        [2, 3],
       ],
-      output: 3,
-    },
-    {
-      input: [
-        3,
-        [
-          [1, 3],
-          [2, 3],
-          [3, 1],
-          [3, 2],
-        ],
+    ],
+    output: 3,
+  },
+  {
+    input: [
+      3,
+      [
+        [1, 3],
+        [2, 3],
+        [3, 1],
+        [3, 2],
       ],
-      output: -1,
-    },
-    { input: [2, [[1, 2]]], output: 2 },
-    {
-      input: [
-        3,
-        [
-          [1, 3],
-          [2, 3],
-        ],
+    ],
+    output: -1,
+  },
+  { input: [2, [[1, 2]]], output: 2 },
+  {
+    input: [
+      3,
+      [
+        [1, 3],
+        [2, 3],
       ],
-      output: 3,
-    },
-    {
-      input: [
-        3,
-        [
-          [1, 3],
-          [2, 3],
-          [3, 1],
-        ],
+    ],
+    output: 3,
+  },
+  {
+    input: [
+      3,
+      [
+        [1, 3],
+        [2, 3],
+        [3, 1],
       ],
-      output: -1,
-    },
-  ],
-  { isDirected: true },
-);
+    ],
+    output: -1,
+  },
+];
+
+runTests(findJudge, cases, { isDirected: true });

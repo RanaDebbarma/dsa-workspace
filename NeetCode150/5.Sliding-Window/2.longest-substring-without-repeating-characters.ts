@@ -1,8 +1,9 @@
-import { runTests } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // Leetcode 3
 
-// const myFunc = function lengthOfLongestSubstring(s: string): number {
+// ────────────────────────────────────────────────────────────────────────────
+// function lengthOfLongestSubstring(s: string): number {
 //   let longestLength = 0;
 //   const seen = new Map<string, number>();
 
@@ -20,8 +21,10 @@ import { runTests } from "dsa-runner";
 //   return longestLength;
 // };
 
-// Ultra Optimized
-const myFunc = function lengthOfLongestSubstring(s: string): number {
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n), Space: O(1)
+// (fixed ASCII array of size 128)
+function lengthOfLongestSubstring_OPT(s: string): number {
   // Array to store the last seen index + 1 of ASCII characters.
   // Initialize with 0 (which means the character hasn't been seen yet).
   const charIndexMap = new Int32Array(128);
@@ -44,32 +47,36 @@ const myFunc = function lengthOfLongestSubstring(s: string): number {
   }
 
   return maxLength;
-};
+}
 
+// ────────────────────────────────────────────────────────────────────────────
 // General solun
-// const myFunc = function lengthOfLongestSubstring(s: string): number {
-//   const seen = new Map<string, number>();
+function lengthOfLongestSubstring_G(s: string): number {
+  const seen = new Map<string, number>();
 
-//   let maxLength = 0;
-//   let l = 0;
-//   let r = 0;
+  let maxLength = 0;
+  let l = 0;
+  let r = 0;
 
-//   for (const ch of s) {
-//     const lastSeen = seen.get(ch);
+  for (const ch of s) {
+    const lastSeen = seen.get(ch);
 
-//     if (lastSeen !== undefined) {
-//       l = Math.max(l, lastSeen);
-//     }
+    if (lastSeen !== undefined) {
+      l = Math.max(l, lastSeen);
+    }
 
-//     seen.set(ch, r + 1);
-//     maxLength = Math.max(maxLength, r - l + 1);
-//     r++;
-//   }
+    seen.set(ch, r + 1);
+    maxLength = Math.max(maxLength, r - l + 1);
+    r++;
+  }
 
-//   return maxLength;
-// };
+  return maxLength;
+}
 
-function lengthOfLongestSubstring(s: string): number {
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n), Space: O(1)
+// (fixed ASCII array of size 128)
+function lengthOfLongestSubstring_OPT2(s: string): number {
   const n = s.length;
   const lastSeen = new Int32Array(128).fill(-1);
   let maxLen = 0;
@@ -78,7 +85,7 @@ function lengthOfLongestSubstring(s: string): number {
   for (let end = 0; end < n; end++) {
     const code = s.charCodeAt(end);
 
-    // Jump start directly past the previous occurrence 
+    // Jump start directly past the previous occurrence
     // if it's inside the current window
     if (lastSeen[code] >= start) {
       start = lastSeen[code] + 1;
@@ -91,7 +98,7 @@ function lengthOfLongestSubstring(s: string): number {
   return maxLen;
 }
 
-runTests(lengthOfLongestSubstring, [
+const cases: TestCase<typeof lengthOfLongestSubstring_OPT>[] = [
   // Leetcode
   { input: ["abcabcbb"], output: 3 }, // "abc" or "bca" or "cab"
   { input: ["bbbbb"], output: 1 }, // "b"
@@ -104,4 +111,7 @@ runTests(lengthOfLongestSubstring, [
   // Edge
   { input: ["dvdf"], output: 3 },
   { input: ["abcaef"], output: 5 },
-]);
+];
+
+runTests(lengthOfLongestSubstring_OPT2, cases);
+runCompare([lengthOfLongestSubstring_G, lengthOfLongestSubstring_OPT2], cases);

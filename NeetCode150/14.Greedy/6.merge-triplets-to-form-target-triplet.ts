@@ -1,9 +1,7 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 1899
-
-// time: O(2^n)
-// space: O(n)
+// Time: O(2^n), Space: O(n)
 // Brute-Force (Back-Tracking)
 function mergeTriplets_BF(triplets: number[][], target: number[]): boolean {
   const n = triplets.length;
@@ -32,8 +30,8 @@ function mergeTriplets_BF(triplets: number[][], target: number[]): boolean {
   }
 }
 
-// time: O(n)
-// space: O(1)
+// LeetCode 1899
+// Time: O(n), Space: O(1)
 // Optimized (Greedy)
 function mergeTriplets(triplets: number[][], target: number[]): boolean {
   const merged = [0, 0, 0];

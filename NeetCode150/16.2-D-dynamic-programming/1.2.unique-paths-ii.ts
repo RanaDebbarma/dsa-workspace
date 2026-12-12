@@ -1,11 +1,10 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 63
 
 // ────────────────────────────────────────────────────────────────────────────────────
 // source to destination
-// Time: O(ROWS * COLS)
-// Space: O(COLS)
+// Time: O(ROWS * COLS), Space: O(COLS)
 function uniquePathsWithObstacles_SD(obstacleGrid: number[][]): number {
   const ROWS = obstacleGrid.length;
   const COLS = obstacleGrid[0].length;
@@ -37,8 +36,8 @@ function uniquePathsWithObstacles_SD(obstacleGrid: number[][]): number {
 
 // ────────────────────────────────────────────────────────────────────────────────────
 // destination to source
-// Time: O(M * N)
-// Space: O(N)
+// LeetCode 63
+// Time: O(M * N), Space: O(N)
 function uniquePathsWithObstacles_DS(grid: number[][]): number {
   const M = grid.length;
   const N = grid[0].length;

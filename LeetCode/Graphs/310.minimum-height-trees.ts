@@ -1,6 +1,4 @@
-import { runTests } from "dsa-runner";
-
-// LeetCode 310
+import { runTests, type TestCase } from "dsa-runner";
 
 // O(n^2) time and O(n) space ---------- Brute Force
 // function findMinHeightTrees(n: number, edges: number[][]): number[] {
@@ -55,7 +53,8 @@ import { runTests } from "dsa-runner";
 //   }
 // }
 
-// O(n) time and O(n) space ---------- Optimized approach
+// LeetCode 310
+// Time: O(n), Space: O(n) (optimized leaf-trimming)
 function findMinHeightTrees(n: number, edges: number[][]): number[] {
   // A single node is already the center.
   if (n === 1) return [0];
@@ -106,7 +105,7 @@ function findMinHeightTrees(n: number, edges: number[][]): number[] {
   return leaves;
 }
 
-runTests(findMinHeightTrees, [
+const cases: TestCase<typeof findMinHeightTrees>[] = [
   {
     input: [
       5,
@@ -134,4 +133,6 @@ runTests(findMinHeightTrees, [
     input: [1, []],
     output: [0],
   },
-]);
+];
+
+runTests(findMinHeightTrees, cases);

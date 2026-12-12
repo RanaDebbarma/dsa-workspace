@@ -1,6 +1,9 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
-// O(n * klogk)
+// LeetCode 49
+
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n * klogk)
 // function groupAnagrams(strs: string[]): string[][] {
 
 //   const res: string[][] = []
@@ -22,7 +25,10 @@ import { runTests } from "dsa-runner";
 //   return res
 // }
 
-// O(n * k) Optimization with constaint
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n * k)
+// Space: O(n * k)
+// (n = strs.length, k = max string length)
 function groupAnagrams(strs: string[]): string[][] {
   const groupMap = new Map<string, string[]>();
 
@@ -47,11 +53,14 @@ function groupAnagrams(strs: string[]): string[][] {
   }
 }
 
-runTests(groupAnagrams, [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof groupAnagrams>[] = [
   {
     input: [["eat", "tea", "tan", "ate", "nat", "bat"]],
     output: [["bat"], ["nat", "tan"], ["ate", "eat", "tea"]],
   },
   { input: [[""]], output: [[""]] },
   { input: [["a"]], output: [["a"]] },
-]);
+];
+
+runTests(groupAnagrams, cases);

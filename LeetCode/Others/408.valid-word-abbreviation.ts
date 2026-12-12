@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 408
-
+// Time: O(n), Space: O(1)
 function validWordAbbreviation(word: string, abbr: string): boolean {
   if (word.length < abbr.length) return false;
 
@@ -29,8 +29,10 @@ function validWordAbbreviation(word: string, abbr: string): boolean {
   return w === word.length && a === abbr.length;
 }
 
-runTests(validWordAbbreviation, [
+const cases: TestCase<typeof validWordAbbreviation>[] = [
   { input: ["apple", "a3e"], output: true },
   { input: ["international", "i9l"], output: false },
   { input: ["abbreviation", "abbreviation"], output: true },
-]);
+];
+
+runTests(validWordAbbreviation, cases);

@@ -1,6 +1,4 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
-
-// LeetCode 252
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 class Interval {
   start: number;
@@ -12,8 +10,8 @@ class Interval {
   }
 }
 
-// Time: O(n log n)
-// Space: O(1) auxiliary (excluding sort implementation)
+// LeetCode 252
+// Time: O(n log n), Space: O(1) auxiliary (excluding sort implementation)
 function canAttendMeetings(intervals: Interval[]): boolean {
   if (intervals.length <= 1) return true;
 

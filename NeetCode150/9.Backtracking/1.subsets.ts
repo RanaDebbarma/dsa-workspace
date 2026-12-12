@@ -1,10 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 78
-
-// o(n * 2^n) & o(n) space complexity
-// There are 2^n subsets
-// copying each subset into anser takes upto o(n) time
+// Time: O(n * 2^n), Space: O(n) (2^n subsets, up to O(n) to copy each)
 const solve = function subsets(nums: number[]): number[][] {
   const ans: number[][] = [];
 
@@ -29,6 +26,8 @@ const solve = function subsets(nums: number[]): number[][] {
   }
 };
 
+// LeetCode 78
+// Time: O(n * 2^n), Space: O(n) (excluding output)
 // alternate approach
 function subsets(nums: number[]): number[][] {
   const res: number[][] = [];
@@ -51,18 +50,14 @@ function subsets(nums: number[]): number[][] {
   return res;
 }
 
-runTests(solve, [
+const cases: TestCase<typeof solve>[] = [
   {
     input: [[1, 2, 3]],
     output: [[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]],
   },
   { input: [[0]], output: [[], [0]] },
-]);
+];
 
-runTests(subsets, [
-  {
-    input: [[1, 2, 3]],
-    output: [[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]],
-  },
-  { input: [[0]], output: [[], [0]] },
-]);
+runTests(solve, cases);
+
+runTests(subsets, cases);

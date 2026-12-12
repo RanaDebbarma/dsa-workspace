@@ -1,8 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { createLinkedList, ListNode } from "dsa-runner/ds/linked-list.js";
 
 // LeetCode 143
-
+// Time: O(n), Space: O(1)
 function reorderList(head: ListNode | null): void {
   // Base case: 0, 1, or 2 nodes don't need reordering
   if (!head || !head.next || !head.next.next) return;
@@ -50,26 +50,24 @@ function solve(head: ListNode | null): ListNode | null {
   return head;
 }
 
-runTests(
-  solve,
-  [
-    {
-      input: [createLinkedList([1, 2, 3, 4])],
-      output: createLinkedList([1, 4, 2, 3]),
-    },
-    {
-      input: [createLinkedList([1, 2, 3, 4, 5])],
-      output: createLinkedList([1, 5, 2, 4, 3]),
-    },
-    {
-      input: [createLinkedList([1, 2, 3, 4, 5, 6])],
-      output: createLinkedList([1, 6, 2, 5, 3, 4]),
-    },
-    // Edge
-    {
-      input: [createLinkedList([])],
-      output: createLinkedList([]),
-    },
-  ],
-  true,
-);
+const cases: TestCase<typeof solve>[] = [
+  {
+    input: [createLinkedList([1, 2, 3, 4])],
+    output: createLinkedList([1, 4, 2, 3]),
+  },
+  {
+    input: [createLinkedList([1, 2, 3, 4, 5])],
+    output: createLinkedList([1, 5, 2, 4, 3]),
+  },
+  {
+    input: [createLinkedList([1, 2, 3, 4, 5, 6])],
+    output: createLinkedList([1, 6, 2, 5, 3, 4]),
+  },
+  // Edge
+  {
+    input: [createLinkedList([])],
+    output: createLinkedList([]),
+  },
+];
+
+runTests(solve, cases, true);

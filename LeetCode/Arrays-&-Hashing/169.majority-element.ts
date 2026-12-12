@@ -1,6 +1,4 @@
-import { runTests } from "dsa-runner";
-
-// LeetCode 169
+import { runTests, type TestCase } from "dsa-runner";
 
 // intuitive o(n) time and o(n) space complexity
 // function majorityElement(nums: number[]): number {
@@ -21,7 +19,8 @@ import { runTests } from "dsa-runner";
 //   return maj;
 // }
 
-// Boyer–Moore Voting Algorithm ------ o(n) time and o(1) space
+// LeetCode 169
+// Time: O(n), Space: O(1) (Boyer–Moore Voting Algorithm)
 function majorityElement(nums: number[]): number {
   let res = 0;
   let count = 0;
@@ -38,7 +37,9 @@ function majorityElement(nums: number[]): number {
   return res;
 }
 
-runTests(majorityElement, [
+const cases: TestCase<typeof majorityElement>[] = [
   { input: [[5, 5, 1, 1, 1, 5, 5]], output: 5 },
   { input: [[2, 2, 2]], output: 2 },
-]);
+];
+
+runTests(majorityElement, cases);

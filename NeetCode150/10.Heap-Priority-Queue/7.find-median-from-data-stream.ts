@@ -1,7 +1,7 @@
-import { runClassTests } from "dsa-runner";
+import { runClassTests, type ClassTestCase } from "dsa-runner";
 
 // LeetCode 295
-
+// Time: O(log n) addNum, O(1) findMedian, Space: O(n)
 class MedianFinder {
   lowerHalf: CustomHeap<number>; // maxHeap
   upperHalf: CustomHeap<number>; // minHeap
@@ -88,7 +88,7 @@ class CustomHeap<T = number> {
   }
 }
 
-runClassTests(MedianFinder, [
+const cases: ClassTestCase[] = [
   {
     operations: [
       "MedianFinder",
@@ -128,4 +128,6 @@ runClassTests(MedianFinder, [
     args: [[], [1], [7], [3], [5], [9], [2]],
     expected: [null, null, null, null, null, null, null, 4],
   },
-]);
+];
+
+runClassTests(MedianFinder, cases);

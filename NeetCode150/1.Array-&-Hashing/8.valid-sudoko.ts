@@ -1,5 +1,10 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 36
+
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(1)
+// Space: O(1) (fixed 9x9 board)
 function isValidSudoku(board: string[][]): boolean {
   // validator function
   function validate(arr: string[]) {
@@ -24,7 +29,6 @@ function isValidSudoku(board: string[][]): boolean {
   }
 
   for (let i = 0; i < board.length; i++) {
-
     const row = board[i];
 
     // row validation
@@ -49,6 +53,7 @@ function isValidSudoku(board: string[][]): boolean {
   return true;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const board1 = [
   ["1", "2", ".", ".", "3", ".", ".", ".", "."],
   ["4", ".", ".", "5", ".", ".", ".", ".", "."],
@@ -77,11 +82,12 @@ const board2 = [
   [".", ".", ".", ".", "8", ".", ".", "7", "9"],
 ];
 
-runTests(
-  isValidSudoku,
-  [
-    { input: [board1], output: true },
-    { input: [board2], output: false },
-  ],
-  { visualizeInput: true, showStringInput: false },
-);
+const cases: TestCase<typeof isValidSudoku>[] = [
+  { input: [board1], output: true },
+  { input: [board2], output: false },
+];
+
+runTests(isValidSudoku, cases, {
+  visualizeInput: true,
+  showStringInput: false,
+});

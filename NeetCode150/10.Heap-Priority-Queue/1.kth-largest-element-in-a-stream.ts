@@ -1,6 +1,4 @@
-import { runClassTests } from "dsa-runner";
-
-// LeetCode 703
+import { runClassTests, type ClassTestCase } from "dsa-runner";
 
 class Heap<T = number> {
   private h: T[] = [];
@@ -69,6 +67,8 @@ class Heap<T = number> {
   }
 }
 
+// LeetCode 703
+// Time: O(n log k) init, O(log k) add, Space: O(k)
 class KthLargest {
   minHeap: Heap<number>;
   k: number;
@@ -96,7 +96,7 @@ class KthLargest {
   }
 }
 
-runClassTests(KthLargest, [
+const cases: ClassTestCase[] = [
   {
     operations: ["KthLargest", "add", "add", "add", "add", "add"],
     args: [[3, [4, 5, 8, 2]], [3], [5], [10], [9], [4]],
@@ -112,4 +112,6 @@ runClassTests(KthLargest, [
     args: [[3, [1, 2, 3, 3]], [3], [5], [6], [7], [8]],
     expected: [null, 3, 3, 3, 5, 6],
   },
-]);
+];
+
+runClassTests(KthLargest, cases);

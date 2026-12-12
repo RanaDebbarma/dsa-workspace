@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 261
-
+// Time: O(V + E), Space: O(V + E)
 function validTree(n: number, edges: number[][]): boolean {
   // A tree with n nodes must have exactly n - 1 edges
   if (edges.length !== n - 1) return false;
@@ -35,7 +35,7 @@ function validTree(n: number, edges: number[][]): boolean {
   return visited.size === n;
 }
 
-runTests(validTree, [
+const cases: TestCase<typeof validTree>[] = [
   {
     input: [
       5,
@@ -61,4 +61,6 @@ runTests(validTree, [
     ],
     output: false,
   },
-]);
+];
+
+runTests(validTree, cases);

@@ -1,11 +1,12 @@
-import { runClassTests } from "dsa-runner";
+import { runClassTests, type ClassTestCase } from "dsa-runner";
 
-// LeetCode 208
 class TrieNode {
   children = new Array(26).fill(null);
   isWord = false;
 }
 
+// LeetCode 208
+// Time: O(m) per operation, Space: O(t) (m = word/prefix length, t = total Trie nodes)
 class PrefixTree {
   private root: TrieNode;
 
@@ -58,7 +59,7 @@ class PrefixTree {
   }
 }
 
-runClassTests(PrefixTree, [
+const cases: ClassTestCase[] = [
   {
     operations: [
       "Trie",
@@ -85,4 +86,6 @@ runClassTests(PrefixTree, [
     args: [[], ["dog"], ["dog"], ["do"], ["do"], ["do"], ["do"]],
     expected: [null, null, true, false, true, null, true],
   },
-]);
+];
+
+runClassTests(PrefixTree, cases);

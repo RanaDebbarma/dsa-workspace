@@ -1,8 +1,9 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 70
 
-// o(n) time and space ----- Memoization -- Top-Down DP
+// Memoization (Top-Down DP)
+// Time: O(n), Space: O(n)
 function climbStairsRecursive(n: number): number {
   const memo = new Array<number>(n + 1).fill(-1);
   
@@ -22,7 +23,8 @@ function climbStairsRecursive(n: number): number {
   }
 }
 
-// o(n) time and space ----- Tabulation -- Bottom-up DP
+// Tabulation (Bottom-up DP)
+// Time: O(n), Space: O(n)
 function climbStairsIterative(n: number): number {
   const dp = new Array<number>(n + 1).fill(0);
   
@@ -37,7 +39,8 @@ function climbStairsIterative(n: number): number {
   return dp[n];
 }
 
-// o(n) time and o(1) space ----- Optimized Tabulation -- Bottom-up DP
+// Optimized Tabulation (Bottom-up DP)
+// Time: O(n), Space: O(1)
 function climbStairs(n: number): number {
   let prev1 = 1;
   let prev2 = 1;
@@ -52,8 +55,10 @@ function climbStairs(n: number): number {
   return prev2;
 }
 
-runTests(climbStairs, [
+const cases: TestCase<typeof climbStairs>[] = [
   { input: [2], output: 2 },
   { input: [3], output: 3 },
   { input: [5], output: 8 },
-]);
+];
+
+runTests(climbStairs, cases);

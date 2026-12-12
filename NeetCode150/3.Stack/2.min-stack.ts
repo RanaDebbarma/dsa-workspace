@@ -1,5 +1,9 @@
-import { runClassTests } from "dsa-runner";
+import { runClassTests, type ClassTestCase } from "dsa-runner";
 
+// LeetCode 155
+
+// Time: O(1) per operation
+// Space: O(n)
 class MinStack {
   #stack: number[] = [];
   #minstack: number[] = [];
@@ -34,7 +38,7 @@ class MinStack {
   }
 }
 
-runClassTests(MinStack, [
+const cases: ClassTestCase[] = [
   {
     operations: ["MinStack", "push", "push", "getMin", "pop", "top", "getMin"],
     args: [[], [-2], [0]],
@@ -54,4 +58,6 @@ runClassTests(MinStack, [
     args: [[], [1], [2], [0]],
     expected: [null, null, null, null, 0, null, 2, 1],
   },
-], {showHeader: true});
+];
+
+runClassTests(MinStack, cases, { showHeader: true });

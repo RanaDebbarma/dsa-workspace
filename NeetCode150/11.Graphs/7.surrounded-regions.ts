@@ -1,9 +1,9 @@
-import { matrixToString, runTests } from "dsa-runner";
+import { matrixToString, runTests, type TestCase } from "dsa-runner";
 import chalk from "chalk";
 
 // LeetCode 130
 
-// O(R + C) time and space complexity
+// Time: O(m * n), Space: O(m * n)
 function solve(board: string[][]): string[][] {
   const ROWS = board.length;
   const COLS = board[0].length;
@@ -72,32 +72,30 @@ function solve(board: string[][]): string[][] {
   }
 }
 
-runTests(
-  solve,
-  [
-    {
-      input: [
-        [
-          ["X", "X", "X", "X"],
-          ["X", "O", "O", "X"],
-          ["X", "X", "O", "X"],
-          ["X", "O", "X", "X"],
-        ],
-      ],
-      output: [
+const cases: TestCase<typeof solve>[] = [
+  {
+    input: [
+      [
         ["X", "X", "X", "X"],
-        ["X", "X", "X", "X"],
-        ["X", "X", "X", "X"],
+        ["X", "O", "O", "X"],
+        ["X", "X", "O", "X"],
         ["X", "O", "X", "X"],
       ],
-    },
-    { input: [[["X"]]], output: [["X"]] },
-  ],
-  {
-    showStringInput: false,
-    gridMapping: {
-      X: chalk.cyan("X"),
-      O: chalk.yellow("O"),
-    },
+    ],
+    output: [
+      ["X", "X", "X", "X"],
+      ["X", "X", "X", "X"],
+      ["X", "X", "X", "X"],
+      ["X", "O", "X", "X"],
+    ],
   },
-);
+  { input: [[["X"]]], output: [["X"]] },
+];
+
+runTests(solve, cases, {
+  showStringInput: false,
+  gridMapping: {
+    X: chalk.cyan("X"),
+    O: chalk.yellow("O"),
+  },
+});

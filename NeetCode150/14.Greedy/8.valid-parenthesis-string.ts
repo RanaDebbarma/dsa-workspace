@@ -1,9 +1,7 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 678
-
-// time: O(n)
-// space: O(1)
+// Time: O(n), Space: O(1)
 // greedy
 function checkValidString(s: string): boolean {
   let minOpen = 0;

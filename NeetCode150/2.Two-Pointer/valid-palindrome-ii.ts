@@ -1,5 +1,9 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 680
+
+// Time: O(n)
+// Space: O(1)
 function validPalindrome(s: string): boolean {
   let l = 0;
   let r = s.length - 1;
@@ -26,7 +30,7 @@ function checkPalindrome(s: string, l: number, r: number) {
   return true;
 }
 
-runTests(validPalindrome, [
+const cases: TestCase<typeof validPalindrome>[] = [
   { input: ["aca"], output: true },
   { input: ["abbadc"], output: false },
   { input: ["abbda"], output: true },
@@ -39,4 +43,6 @@ runTests(validPalindrome, [
     ],
     output: true,
   },
-]);
+];
+
+runTests(validPalindrome, cases);

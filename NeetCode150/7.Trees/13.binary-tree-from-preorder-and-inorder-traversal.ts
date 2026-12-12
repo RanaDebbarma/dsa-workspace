@@ -1,9 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
 // LeetCode 105
-
-// o(n) time and space
+// Time: O(n), Space: O(n)
 function buildTree(preorder: number[], inorder: number[]): TreeNode | null {
   // Map each value to its index in inorder for O(1) lookup.
   const inorderIndex = new Map<number, number>();
@@ -37,7 +36,7 @@ function buildTree(preorder: number[], inorder: number[]): TreeNode | null {
   }
 }
 
-runTests(buildTree, [
+const cases: TestCase<typeof buildTree>[] = [
   {
     input: [
       [1, 2, 3, 4],
@@ -78,4 +77,6 @@ runTests(buildTree, [
       null,
     ]),
   },
-]);
+];
+
+runTests(buildTree, cases);

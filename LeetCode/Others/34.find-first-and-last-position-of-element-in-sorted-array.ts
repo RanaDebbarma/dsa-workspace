@@ -1,5 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 34
+// Time: O(log n), Space: O(1)
 function findFirstAndLastPositionOfElementInSortedArray(
   nums: number[],
   target: number,
@@ -32,8 +34,10 @@ function findFirstAndLastPositionOfElementInSortedArray(
   }
 }
 
-runTests(findFirstAndLastPositionOfElementInSortedArray, [
+const cases: TestCase<typeof findFirstAndLastPositionOfElementInSortedArray>[] = [
   { input: [[5, 7, 7, 8, 8, 10], 8], output: [3, 4] },
   { input: [[5, 7, 7, 8, 8, 10], 6], output: [-1, -1] },
   { input: [[], 0], output: [-1, -1] },
-]);
+];
+
+runTests(findFirstAndLastPositionOfElementInSortedArray, cases);

@@ -1,6 +1,4 @@
-import { runClassTests } from "dsa-runner";
-
-// LeetCode 146
+import { runClassTests, type ClassTestCase } from "dsa-runner";
 
 // Production (without linkedlists)
 // class LRUCache {
@@ -50,6 +48,8 @@ class CacheNode {
     }
 }
 
+// LeetCode 146
+// Time: O(1) per get/put, Space: O(capacity)
 class LRUCache {
     private capacity: number;
     private cache: Map<number, CacheNode>;
@@ -114,7 +114,7 @@ class LRUCache {
     }
 }
 
-runClassTests(LRUCache, [
+const cases: ClassTestCase[] = [
   {
     operations: [
       "LRUCache",
@@ -131,4 +131,6 @@ runClassTests(LRUCache, [
     args: [[2], [1, 1], [2, 2], [1], [3, 3], [2], [4, 4], [1], [3], [4]],
     expected: [null, null, null, 1, null, -1, null, -1, 3, 4],
   },
-]);
+];
+
+runClassTests(LRUCache, cases);

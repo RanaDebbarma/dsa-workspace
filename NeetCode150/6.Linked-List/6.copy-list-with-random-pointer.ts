@@ -1,7 +1,5 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { Node, createRandomList } from "dsa-runner/ds/linked-list.js";
-
-// LeetCode 138
 
 // function copyRandomList(head: Node | null): Node | null {
 
@@ -36,7 +34,8 @@ import { Node, createRandomList } from "dsa-runner/ds/linked-list.js";
 //   return hash.get(head) ?? null;
 // }
 
-// o(n) time and o(1) space complexities ------ Optimized Approach
+// LeetCode 138
+// Time: O(n), Space: O(1) (Optimized Approach)
 function copyRandomList(head: Node | null): Node | null {
   if (!head) return null;
 
@@ -79,7 +78,7 @@ function copyRandomList(head: Node | null): Node | null {
   return dummy.next;
 }
 
-runTests(copyRandomList, [
+const cases: TestCase<typeof copyRandomList>[] = [
   {
     input: [createRandomList([[7, null], [13, 0], [11, 4], [10, 2], [1, 0]])],
     output: createRandomList([[7, null], [13, 0], [11, 4], [10, 2], [1, 0]]),
@@ -92,5 +91,7 @@ runTests(copyRandomList, [
     input: [createRandomList([[3, null], [3, 0], [3, null]])],
     output: createRandomList([[3, null], [3, 0], [3, null]]),
   }
-]);
+];
+
+runTests(copyRandomList, cases);
 

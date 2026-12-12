@@ -1,10 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
-// LeetCode 191
-
-// time: O(k), k = number of set bits
-// space: O(1)
 // Brian Kernighan's Algorithm
+// LeetCode 191
+// Time: O(k), Space: O(1) (k = number of set bits)
 function hammingWegiht(n: number): number {
   let ones = 0;
 
@@ -21,10 +19,12 @@ function hammingWegiht(n: number): number {
   return ones;
 }
 
-runTests(hammingWegiht, [
+const cases: TestCase<typeof hammingWegiht>[] = [
   { input: [11], output: 3 },
   { input: [128], output: 1 },
   { input: [2147483645], output: 30 },
   { input: [23], output: 4 },
   { input: [2147483645], output: 30 },
-]);
+];
+
+runTests(hammingWegiht, cases);

@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 88
-
+// Time: O(m + n), Space: O(1)
 function merge(
   nums1: number[],
   m: number,
@@ -29,7 +29,7 @@ function merge(
   return nums1;
 }
 
-runTests(merge, [
+const cases: TestCase<typeof merge>[] = [
   {
     input: [[10, 20, 20, 40, 0, 0], 4, [1, 2], 2],
     output: [1, 2, 10, 20, 20, 40],
@@ -38,4 +38,6 @@ runTests(merge, [
   { input: [[1, 2, 3, 0, 0, 0], 3, [2, 5, 6], 3], output: [1, 2, 2, 3, 5, 6] },
   { input: [[1], 1, [], 0], output: [1] },
   { input: [[0], 0, [1], 1], output: [1] },
-]);
+];
+
+runTests(merge, cases);

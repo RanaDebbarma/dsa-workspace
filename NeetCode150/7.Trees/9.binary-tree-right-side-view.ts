@@ -1,8 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
 // LeetCode 199
-
+// Time: O(n), Space: O(n)
 const solve = function rightSideView(root: TreeNode | null): number[] {
   if (!root) return [];
 
@@ -26,25 +26,23 @@ const solve = function rightSideView(root: TreeNode | null): number[] {
   return result;
 };
 
-runTests(
-  solve,
-  [
-    {
-      input: [createBinaryTree([1, 2, 3, null, 5, null, 4])],
-      output: [1, 3, 4],
-    },
-    {
-      input: [createBinaryTree([1, 2, 3, 4, null, null, null, 5])],
-      output: [1, 3, 4, 5],
-    },
-    {
-      input: [createBinaryTree([1, null, 3])],
-      output: [1, 3],
-    },
-    {
-      input: [createBinaryTree([])],
-      output: [],
-    },
-  ],
-  { visualizeInput: true },
-);
+const cases: TestCase<typeof solve>[] = [
+  {
+    input: [createBinaryTree([1, 2, 3, null, 5, null, 4])],
+    output: [1, 3, 4],
+  },
+  {
+    input: [createBinaryTree([1, 2, 3, 4, null, null, null, 5])],
+    output: [1, 3, 4, 5],
+  },
+  {
+    input: [createBinaryTree([1, null, 3])],
+    output: [1, 3],
+  },
+  {
+    input: [createBinaryTree([])],
+    output: [],
+  },
+];
+
+runTests(solve, cases, { visualizeInput: true });

@@ -1,9 +1,7 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 763
-
-// time: O(n)
-// space: O(1) — fixed 26-character alphabet
+// Time: O(n), Space: O(1) (fixed 26-character alphabet)
 // greedy
 function partitionLabels_G(s: string): number[] {
   const lastIdx = new Int32Array(26);

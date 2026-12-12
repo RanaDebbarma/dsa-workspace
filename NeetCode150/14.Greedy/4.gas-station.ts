@@ -1,9 +1,7 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 134
-
-// time: O(n²)
-// space: O(n)
+// Time: O(n^2), Space: O(n)
 // Brute-Force
 function canCompleteCircuit_BF(gas: number[], cost: number[]): number {
   const n = gas.length;
@@ -26,8 +24,8 @@ function canCompleteCircuit_BF(gas: number[], cost: number[]): number {
   }
 }
 
-// time: O(n)
-// space: O(1)
+// LeetCode 134
+// Time: O(n), Space: O(1)
 // Greedy
 function canCompleteCircuit_G(gas: number[], cost: number[]): number {
   const n = gas.length;

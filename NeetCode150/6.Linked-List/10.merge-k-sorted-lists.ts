@@ -1,8 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { createLinkedList, ListNode } from "dsa-runner/ds/linked-list.js";
 
 // LeetCode 23
-
+// Time: O(N log k), Space: O(1) (N = total nodes, k = number of lists)
 const solve = function mergeKLists(
   lists: Array<ListNode | null>,
 ): ListNode | null {
@@ -42,7 +42,7 @@ const solve = function mergeKLists(
   }
 };
 
-runTests(solve, [
+const cases: TestCase<typeof solve>[] = [
   {
     input: [
       [
@@ -61,4 +61,6 @@ runTests(solve, [
     input: [[createLinkedList([])]],
     output: createLinkedList([]),
   },
-]);
+];
+
+runTests(solve, cases);

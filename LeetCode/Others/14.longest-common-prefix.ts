@@ -1,5 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 14
+// Time: O(n * m), Space: O(1) (n = number of strings, m = shortest string length)
 function longestCommonPrefix(strs: string[]): string {
   if (!strs.length) return "";
 
@@ -16,14 +18,12 @@ function longestCommonPrefix(strs: string[]): string {
   return strs[0];
 }
 
-runTests(
-  longestCommonPrefix,
-  [
-    { input: [["bat", "bag", "bank", "band"]], output: "ba" },
-    { input: [["dance", "dag", "danger", "damage"]], output: "da" },
-    { input: [["neet", "feet"]], output: "" },
-    { input: [["flow", "flower", "flight"]], output: "fl" },
-    { input: [["dog", "racecar", "car"]], output: "" },
-  ],
-  { showHint: false },
-);
+const cases: TestCase<typeof longestCommonPrefix>[] = [
+  { input: [["bat", "bag", "bank", "band"]], output: "ba" },
+  { input: [["dance", "dag", "danger", "damage"]], output: "da" },
+  { input: [["neet", "feet"]], output: "" },
+  { input: [["flow", "flower", "flight"]], output: "fl" },
+  { input: [["dog", "racecar", "car"]], output: "" },
+];
+
+runTests(longestCommonPrefix, cases, { showHint: false });

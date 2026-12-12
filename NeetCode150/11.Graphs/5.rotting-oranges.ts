@@ -1,8 +1,9 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import chalk from "chalk";
 
 // LeetCode 994
 
+// Time: O(m * n), Space: O(m * n)
 function orangesRotting(grid: number[][]): number {
   const ROWS = grid.length;
   const COLS = grid[0].length;
@@ -54,37 +55,35 @@ function orangesRotting(grid: number[][]): number {
   return fresh === 0 ? time : -1;
 }
 
-runTests(
-  orangesRotting,
-  [
-    {
-      input: [
-        [
-          [2, 1, 1],
-          [1, 1, 0],
-          [0, 1, 1],
-        ],
-      ],
-      output: 4,
-    },
-    {
-      input: [
-        [
-          [2, 1, 1],
-          [0, 1, 1],
-          [1, 0, 1],
-        ],
-      ],
-      output: -1,
-    },
-    { input: [[[0, 2]]], output: 0 },
-  ],
+const cases: TestCase<typeof orangesRotting>[] = [
   {
-    showStringInput: false,
-    gridMapping: {
-      0: "  ",
-      1: chalk.hex("#fac42f")("FO"),
-      2: chalk.hex("#8e3016")("RO"),
-    },
+    input: [
+      [
+        [2, 1, 1],
+        [1, 1, 0],
+        [0, 1, 1],
+      ],
+    ],
+    output: 4,
   },
-);
+  {
+    input: [
+      [
+        [2, 1, 1],
+        [0, 1, 1],
+        [1, 0, 1],
+      ],
+    ],
+    output: -1,
+  },
+  { input: [[[0, 2]]], output: 0 },
+];
+
+runTests(orangesRotting, cases, {
+  showStringInput: false,
+  gridMapping: {
+    0: "  ",
+    1: chalk.hex("#fac42f")("FO"),
+    2: chalk.hex("#8e3016")("RO"),
+  },
+});

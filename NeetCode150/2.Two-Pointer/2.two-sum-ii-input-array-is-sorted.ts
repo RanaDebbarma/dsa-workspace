@@ -1,7 +1,11 @@
 //-------- (Input Array is Sorted) ------------------------//
 
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 167
+
+// Time: O(n)
+// Space: O(1)
 function twoSum(numbers: number[], target: number): number[] {
   let l = 0;
   let r = numbers.length - 1;
@@ -17,8 +21,10 @@ function twoSum(numbers: number[], target: number): number[] {
   return [];
 }
 
-runTests(twoSum, [
+const cases: TestCase<typeof twoSum>[] = [
   { input: [[2, 7, 11, 15], 9], output: [1, 2] },
   { input: [[2, 3, 4], 6], output: [1, 3] },
   { input: [[-1, 0], -1], output: [1, 2] },
-]);
+];
+
+runTests(twoSum, cases);

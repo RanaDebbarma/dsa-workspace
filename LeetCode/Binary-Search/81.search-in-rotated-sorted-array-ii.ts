@@ -1,10 +1,7 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 81
-
-// time: O(n)
-// space: O(1)
-// Brute-force --- linear-search
+// Time: O(n), Space: O(1) (brute-force linear search)
 function search_BF(nums: number[], target: number): boolean {
   for (let i = 0; i < nums.length; i++) {
     if (nums[i] === target) return true;
@@ -13,8 +10,8 @@ function search_BF(nums: number[], target: number): boolean {
   return false;
 }
 
-// time: O(log(n)) but O(n) in worst case
-// space: O(1)
+// LeetCode 81
+// Time: O(log n) average, O(n) worst case, Space: O(1)
 function search_OA(nums: number[], target: number): boolean {
   let l = 0;
   let r = nums.length - 1;

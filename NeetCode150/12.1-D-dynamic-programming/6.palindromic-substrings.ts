@@ -1,6 +1,4 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
-
-// LeetCode 647
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // time: O(n^2)
 // space: O(n^2)
@@ -24,9 +22,9 @@ import { runCompare, runTests, TestCase } from "dsa-runner";
 //   return palindromes;
 // }
 
-// Time: O(n²)
-// Space: O(n²)
-// Bottom-Up — Tabulation (with helper funtion)
+// Bottom-Up — Tabulation (with helper function)
+// LeetCode 647
+// Time: O(n^2), Space: O(n^2)
 function countSubstrings_BU(s: string): number {
   const n = s.length;
   const dp: boolean[][] = Array.from({ length: n }, () => Array(n).fill(false));
@@ -49,9 +47,9 @@ function countSubstrings_BU(s: string): number {
   }
 }
 
-// Time: O(n²)
-// Space: O(1)
 // Expand Around Center
+// LeetCode 647
+// Time: O(n^2), Space: O(1)
 function countSubstrings_EAC(s: string): number {
   const n = s.length;
   let palindromes = 0;

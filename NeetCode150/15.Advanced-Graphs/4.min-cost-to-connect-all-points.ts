@@ -1,11 +1,9 @@
 import { MinPriorityQueue } from "dsa-runner/ds/heap.js";
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
-// LeetCode 1584
-
-// Time: O(V² log V)
-// Space: O(V²) - heap can contain multiple entries per vertex
 // Prim's algorithm (Minimum Spanning Tree)
+// LeetCode 1584
+// Time: O(V² log V), Space: O(V²) (heap can contain multiple entries per vertex)
 function minCostConnectPoints(points: number[][]): number {
   const n = points.length;
   const minDist = Array(n).fill(Infinity);
@@ -48,9 +46,9 @@ function minCostConnectPoints(points: number[][]): number {
   return totalCost;
 }
 
-// Time:  O(V² log V)
-// Space: O(V²)
 // Kruskal's Algorithm — Minimum Spanning Tree
+// LeetCode 1584
+// Time: O(V² log V), Space: O(V²)
 function minCostConnectPoints_KuA(points: number[][]): number {
   const n = points.length;
   let totalCost = 0;
@@ -147,9 +145,9 @@ class DSU<T> {
   }
 }
 
-// Time: O(V²)
-// Space: O(V)
 // Prim's algorithm [optimal] (Minimum Spanning Tree)
+// LeetCode 1584
+// Time: O(V²), Space: O(V)
 function minCostConnectPoints_OPT(points: number[][]): number {
   const n = points.length;
   const minDist = Array(n).fill(Infinity);

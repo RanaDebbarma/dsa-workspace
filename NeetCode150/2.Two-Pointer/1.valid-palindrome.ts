@@ -1,5 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 125
+
+// ────────────────────────────────────────────────────────────────────────────
 // O(n) time and space complexity
 // function isPalindrome(s: string) {
 //   const str = s.toLocaleLowerCase().replace(/[^a-z0-9]/g, "");
@@ -43,6 +46,7 @@ import { runTests } from "dsa-runner";
 //   return true;
 // }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Readability optimization
 function isAlphanumeric(ch: string): boolean {
   const code = ch.charCodeAt(0);
@@ -53,6 +57,8 @@ function isAlphanumeric(ch: string): boolean {
   );
 }
 
+// Time: O(n)
+// Space: O(1)
 function isPalindrome(s: string) {
   let l = 0;
   let r = s.length - 1;
@@ -70,8 +76,11 @@ function isPalindrome(s: string) {
   return true;
 }
 
-runTests(isPalindrome, [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof isPalindrome>[] = [
   { input: ["A man, a plan, a canal: Panama"], output: true },
   { input: ["race a car"], output: false },
   { input: [" "], output: true },
-]);
+];
+
+runTests(isPalindrome, cases);

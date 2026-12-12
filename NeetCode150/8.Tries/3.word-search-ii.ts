@@ -1,6 +1,4 @@
-import { runTests } from "dsa-runner";
-
-// LeetCode 212
+import { runTests, type TestCase } from "dsa-runner";
 
 class TrieNode {
   children: (TrieNode | undefined)[] = new Array(26);
@@ -25,6 +23,8 @@ class TrieNode {
   }
 }
 
+// LeetCode 212
+// Time: O(m * n * 4 * 3^(L - 1) + S), Space: O(S) (m * n = board size, L = max word length, S = total characters in words)
 function findWords(board: string[][], words: string[]): string[] {
   const root = new TrieNode();
   const res: string[] = [];
@@ -81,43 +81,41 @@ function findWords(board: string[][], words: string[]): string[] {
   }
 }
 
-runTests(
-  findWords,
-  [
-    {
-      input: [
-        [
-          ["a", "b", "c", "d"],
-          ["s", "a", "a", "t"],
-          ["a", "c", "k", "e"],
-          ["a", "c", "d", "n"],
-        ],
-        ["bat", "cat", "back", "backend", "stack"],
+const cases: TestCase<typeof findWords>[] = [
+  {
+    input: [
+      [
+        ["a", "b", "c", "d"],
+        ["s", "a", "a", "t"],
+        ["a", "c", "k", "e"],
+        ["a", "c", "d", "n"],
       ],
-      output: ["cat", "back", "backend"],
-    },
-    {
-      input: [
-        [
-          ["o", "a", "a", "n"],
-          ["e", "t", "a", "e"],
-          ["i", "h", "k", "r"],
-          ["i", "f", "l", "v"],
-        ],
-        ["oath", "pea", "eat", "rain"],
+      ["bat", "cat", "back", "backend", "stack"],
+    ],
+    output: ["cat", "back", "backend"],
+  },
+  {
+    input: [
+      [
+        ["o", "a", "a", "n"],
+        ["e", "t", "a", "e"],
+        ["i", "h", "k", "r"],
+        ["i", "f", "l", "v"],
       ],
-      output: ["eat", "oath"],
-    },
-    {
-      input: [
-        [
-          ["x", "o"],
-          ["x", "o"],
-        ],
-        ["xoxo"],
+      ["oath", "pea", "eat", "rain"],
+    ],
+    output: ["eat", "oath"],
+  },
+  {
+    input: [
+      [
+        ["x", "o"],
+        ["x", "o"],
       ],
-      output: [],
-    },
-  ],
-  { showHint: false, unordered: true },
-);
+      ["xoxo"],
+    ],
+    output: [],
+  },
+];
+
+runTests(findWords, cases, { showHint: false, unordered: true });

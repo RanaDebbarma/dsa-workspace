@@ -1,4 +1,4 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 69
 
@@ -7,6 +7,7 @@ import { runTests } from "dsa-runner";
 //Given a non-negative integer x, return the square root of x rounded down
 //to the nearest integer. The returned integer should be non-negative as well
 
+// Time: O(log x), Space: O(1)
 const solve = function mySqrt(x: number): number {
   let ans = 0;
   let l = 0;
@@ -28,6 +29,7 @@ const solve = function mySqrt(x: number): number {
 };
 
 // Newtons Method
+// Time: O(log x), Space: O(1)
 function mySqrt(x: number): number {
   if (x < 2) return x;
 
@@ -40,14 +42,11 @@ function mySqrt(x: number): number {
   return r;
 }
 
-runTests(solve, [
+const cases: TestCase<typeof solve>[] = [
   { input: [4], output: 2 },
   { input: [8], output: 2 },
   { input: [2147302921], output: 46339 },
-]);
+];
 
-runTests(mySqrt, [
-  { input: [4], output: 2 },
-  { input: [8], output: 2 },
-  { input: [2147302921], output: 46339 },
-]);
+runTests(solve, cases);
+runTests(mySqrt, cases);

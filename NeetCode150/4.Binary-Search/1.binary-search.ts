@@ -1,6 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
-// Optimal (monotonic stack)
+// LeetCode 704
+
+// Time: O(log n), Space: O(1)
 function search(nums: number[], target: number): number {
   let l = 0;
   let r = nums.length - 1;
@@ -20,7 +22,7 @@ function search(nums: number[], target: number): number {
   return -1;
 }
 
-runTests(search, [
+const cases: TestCase<typeof search>[] = [
   // Leetcode
   { input: [[-1, 0, 3, 5, 9, 12], 9], output: 4 },
   { input: [[-1, 0, 3, 5, 9, 12], 1], output: -1 },
@@ -28,4 +30,6 @@ runTests(search, [
   // Neetcode
   // { input: [[-1,0,2,4,6,8], 4], output: 3 },
   // { input: [[-1,0,2,4,6,8], 3], output: -1 },
-]);
+];
+
+runTests(search, cases);

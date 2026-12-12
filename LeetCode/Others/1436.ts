@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 1436
-
+// Time: O(n), Space: O(n)
 function destCity(paths: string[][]): string {
   const pathMap =  new Map();
 
@@ -17,7 +17,7 @@ function destCity(paths: string[][]): string {
   return curr;
 }
 
-runTests(destCity, [
+const cases: TestCase<typeof destCity>[] = [
   {
     input: [
       [
@@ -39,4 +39,6 @@ runTests(destCity, [
     output: "A",
   },
   { input: [[["A", "Z"]]], output: "Z" },
-]);
+];
+
+runTests(destCity, cases);

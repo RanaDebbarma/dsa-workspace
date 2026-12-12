@@ -1,9 +1,7 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 53
-
-// time: O(n^2)
-// space: O(1)
+// Time: O(n^2), Space: O(1)
 // Brute-Force
 function maxSubarray_BF(nums: number[]): number {
   const n = nums.length;
@@ -20,8 +18,8 @@ function maxSubarray_BF(nums: number[]): number {
   return max;
 }
 
-// time: O(n)
-// space: O(n)
+// LeetCode 53
+// Time: O(n), Space: O(n)
 // Dynamic programming (bottom-up)
 function maxSubarray_DP(nums: number[]): number {
   const n = nums.length;
@@ -36,8 +34,8 @@ function maxSubarray_DP(nums: number[]): number {
   return Math.max(...dp);
 }
 
-// time: O(n)
-// space: O(1)
+// LeetCode 53
+// Time: O(n), Space: O(1)
 // Kadane's Algorithm
 // Greedy (space optimized bottom-up)
 function maxSubarray_KA(nums: number[]): number {

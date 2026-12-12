@@ -1,11 +1,9 @@
 import { MinPriorityQueue } from "dsa-runner/ds/heap.js";
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
-// LeetCode 787
-
-// Time: O((K + 1) * E * log((K + 1) * E))
-// Space: O((K + 2) * V + (K + 1) * E)
 // Modified Dijkstra's Algorithm
+// LeetCode 787
+// Time: O((K + 1) * E * log((K + 1) * E)), Space: O((K + 2) * V + (K + 1) * E)
 function findCheapestPrice(
   n: number,
   flights: number[][],
@@ -68,9 +66,9 @@ function findCheapestPrice(
   return -1;
 }
 
-// Time: O(E * (K + 1))
-// Space: O(V)
 // Bellman-Ford's Algorithm
+// LeetCode 787
+// Time: O(E * (K + 1)), Space: O(V)
 function findCheapestPrice_OPT(
   n: number,
   flights: number[][],

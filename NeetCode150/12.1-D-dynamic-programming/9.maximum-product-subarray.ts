@@ -1,10 +1,8 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
-// LeetCode 152
-
-// time: O(n^2)
-// space: O(1)
 // Brute-Force
+// LeetCode 152
+// Time: O(n^2), Space: O(1)
 function maxProduct_BF(nums: number[]): number {
   const n = nums.length;
   let maxP = -Infinity;
@@ -20,9 +18,9 @@ function maxProduct_BF(nums: number[]): number {
   return maxP;
 }
 
-// Time: O(n)
-// Space: O(1)
 // DP (Kadane's variation)
+// LeetCode 152
+// Time: O(n), Space: O(1)
 function maxProduct_OPT(nums: number[]): number {
   const n = nums.length;
 

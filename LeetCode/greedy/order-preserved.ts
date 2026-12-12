@@ -1,8 +1,6 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
-// time: O(n + m)
-// space: O(n)
-// n = order.length; m = str.length
+// Time: O(n + m), Space: O(n) (n = order.length, m = str.length)
 function orderPreserved(order: string, str: string): boolean {
   // Map each character to its position in the reference sequence.
   const map = new Map<string, number>();

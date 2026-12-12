@@ -1,4 +1,4 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 323
 
@@ -34,6 +34,7 @@ import { runTests } from "dsa-runner";
 // }
 
 // itterative
+// Time: O(V + E), Space: O(V + E)
 function countComponents(n: number, edges: number[][]): number {
   const graph: number[][] = Array.from({ length: n }, () => []);
   const visited = new Set<number>();
@@ -67,7 +68,7 @@ function countComponents(n: number, edges: number[][]): number {
   return component;
 }
 
-runTests(countComponents, [
+const cases: TestCase<typeof countComponents>[] = [
   {
     input: [
       5,
@@ -91,4 +92,6 @@ runTests(countComponents, [
     ],
     output: 1,
   },
-]);
+];
+
+runTests(countComponents, cases);

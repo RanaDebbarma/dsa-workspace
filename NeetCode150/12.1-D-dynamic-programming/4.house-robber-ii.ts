@@ -1,9 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 213
-
-// time: O(n)
-// space: O(1)
+// Time: O(n), Space: O(1)
 function rob(nums: number[]): number {
   const n = nums.length;
 
@@ -31,10 +29,12 @@ function rob(nums: number[]): number {
   }
 }
 
-runTests(rob, [
+const cases: TestCase<typeof rob>[] = [
   { input: [[3, 4, 3]], output: 4 },
   { input: [[2, 9, 8, 3, 6]], output: 15 },
   { input: [[2, 3, 2]], output: 3 },
   { input: [[1, 2, 3, 1]], output: 4 },
   { input: [[1, 2, 3]], output: 3 },
-]);
+];
+
+runTests(rob, cases);

@@ -1,8 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
+// Brute-force
 // LeetCode 198
-
-// O(n^2) time and O(n) space complexity ---- BruteForce
+// Time: O(2^n), Space: O(n)
 function rob_BF(nums: number[]): number {
   const n = nums.length;
 
@@ -18,7 +18,9 @@ function rob_BF(nums: number[]): number {
   }
 }
 
-// O(n) time and O(n) space complexity ---- Top-Down + Memoization
+// Top-down + memoization
+// LeetCode 198
+// Time: O(n), Space: O(n)
 function rob_TD(nums: number[]): number {
   const n = nums.length;
   const memo = new Array(n + 1).fill(-1);
@@ -39,7 +41,9 @@ function rob_TD(nums: number[]): number {
   }
 }
 
-// O(n) time and O(n) space complexity ---- Bottom-Up + Tabulation
+// Bottom-up + tabulation
+// LeetCode 198
+// Time: O(n), Space: O(n)
 function rob_BU(nums: number[]): number {
   const n = nums.length;
 
@@ -63,7 +67,9 @@ function rob_BU(nums: number[]): number {
   return dp[n - 1]; // Maximum money obtainable from all houses
 }
 
-// O(n) time and O(1) space — Bottom-Up + Space Optimization
+// Bottom-up + space optimization
+// LeetCode 198
+// Time: O(n), Space: O(1)
 function rob_SO(nums: number[]): number {
   const n = nums.length;
 
@@ -88,8 +94,9 @@ function rob_SO(nums: number[]): number {
   return prev1;
 }
 
-// O(n) time and O(1) space — Bottom-Up + Space Optimization
-// cleaner code
+// Bottom-up + space optimization (cleaner code)
+// LeetCode 198
+// Time: O(n), Space: O(1)
 function rob(nums: number[]): number {
   let prev2 = 0;
   let prev1 = 0;
@@ -104,10 +111,12 @@ function rob(nums: number[]): number {
   return prev1;
 }
 
-runTests(rob, [
+const cases: TestCase<typeof rob>[] = [
   { input: [[1, 1, 3, 3]], output: 4 },
   { input: [[2, 9, 8, 3, 6]], output: 16 },
   { input: [[1, 2, 3, 1]], output: 4 },
   { input: [[2, 7, 9, 3, 1]], output: 12 },
   { input: [[3, 4]], output: 4 },
-]);
+];
+
+runTests(rob, cases);

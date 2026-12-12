@@ -1,47 +1,49 @@
-import { runTests } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 567
 
-// o(n)
-// const myFunc = function checkInclusion(s1: string, s2: string): boolean {
-//   if (s1.length > s2.length) return false;
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n)
+function checkInclusion_BF(s1: string, s2: string): boolean {
+  if (s1.length > s2.length) return false;
 
-//   let l = 0;
-//   let r = s1.length;
-//   const s1_freq_map = new Int32Array(26);
-//   const sub_freq_map = new Int32Array(26);
+  let l = 0;
+  let r = s1.length;
+  const s1_freq_map = new Int32Array(26);
+  const sub_freq_map = new Int32Array(26);
 
-//   // create frequency map for s1
-//   for (const ch of s1) {
-//     const idx = ch.charCodeAt(0) - 97;
-//     s1_freq_map[idx]++;
-//   }
+  // create frequency map for s1
+  for (const ch of s1) {
+    const idx = ch.charCodeAt(0) - 97;
+    s1_freq_map[idx]++;
+  }
 
-//   // initialize and check first window
-//   for (let i = 0; i < s1.length; i++) {
-//     const idx = s2.charCodeAt(i) - 97;
-//     sub_freq_map[idx]++;
-//   }
+  // initialize and check first window
+  for (let i = 0; i < s1.length; i++) {
+    const idx = s2.charCodeAt(i) - 97;
+    sub_freq_map[idx]++;
+  }
 
-//   // validation
-//   if (s1_freq_map.join("#") === sub_freq_map.join("#")) return true;
+  // validation
+  if (s1_freq_map.join("#") === sub_freq_map.join("#")) return true;
 
-//   // check rest window
-//   while (r < s2.length) {
-//     sub_freq_map[s2.charCodeAt(l) - 97]--;
-//     sub_freq_map[s2.charCodeAt(r) - 97]++;
+  // check rest window
+  while (r < s2.length) {
+    sub_freq_map[s2.charCodeAt(l) - 97]--;
+    sub_freq_map[s2.charCodeAt(r) - 97]++;
 
-//     if (s1_freq_map.join("#") === sub_freq_map.join("#")) return true;
+    if (s1_freq_map.join("#") === sub_freq_map.join("#")) return true;
 
-//     l++;
-//     r++;
-//   }
+    l++;
+    r++;
+  }
 
-//   return false;
-// };
+  return false;
+}
 
+// ────────────────────────────────────────────────────────────────────────────
 // Optimized
-// const myFunc = function checkInclusion(s1: string, s2: string): boolean {
+// function checkInclusion_OPT(s1: string, s2: string): boolean {
 //   if (s1.length > s2.length) return false;
 
 //   const need = new Int32Array(26);
@@ -87,8 +89,10 @@ import { runTests } from "dsa-runner";
 //   return matches === 26;
 // };
 
-// Clean + ultra optimized
-const myFunc = function checkInclusion(s1: string, s2: string): boolean {
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n), Space: O(1)
+// (n = s2.length, fixed array of size 26)
+function checkInclusion_OPT(s1: string, s2: string): boolean {
   // A permutation of s1 cannot fit inside a shorter string.
   if (s1.length > s2.length) return false;
 
@@ -123,16 +127,17 @@ const myFunc = function checkInclusion(s1: string, s2: string): boolean {
 
   return false;
 
-  // Updates a single character count while 
+  // Updates a single character count while
   // keeping the number of matching frequencies in sync.
   function update(idx: number, delta: number) {
     if (freq[idx] === 0) matches--;
     freq[idx] += delta;
     if (freq[idx] === 0) matches++;
   }
-};
+}
 
-runTests(myFunc, [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof checkInclusion_OPT>[] = [
   // Leetcode
   { input: ["ab", "eidbaooo"], output: true },
   { input: ["ab", "eidboaoo"], output: false },
@@ -140,4 +145,7 @@ runTests(myFunc, [
   // Neetcode
   { input: ["abc", "lecabee"], output: true },
   { input: ["abc", "lecaabee"], output: false },
-]);
+];
+
+runTests(checkInclusion_OPT, cases);
+runCompare([checkInclusion_BF, checkInclusion_OPT], cases);

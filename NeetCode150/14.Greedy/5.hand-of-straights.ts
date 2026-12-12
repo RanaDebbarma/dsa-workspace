@@ -1,9 +1,7 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 846
-
-// time: O(n²)
-// space: O(n)
+// Time: O(n^2), Space: O(n)
 // First approach
 function isNStraightHand_BF(hand: number[], groupSize: number): boolean {
   const n = hand.length;
@@ -40,8 +38,8 @@ function isNStraightHand_BF(hand: number[], groupSize: number): boolean {
   }
 }
 
-// time: O(n log n)
-// space: O(n)
+// LeetCode 846
+// Time: O(n log n), Space: O(n)
 // Greedy + Frequency Map
 function isNStraightHand(hand: number[], groupSize: number): boolean {
   const n = hand.length;

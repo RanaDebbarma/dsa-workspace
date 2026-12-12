@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 40
-
+// Time: O(n * 2^n), Space: O(n) (excluding output)
 function combinationSum2(nums: number[], target: number): number[][] {
   const res: number[][] = [];
 
@@ -30,25 +30,23 @@ function combinationSum2(nums: number[], target: number): number[][] {
   }
 }
 
-runTests(
-  combinationSum2,
-  [
-    {
-      input: [[9, 2, 2, 4, 6, 1, 5], 8],
-      output: [
-        [1, 2, 5],
-        [2, 2, 4],
-        [2, 6],
-      ],
-    },
-    {
-      input: [[1, 2, 3, 4, 5], 7],
-      output: [
-        [1, 2, 4],
-        [2, 5],
-        [3, 4],
-      ],
-    },
-  ],
-  { showHint: false },
-);
+const cases: TestCase<typeof combinationSum2>[] = [
+  {
+    input: [[9, 2, 2, 4, 6, 1, 5], 8],
+    output: [
+      [1, 2, 5],
+      [2, 2, 4],
+      [2, 6],
+    ],
+  },
+  {
+    input: [[1, 2, 3, 4, 5], 7],
+    output: [
+      [1, 2, 4],
+      [2, 5],
+      [3, 4],
+    ],
+  },
+];
+
+runTests(combinationSum2, cases, { showHint: false });

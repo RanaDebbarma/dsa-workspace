@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 463
-
+// Time: O(m * n), Space: O(m * n)
 function islandPerimeter(grid: number[][]): number {
   const ROWS = grid.length;
   const COLS = grid[0].length;
@@ -59,33 +59,31 @@ function islandPerimeter(grid: number[][]): number {
   }
 }
 
-runTests(
-  islandPerimeter,
-  [
-    {
-      input: [
-        [
-          [1, 1, 0, 0],
-          [1, 0, 0, 0],
-          [1, 1, 1, 0],
-          [0, 0, 1, 1],
-        ],
+const cases: TestCase<typeof islandPerimeter>[] = [
+  {
+    input: [
+      [
+        [1, 1, 0, 0],
+        [1, 0, 0, 0],
+        [1, 1, 1, 0],
+        [0, 0, 1, 1],
       ],
-      output: 18,
-    },
-    { input: [[[1, 0]]], output: 4 },
-    { input: [[[1]]], output: 4 },
-    {
-      input: [
-        [
-          [0, 1, 0, 0],
-          [1, 1, 1, 0],
-          [0, 1, 0, 0],
-          [1, 1, 0, 0],
-        ],
+    ],
+    output: 18,
+  },
+  { input: [[[1, 0]]], output: 4 },
+  { input: [[[1]]], output: 4 },
+  {
+    input: [
+      [
+        [0, 1, 0, 0],
+        [1, 1, 1, 0],
+        [0, 1, 0, 0],
+        [1, 1, 0, 0],
       ],
-      output: 16,
-    },
-  ],
-  { showStringInput: false },
-);
+    ],
+    output: 16,
+  },
+];
+
+runTests(islandPerimeter, cases, { showStringInput: false });

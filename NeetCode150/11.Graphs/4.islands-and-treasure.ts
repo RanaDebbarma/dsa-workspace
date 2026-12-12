@@ -1,8 +1,9 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 286
 
 // Optimal soln
+// Time: O(m * n), Space: O(m * n)
 function islandsAndTreasure(grid: number[][]): number[][] {
   const ROWS = grid.length;
   const COLS = grid[0].length;
@@ -86,44 +87,42 @@ function islandsAndTreasure(grid: number[][]): number[][] {
 //   }
 // }
 
-runTests(
-  islandsAndTreasure,
-  [
-    {
-      input: [
-        [
-          [2147483647, -1, 0, 2147483647],
-          [2147483647, 2147483647, 2147483647, -1],
-          [2147483647, -1, 2147483647, -1],
-          [0, -1, 2147483647, 2147483647],
-        ],
-      ],
-      output: [
-        [3, -1, 0, 1],
-        [2, 2, 1, -1],
-        [1, -1, 2, -1],
-        [0, -1, 3, 4],
-      ],
-    },
-    {
-      input: [
-        [
-          [0, -1],
-          [2147483647, 2147483647],
-        ],
-      ],
-      output: [
-        [0, -1],
-        [1, 2],
-      ],
-    },
-  ],
+const cases: TestCase<typeof islandsAndTreasure>[] = [
   {
-    showStringInput: false,
-    gridMapping: {
-      2147483647: { label: ".", color: "#74b9ff" },
-      [-1]: { label: "W", color: "#ff7675" },
-      0: { label: "T", color: "#ffce0a" },
-    },
+    input: [
+      [
+        [2147483647, -1, 0, 2147483647],
+        [2147483647, 2147483647, 2147483647, -1],
+        [2147483647, -1, 2147483647, -1],
+        [0, -1, 2147483647, 2147483647],
+      ],
+    ],
+    output: [
+      [3, -1, 0, 1],
+      [2, 2, 1, -1],
+      [1, -1, 2, -1],
+      [0, -1, 3, 4],
+    ],
   },
-);
+  {
+    input: [
+      [
+        [0, -1],
+        [2147483647, 2147483647],
+      ],
+    ],
+    output: [
+      [0, -1],
+      [1, 2],
+    ],
+  },
+];
+
+runTests(islandsAndTreasure, cases, {
+  showStringInput: false,
+  gridMapping: {
+    2147483647: { label: ".", color: "#74b9ff" },
+    [-1]: { label: "W", color: "#ff7675" },
+    0: { label: "T", color: "#ffce0a" },
+  },
+});

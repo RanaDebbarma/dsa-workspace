@@ -1,5 +1,9 @@
-import { runTests, TestCase } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 20
+
+// Time: O(n)
+// Space: O(n)
 function isValid(s: string): boolean {
   // if length is odd it returns
   if (s.length & 1) return false;
@@ -23,15 +27,15 @@ function isValid(s: string): boolean {
   return stack.length === 0;
 }
 
-const inputs: TestCase<typeof isValid>[] = [
+const cases: TestCase<typeof isValid>[] = [
   // { input: ["()"], output: true },
   // { input: ["()[]{}"], output: true },
   // { input: ["(]"], output: false },
   { input: ["([])"], output: true },
   { input: ["([)]"], output: false },
-  
+
   // Edge
   { input: ["]"], output: false },
 ];
 
-runTests(isValid, inputs, true);
+runTests(isValid, cases, true);

@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 17
-
+// Time: O(n * 4^n), Space: O(n)
 function letterCombinations(digits: string): string[] {
   if (digits.length === 0) return [];
 
@@ -41,15 +41,13 @@ function letterCombinations(digits: string): string[] {
   }
 }
 
-runTests(
-  letterCombinations,
-  [
-    {
-      input: ["34"],
-      output: ["dg", "dh", "di", "eg", "eh", "ei", "fg", "fh", "fi"],
-    },
-    { input: ["2"], output: ["a", "b", "c"] },
-    { input: [""], output: [] },
-  ],
-  { showHint: false },
-);
+const cases: TestCase<typeof letterCombinations>[] = [
+  {
+    input: ["34"],
+    output: ["dg", "dh", "di", "eg", "eh", "ei", "fg", "fh", "fi"],
+  },
+  { input: ["2"], output: ["a", "b", "c"] },
+  { input: [""], output: [] },
+];
+
+runTests(letterCombinations, cases, { showHint: false });

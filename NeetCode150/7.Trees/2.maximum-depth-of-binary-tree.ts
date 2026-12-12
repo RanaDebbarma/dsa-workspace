@@ -1,16 +1,15 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
 // LeetCode 104
-
-// O(n) time and o(h) soace complexity
-// (h -> worst case: n, best case: logn)
+// Time: O(n), Space: O(h) (h = tree height; worst case n, best case log n)
 const solve = function maxDepth(root: TreeNode | null): number {
   if (!root) return 0;
   return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
 };
 
-// itterative
+// LeetCode 104
+// Time: O(n), Space: O(n) (iterative BFS)
 function maxDepth(root: TreeNode | null): number {
   if (!root) return 0;
 
@@ -35,21 +34,19 @@ function maxDepth(root: TreeNode | null): number {
   return depth;
 }
 
-runTests(
-  solve,
-  [
-    {
-      input: [createBinaryTree([1, 2, 3, null, null, 4])],
-      output: 3,
-    },
-    {
-      input: [createBinaryTree([1, 5, 3])],
-      output: 2,
-    },
-    {
-      input: [createBinaryTree([])],
-      output: 0,
-    },
-  ],
-  { visualizeInput: true },
-);
+const cases: TestCase<typeof solve>[] = [
+  {
+    input: [createBinaryTree([1, 2, 3, null, null, 4])],
+    output: 3,
+  },
+  {
+    input: [createBinaryTree([1, 5, 3])],
+    output: 2,
+  },
+  {
+    input: [createBinaryTree([])],
+    output: 0,
+  },
+];
+
+runTests(solve, cases, { visualizeInput: true });

@@ -1,5 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 33
+
+// Time: O(log n), Space: O(1)
 const myFunc = function search(nums: number[], target: number): number {
   let l = 0;
   let r = nums.length - 1;
@@ -27,7 +30,7 @@ const myFunc = function search(nums: number[], target: number): number {
   return -1;
 };
 
-runTests(myFunc, [
+const cases: TestCase<typeof myFunc>[] = [
   // Leetcode
   { input: [[4, 5, 6, 7, 0, 1, 2], 0], output: 4 },
   { input: [[4, 5, 6, 7, 0, 1, 2], 3], output: -1 },
@@ -40,4 +43,6 @@ runTests(myFunc, [
   // Edge
   { input: [[6, 7, 8, 1, 2, 3, 4], 7], output: 1 },
   { input: [[3, 1], 1], output: 1 },
-]);
+];
+
+runTests(myFunc, cases);

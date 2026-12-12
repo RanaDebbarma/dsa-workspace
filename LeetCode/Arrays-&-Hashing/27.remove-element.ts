@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 27
-
+// Time: O(n), Space: O(1)
 function removeElement(nums: number[], val: number): number {
   let k = 0;
 
@@ -14,7 +14,7 @@ function removeElement(nums: number[], val: number): number {
   return k;
 }
 
-runTests(removeElement, [
+const cases: TestCase<typeof removeElement>[] = [
   { input: [[3, 2, 2, 3], 3], output: 2 },
   // [2, 2, "_", "_"]
   {
@@ -22,4 +22,6 @@ runTests(removeElement, [
     output: 5,
   },
   // [0, 1, 3, 0, 4, "_", "_", "_"]
-]);
+];
+
+runTests(removeElement, cases);

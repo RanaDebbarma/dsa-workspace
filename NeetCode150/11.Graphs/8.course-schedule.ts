@@ -1,4 +1,4 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 207
 
@@ -40,6 +40,7 @@ import { runTests } from "dsa-runner";
 // }
 
 // DFS + 3-state
+// Time: O(V + E), Space: O(V + E)
 function canFinish(numCourses: number, prerequisites: number[][]): boolean {
   const prereqMap = new Map<number, number[]>();
 
@@ -82,7 +83,7 @@ function canFinish(numCourses: number, prerequisites: number[][]): boolean {
   }
 }
 
-runTests(canFinish, [
+const cases: TestCase<typeof canFinish>[] = [
   { input: [2, [[0, 1]]], output: true },
   {
     input: [
@@ -117,4 +118,6 @@ runTests(canFinish, [
     ],
     output: false,
   },
-]);
+];
+
+runTests(canFinish, cases);

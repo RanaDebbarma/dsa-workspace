@@ -1,7 +1,7 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 3863
-
+// Time: O(n), Space: O(1)
 function minOperations(s: string): number {
   const n = s.length;
 
@@ -36,11 +36,13 @@ function minOperations(s: string): number {
   return 3;
 }
 
-runTests(minOperations, [
+const cases: TestCase<typeof minOperations>[] = [
   { input: ["dog"], output: 1 },
   { input: ["card"], output: 2 },
   { input: ["gf"], output: -1 },
 
   { input: ["klo"], output: 0 },
   { input: ["edc"], output: 3 },
-]);
+];
+
+runTests(minOperations, cases);

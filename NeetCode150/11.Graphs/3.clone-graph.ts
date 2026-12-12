@@ -1,4 +1,4 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { createGraph, GraphNode } from "dsa-runner/ds/graph.js";
 
 // LeetCode 133
@@ -8,6 +8,7 @@ import { createGraph, GraphNode } from "dsa-runner/ds/graph.js";
 //   public neighbors: Node[] = [];
 // }
 
+// Time: O(V + E), Space: O(V)
 function cloneGraph(node: GraphNode | null): GraphNode | null {
   if (!node) return node;
 
@@ -34,7 +35,7 @@ function cloneGraph(node: GraphNode | null): GraphNode | null {
 }
 
 // Note: smartCompare automatically handles cycles and compares Graph structures!
-runTests(cloneGraph, [
+const cases: TestCase<typeof cloneGraph>[] = [
   {
     input: [createGraph([[2], [1, 3], [2]])],
     output: createGraph([[2], [1, 3], [2]]),
@@ -57,4 +58,6 @@ runTests(cloneGraph, [
       [1, 3],
     ]),
   },
-]);
+];
+
+runTests(cloneGraph, cases);

@@ -1,8 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
 // LeetCode 297
-
+// Time: O(n), Space: O(n)
 function serialize(root: TreeNode | null): string {
   const arr: (number | null)[] = [];
 
@@ -23,6 +23,8 @@ function serialize(root: TreeNode | null): string {
   }
 }
 
+// LeetCode 297
+// Time: O(n), Space: O(n)
 function deserialize(data: string): TreeNode | null {
   const arr = JSON.parse(data);
   let i = 0;
@@ -44,30 +46,30 @@ function deserialize(data: string): TreeNode | null {
   }
 }
 
+// LeetCode 297
+// Time: O(n), Space: O(n)
 function serializeAndDeserializeBT(root: TreeNode | null): TreeNode | null {
   const serialized = serialize(root);
   return deserialize(serialized);
 }
 
-runTests(
-  serializeAndDeserializeBT,
-  [
-    {
-      input: [createBinaryTree([1, 2, 3, null, null, 4, 5])],
-      output: createBinaryTree([1, 2, 3, null, null, 4, 5]),
-    },
-    {
-      input: [createBinaryTree([])],
-      output: createBinaryTree([]),
-    },
-    {
-      input: [createBinaryTree([1])],
-      output: createBinaryTree([1]),
-    },
-    {
-      input: [createBinaryTree([1, 2])],
-      output: createBinaryTree([1, 2]),
-    },
-  ],
-  { showHint: false },
-);
+const cases: TestCase<typeof serializeAndDeserializeBT>[] = [
+  {
+    input: [createBinaryTree([1, 2, 3, null, null, 4, 5])],
+    output: createBinaryTree([1, 2, 3, null, null, 4, 5]),
+  },
+  {
+    input: [createBinaryTree([])],
+    output: createBinaryTree([]),
+  },
+  {
+    input: [createBinaryTree([1])],
+    output: createBinaryTree([1]),
+  },
+  {
+    input: [createBinaryTree([1, 2])],
+    output: createBinaryTree([1, 2]),
+  },
+];
+
+runTests(serializeAndDeserializeBT, cases, { showHint: false });

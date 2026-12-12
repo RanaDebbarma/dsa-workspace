@@ -1,10 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 127
 
-// O((m^2) * n) time and O(m * n) space complexity
-// m is length of each word
-//n is the number of words in wordList
+// Time: O(m^2 * n), Space: O(m * n) (m = word length, n = wordList.length)
 function ladderLength(
   beginWord: string,
   endWord: string,
@@ -78,7 +76,7 @@ function ladderLength(
   }
 }
 
-runTests(ladderLength, [
+const cases: TestCase<typeof ladderLength>[] = [
   { input: ["cat", "sag", ["bat", "bag", "sag", "dag", "dot"]], output: 4 },
   { input: ["cat", "sag", ["bat", "bag", "sat", "dag", "dot"]], output: 0 },
   {
@@ -86,4 +84,6 @@ runTests(ladderLength, [
     output: 5,
   },
   { input: ["hit", "cog", ["hot", "dot", "dog", "lot", "log"]], output: 0 },
-]);
+];
+
+runTests(ladderLength, cases);

@@ -1,4 +1,9 @@
-// O(n^2)
+import { runTests, type TestCase } from "dsa-runner";
+
+// LeetCode 238
+
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n^2)
 // function productExceptSelf(nums: number[]): number[] {
 //   const res: number[] = [];
 
@@ -18,9 +23,9 @@
 //   return res;
 // }
 
-// O(n) optimizede solution (prefix * postfix)
-import { runTests } from "dsa-runner";
-
+// ────────────────────────────────────────────────────────────────────────────
+// Time: O(n)
+// Space: O(1) (excluding output array)
 function productExceptSelf(nums: number[]): number[] {
   const result = new Array<number>(nums.length);
 
@@ -39,8 +44,11 @@ function productExceptSelf(nums: number[]): number[] {
   return result;
 }
 
-runTests(productExceptSelf, [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof productExceptSelf>[] = [
   { input: [[1, 2, 3, 4]], output: [24, 12, 8, 6] },
   { input: [[1, 2, 4, 6]], output: [48, 24, 12, 8] },
   { input: [[-1, 1, 0, -3, 3]], output: [-0, 0, 9, -0, 0] },
-]);
+];
+
+runTests(productExceptSelf, cases);

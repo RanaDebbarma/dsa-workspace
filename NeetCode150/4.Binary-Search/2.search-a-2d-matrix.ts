@@ -1,5 +1,8 @@
-import { runTests } from "dsa-runner";
+import { runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 74
+
+// Time: O(log(m * n)), Space: O(1)
 const myFunc = function searchMatrix(
   matrix: number[][],
   target: number,
@@ -51,31 +54,29 @@ const myFunc = function searchMatrix(
   return false;
 };
 
-runTests(
-  myFunc,
-  [
-    {
-      input: [
-        [
-          [1, 3, 5, 7],
-          [10, 11, 16, 20],
-          [23, 30, 34, 60],
-        ],
-        7,
+const cases: TestCase<typeof myFunc>[] = [
+  {
+    input: [
+      [
+        [1, 3, 5, 7],
+        [10, 11, 16, 20],
+        [23, 30, 34, 60],
       ],
-      output: true,
-    },
-    {
-      input: [
-        [
-          [1, 3, 5, 7],
-          [10, 11, 16, 20],
-          [23, 30, 34, 60],
-        ],
-        13,
+      7,
+    ],
+    output: true,
+  },
+  {
+    input: [
+      [
+        [1, 3, 5, 7],
+        [10, 11, 16, 20],
+        [23, 30, 34, 60],
       ],
-      output: false,
-    },
-  ],
-  { visualizeInput: true, showStringInput: true },
-);
+      13,
+    ],
+    output: false,
+  },
+];
+
+runTests(myFunc, cases, { visualizeInput: true, showStringInput: true });

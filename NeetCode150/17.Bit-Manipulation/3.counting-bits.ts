@@ -1,10 +1,7 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 338
-
-// k = bits
-// time: O(n x k) / O(n log n)
-// space: O(n) | auxiliary space: O(1);
+// Time: O(n * k) / O(n log n), Space: O(n) (k = bits, auxiliary space: O(1))
 function countingBits(n: number): number[] {
   const res = Array(n + 1).fill(0);
 
@@ -23,9 +20,9 @@ function countingBits(n: number): number[] {
   return res;
 }
 
-// time: O(n)
-// space: O(n) | auxiliary space: O(1)
 // dp approach
+// LeetCode 338
+// Time: O(n), Space: O(n) (auxiliary space: O(1))
 function countingBits_DP(n: number): number[] {
   const dp = Array(n + 1).fill(0);
   for (let i = 1; i <= n; i++) {

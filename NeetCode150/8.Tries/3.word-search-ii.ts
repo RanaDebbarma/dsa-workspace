@@ -1,5 +1,7 @@
 import { runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 212
+
 class TrieNode {
   children: (TrieNode | undefined)[] = new Array(26);
   word: string | null = null;
@@ -23,8 +25,9 @@ class TrieNode {
   }
 }
 
-// LeetCode 212
-// Time: O(m * n * 4 * 3^(L - 1) + S), Space: O(S) (m * n = board size, L = max word length, S = total characters in words)
+// Trie + Backtracking
+// Time: O(m * n * 4 * 3^(L - 1) + S), Space: O(S)
+// (m * n = board size, L = max word length, S = total characters in words)
 function findWords(board: string[][], words: string[]): string[] {
   const root = new TrieNode();
   const res: string[] = [];

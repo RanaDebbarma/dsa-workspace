@@ -2,7 +2,7 @@ import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 63
 
-// ────────────────────────────────────────────────────────────────────────────────────
+// ────────────────────────────────────────────────────────────────────────────
 // source to destination
 // Time: O(ROWS * COLS), Space: O(COLS)
 function uniquePathsWithObstacles_SD(obstacleGrid: number[][]): number {
@@ -34,9 +34,8 @@ function uniquePathsWithObstacles_SD(obstacleGrid: number[][]): number {
   return dp[COLS - 1];
 }
 
-// ────────────────────────────────────────────────────────────────────────────────────
+// ────────────────────────────────────────────────────────────────────────────
 // destination to source
-// LeetCode 63
 // Time: O(M * N), Space: O(N)
 function uniquePathsWithObstacles_DS(grid: number[][]): number {
   const M = grid.length;
@@ -66,7 +65,7 @@ function uniquePathsWithObstacles_DS(grid: number[][]): number {
   return dp[0];
 }
 
-// ────────────────────────────────────────────────────────────────────────────────────
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof uniquePathsWithObstacles_DS>[] = [
   {
     input: [

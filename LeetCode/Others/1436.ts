@@ -1,6 +1,7 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 1436
+
 // Time: O(n), Space: O(n)
 function destCity(paths: string[][]): string {
   const pathMap =  new Map();

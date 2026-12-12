@@ -1,12 +1,16 @@
 import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
+// LeetCode 100
+
 // Two binary trees are considered equivalent if they share the
 // exact same structure and the nodes have the same values.
 
-// LeetCode 100
-// Time: O(n), Space: O(h) (h = tree height)
-const solve = function isSameTree(
+// ────────────────────────────────────────────────────────────────────────────
+// Recursive DFS
+// Time: O(n), Space: O(h)
+// (h = tree height)
+function isSameTree(
   p: TreeNode | null,
   q: TreeNode | null,
 ): boolean {
@@ -14,10 +18,11 @@ const solve = function isSameTree(
   if (!p || !q || p.val !== q.val) return false;
 
   return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
-};
+}
 
-// iterative approach ------ (rare case)
-// const solve = function isSameTree(p: TreeNode | null, q: TreeNode | null): boolean {
+// ────────────────────────────────────────────────────────────────────────────
+// Iterative BFS
+// function isSameTree(p: TreeNode | null, q: TreeNode | null): boolean {
 //   const queue: (TreeNode | null)[] = [p, q];
 
 //   while (queue.length > 0) {
@@ -34,7 +39,8 @@ const solve = function isSameTree(
 //   return true;
 // }
 
-const cases: TestCase<typeof solve>[] = [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof isSameTree>[] = [
   {
     input: [createBinaryTree([1, 2, 3]), createBinaryTree([1, 2, 3])],
     output: true,
@@ -49,4 +55,4 @@ const cases: TestCase<typeof solve>[] = [
   },
 ];
 
-runTests(solve, cases, { visualizeInput: true });
+runTests(isSameTree, cases, { visualizeInput: true });

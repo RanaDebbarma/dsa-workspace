@@ -2,7 +2,8 @@ import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 286
 
-// Optimal soln
+// ────────────────────────────────────────────────────────────────────────────
+// Multi-Source BFS (Optimal)
 // Time: O(m * n), Space: O(m * n)
 function islandsAndTreasure(grid: number[][]): number[][] {
   const ROWS = grid.length;
@@ -50,7 +51,8 @@ function islandsAndTreasure(grid: number[][]): number[][] {
   return grid;
 }
 
-// not optimal
+// ────────────────────────────────────────────────────────────────────────────
+// DFS (Not optimal)
 // function islandsAndTreasure(grid: number[][]): number[][] {
 //   const ROWS = grid.length;
 //   const COLS = grid[0].length;
@@ -87,6 +89,7 @@ function islandsAndTreasure(grid: number[][]): number[][] {
 //   }
 // }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof islandsAndTreasure>[] = [
   {
     input: [

@@ -1,8 +1,10 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 134
-// Time: O(n^2), Space: O(n)
+
+// ────────────────────────────────────────────────────────────────────────────
 // Brute-Force
+// Time: O(n^2), Space: O(n)
 function canCompleteCircuit_BF(gas: number[], cost: number[]): number {
   const n = gas.length;
 
@@ -24,9 +26,9 @@ function canCompleteCircuit_BF(gas: number[], cost: number[]): number {
   }
 }
 
-// LeetCode 134
-// Time: O(n), Space: O(1)
+// ────────────────────────────────────────────────────────────────────────────
 // Greedy
+// Time: O(n), Space: O(1)
 function canCompleteCircuit_G(gas: number[], cost: number[]): number {
   const n = gas.length;
   let start = 0;
@@ -59,6 +61,7 @@ function generateInput() {
 const bigInputGas = generateInput();
 const bigInputCost = generateInput();
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof canCompleteCircuit_G>[] = [
   {
     input: [

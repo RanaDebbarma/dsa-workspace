@@ -1,7 +1,10 @@
 import { runTests, type TestCase } from "dsa-runner";
 import { createLinkedList, ListNode } from "dsa-runner/ds/linked-list.js";
 
-// first approach
+// LeetCode 19
+
+// ────────────────────────────────────────────────────────────────────────────
+// Two-Pass
 // function removeNthFromEnd(head: ListNode | null, n: number): ListNode | null {
 //   let size = 0;
 //   let curr = head;
@@ -30,9 +33,9 @@ import { createLinkedList, ListNode } from "dsa-runner/ds/linked-list.js";
 //   return head;
 // }
 
-// LeetCode 19
+// ────────────────────────────────────────────────────────────────────────────
+// Two Pointers
 // Time: O(n), Space: O(1)
-// better approach
 function removeNthFromEnd(head: ListNode | null, n: number): ListNode | null {
   const dummy = new ListNode(0, head);
 
@@ -56,6 +59,7 @@ function removeNthFromEnd(head: ListNode | null, n: number): ListNode | null {
   return dummy.next;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof removeNthFromEnd>[] = [
   {
     input: [createLinkedList([1, 2, 3, 4, 5]), 2],

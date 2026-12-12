@@ -1,6 +1,8 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 17
+
+// Backtracking
 // Time: O(n * 4^n), Space: O(n)
 function letterCombinations(digits: string): string[] {
   if (digits.length === 0) return [];

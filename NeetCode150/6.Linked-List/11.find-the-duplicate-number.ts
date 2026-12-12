@@ -1,6 +1,7 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 287
+
 // Time: O(n), Space: O(1)
 function findDuplicate(nums: number[]): number {
   let slow = nums[0];

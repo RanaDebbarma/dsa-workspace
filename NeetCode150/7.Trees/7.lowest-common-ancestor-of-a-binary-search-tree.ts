@@ -2,8 +2,10 @@ import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
 // LeetCode 235
-// Time: O(h), Space: O(1) (h = tree height)
-const solve = function lowestCommonAncestor(
+
+// Time: O(h), Space: O(1)
+// (h = tree height)
+function lowestCommonAncestor(
   root: TreeNode | null,
   p: TreeNode | null,
   q: TreeNode | null,
@@ -19,12 +21,12 @@ const solve = function lowestCommonAncestor(
     }
   }
   return null;
-};
+}
 
 const tree1 = createBinaryTree([6, 2, 8, 0, 4, 7, 9, null, null, 3, 5])!;
 const tree2 = createBinaryTree([2, 1])!;
 
-const cases: TestCase<typeof solve>[] = [
+const cases: TestCase<typeof lowestCommonAncestor>[] = [
   {
     input: [tree1, tree1.find(2), tree1.find(8)],
     output: tree1.find(6),
@@ -39,4 +41,4 @@ const cases: TestCase<typeof solve>[] = [
   },
 ];
 
-runTests(solve, cases, { visualizeInput: true });
+runTests(lowestCommonAncestor, cases, { visualizeInput: true });

@@ -1,8 +1,12 @@
 import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
-// o(n^2) time and o(n) space complexity
-// const solve = function diameterOfBinaryTree(root: TreeNode | null): number {
+// LeetCode 543
+
+// ────────────────────────────────────────────────────────────────────────────
+// Brute Force (Iterative DFS)
+// Time: O(n^2), Space: O(n)
+// function diameterOfBinaryTree(root: TreeNode | null): number {
 //   if (!root) return 0;
 
 //   let diameter = 0;
@@ -30,9 +34,11 @@ import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 //   }
 // };
 
-// LeetCode 543
-// Time: O(n), Space: O(h) (h = tree height, worst case O(n))
-const solve = function diameterOfBinaryTree(root: TreeNode | null): number {
+// ────────────────────────────────────────────────────────────────────────────
+// Recursive DFS
+// Time: O(n), Space: O(h)
+// (h = tree height, worst case O(n))
+function diameterOfBinaryTree(root: TreeNode | null): number {
   let diameter = 0;
 
   dfs(root);
@@ -48,9 +54,10 @@ const solve = function diameterOfBinaryTree(root: TreeNode | null): number {
 
     return 1 + Math.max(left, right);
   }
-};
+}
 
-const cases: TestCase<typeof solve>[] = [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof diameterOfBinaryTree>[] = [
   {
     input: [createBinaryTree([1, null, 2, 3, 4, 5])],
     output: 3,
@@ -65,4 +72,4 @@ const cases: TestCase<typeof solve>[] = [
   },
 ];
 
-runTests(solve, cases, { visualizeInput: true });
+runTests(diameterOfBinaryTree, cases, { visualizeInput: true });

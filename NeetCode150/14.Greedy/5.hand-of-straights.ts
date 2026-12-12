@@ -1,8 +1,10 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 846
-// Time: O(n^2), Space: O(n)
+
+// ────────────────────────────────────────────────────────────────────────────
 // First approach
+// Time: O(n^2), Space: O(n)
 function isNStraightHand_BF(hand: number[], groupSize: number): boolean {
   const n = hand.length;
   const visited = new Set();
@@ -38,10 +40,10 @@ function isNStraightHand_BF(hand: number[], groupSize: number): boolean {
   }
 }
 
-// LeetCode 846
-// Time: O(n log n), Space: O(n)
+// ────────────────────────────────────────────────────────────────────────────
 // Greedy + Frequency Map
-function isNStraightHand(hand: number[], groupSize: number): boolean {
+// Time: O(n log n), Space: O(n)
+function isNStraightHand_OPT(hand: number[], groupSize: number): boolean {
   const n = hand.length;
 
   if (n % groupSize !== 0) return false;
@@ -88,18 +90,19 @@ function generateInput() {
 
 const bigInput = generateInput();
 
-const cases: TestCase<typeof isNStraightHand>[] = [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof isNStraightHand_OPT>[] = [
   { input: [[1, 2, 3, 6, 2, 3, 4, 7, 8], 3], output: true },
   { input: [[1, 2, 3, 4, 5], 4], output: false },
   { input: [[1, 2, 4, 2, 3, 5, 3, 4], 4], output: true },
   { input: [[1, 2, 3, 3, 4, 5, 6, 7], 4], output: false },
   {
     input: [bigInput, 4],
-    output: isNStraightHand(bigInput, 4),
+    output: isNStraightHand_OPT(bigInput, 4),
     // output: true,
     showStringInput: false,
   },
 ];
 
-runTests(isNStraightHand, cases);
-runCompare([isNStraightHand_BF, isNStraightHand], cases);
+runTests(isNStraightHand_OPT, cases);
+runCompare([isNStraightHand_BF, isNStraightHand_OPT], cases);

@@ -1,6 +1,8 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 40
+
+// Backtracking
 // Time: O(n * 2^n), Space: O(n) (excluding output)
 function combinationSum2(nums: number[], target: number): number[][] {
   const res: number[][] = [];

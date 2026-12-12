@@ -1,5 +1,7 @@
 import { runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 1046
+
 class Heap<T = number> {
   private h: T[] = [];
   constructor(
@@ -62,7 +64,7 @@ class Heap<T = number> {
   }
 }
 
-// LeetCode 1046
+// Max-Heap
 // Time: O(n log n), Space: O(n)
 function lastStoneWeight(stones: number[]): number {
   const maxHeap = new Heap(stones, (a, b) => b - a);

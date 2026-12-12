@@ -2,8 +2,11 @@ import { runTests, type TestCase } from "dsa-runner";
 import { createLinkedList, ListNode } from "dsa-runner/ds/linked-list.js";
 
 // LeetCode 23
-// Time: O(N log k), Space: O(1) (N = total nodes, k = number of lists)
-const solve = function mergeKLists(
+
+// Divide and Conquer
+// Time: O(N log k), Space: O(1)
+// (N = total nodes, k = number of lists)
+function mergeKLists(
   lists: Array<ListNode | null>,
 ): ListNode | null {
   let interval = 1;
@@ -40,9 +43,9 @@ const solve = function mergeKLists(
 
     return dummy.next;
   }
-};
+}
 
-const cases: TestCase<typeof solve>[] = [
+const cases: TestCase<typeof mergeKLists>[] = [
   {
     input: [
       [
@@ -63,4 +66,4 @@ const cases: TestCase<typeof solve>[] = [
   },
 ];
 
-runTests(solve, cases);
+runTests(mergeKLists, cases);

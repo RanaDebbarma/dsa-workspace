@@ -1,7 +1,9 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
-// Brute-Force
 // LeetCode 152
+
+// ────────────────────────────────────────────────────────────────────────────
+// Brute-Force
 // Time: O(n^2), Space: O(1)
 function maxProduct_BF(nums: number[]): number {
   const n = nums.length;
@@ -18,8 +20,8 @@ function maxProduct_BF(nums: number[]): number {
   return maxP;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // DP (Kadane's variation)
-// LeetCode 152
 // Time: O(n), Space: O(1)
 function maxProduct_OPT(nums: number[]): number {
   const n = nums.length;
@@ -43,6 +45,7 @@ function maxProduct_OPT(nums: number[]): number {
   return result;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof maxProduct_OPT>[] = [
   { input: [[2, 3, -2, 4]], output: 6 },
   { input: [[-2, 0, -1]], output: 0 },

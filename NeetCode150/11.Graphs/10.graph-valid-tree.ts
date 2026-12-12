@@ -1,6 +1,8 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 261
+
+// BFS
 // Time: O(V + E), Space: O(V + E)
 function validTree(n: number, edges: number[][]): boolean {
   // A tree with n nodes must have exactly n - 1 edges

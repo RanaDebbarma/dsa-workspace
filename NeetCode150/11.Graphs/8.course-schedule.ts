@@ -2,7 +2,8 @@ import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 207
 
-// first approach
+// ────────────────────────────────────────────────────────────────────────────
+// DFS (First Approach)
 // function canFinish(numCourses: number, prerequisites: number[][]): boolean {
 //   const reqMap = new Map<number, number[]>();
 //   const visited = new Set<number>();
@@ -39,6 +40,7 @@ import { runTests, type TestCase } from "dsa-runner";
 //   }
 // }
 
+// ────────────────────────────────────────────────────────────────────────────
 // DFS + 3-state
 // Time: O(V + E), Space: O(V + E)
 function canFinish(numCourses: number, prerequisites: number[][]): boolean {
@@ -83,6 +85,7 @@ function canFinish(numCourses: number, prerequisites: number[][]): boolean {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof canFinish>[] = [
   { input: [2, [[0, 1]]], output: true },
   {

@@ -1,6 +1,7 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 408
+
 // Time: O(n), Space: O(1)
 function validWordAbbreviation(word: string, abbr: string): boolean {
   if (word.length < abbr.length) return false;

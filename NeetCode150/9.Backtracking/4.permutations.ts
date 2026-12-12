@@ -2,6 +2,8 @@ import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 46
 
+// ────────────────────────────────────────────────────────────────────────────
+// Backtracking (Used Array)
 // function permute(nums: number[]): number[][] {
 //   const res: number[][] = [];
 //   const used = new Array(nums.length).fill(false);
@@ -35,9 +37,9 @@ import { runTests, type TestCase } from "dsa-runner";
 //   }
 // }
 
-// LeetCode 46
+// ────────────────────────────────────────────────────────────────────────────
+// Backtracking (In-Place Swap)
 // Time: O(n * n!), Space: O(n) (excluding output)
-// alternate
 function permute(nums: number[]): number[][] {
   const res: number[][] = [];
 
@@ -65,6 +67,7 @@ function permute(nums: number[]): number[][] {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof permute>[] = [
   {
     input: [[1, 2, 3]],

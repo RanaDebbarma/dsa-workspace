@@ -1,7 +1,10 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 81
-// Time: O(n), Space: O(1) (brute-force linear search)
+
+// ────────────────────────────────────────────────────────────────────────────
+// Brute Force (Linear Search)
+// Time: O(n), Space: O(1)
 function search_BF(nums: number[], target: number): boolean {
   for (let i = 0; i < nums.length; i++) {
     if (nums[i] === target) return true;
@@ -10,7 +13,8 @@ function search_BF(nums: number[], target: number): boolean {
   return false;
 }
 
-// LeetCode 81
+// ────────────────────────────────────────────────────────────────────────────
+// Binary Search
 // Time: O(log n) average, O(n) worst case, Space: O(1)
 function search_OA(nums: number[], target: number): boolean {
   let l = 0;
@@ -47,6 +51,7 @@ function search_OA(nums: number[], target: number): boolean {
   return false;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof search_OA>[] = [
   { input: [[3, 4, 4, 5, 6, 1, 2, 2], 1], output: true },
   { input: [[3, 5, 6, 0, 0, 1, 2], 4], output: false },

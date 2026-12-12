@@ -1,6 +1,7 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 3863
+
 // Time: O(n), Space: O(1)
 function minOperations(s: string): number {
   const n = s.length;

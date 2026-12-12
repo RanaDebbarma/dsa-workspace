@@ -1,12 +1,11 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 139
 
-// n: s.length; k: wordDict.length; L: max dic word length;
-
-// time: O(k^n * k * L)
-// time: O(n)
+// ────────────────────────────────────────────────────────────────────────────
 // Brute-Force
+// Time: O(k^n * k * L), Space: O(n)
+// (n = s.length, k = wordDict.length, L = max dict word length)
 function wordBreak_BF(s: string, wordDict: string[]): boolean {
   const n = s.length;
 
@@ -36,9 +35,10 @@ function wordBreak_BF(s: string, wordDict: string[]): boolean {
   }
 }
 
-// time: O(n x k x L)
-// time: O(n)
+// ────────────────────────────────────────────────────────────────────────────
 // Top-down memoization
+// Time: O(n * k * L), Space: O(n)
+// (n = s.length, k = wordDict.length, L = max dict word length)
 function wordBreak_TDM(s: string, wordDict: string[]): boolean {
   const n = s.length;
   const memo = new Array(n).fill(-1);
@@ -67,9 +67,10 @@ function wordBreak_TDM(s: string, wordDict: string[]): boolean {
   }
 }
 
-// Time: O(n x k x L)
-// Space: O(n)
+// ────────────────────────────────────────────────────────────────────────────
 // Bottom-up tabulation
+// Time: O(n * k * L), Space: O(n)
+// (n = s.length, k = wordDict.length, L = max dict word length)
 function wordBreak_BUT(s: string, wordDict: string[]): boolean {
   const n = s.length;
   const dp = new Array(n + 1).fill(false);
@@ -102,6 +103,7 @@ function wordBreak_BUT(s: string, wordDict: string[]): boolean {
 }
 
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof wordBreak_BUT>[] = [
   { input: ["leetcode", ["leet", "code"]], output: true },
   { input: ["applepenapple", ["apple", "pen"]], output: true },

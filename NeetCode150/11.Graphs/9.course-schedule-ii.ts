@@ -2,7 +2,8 @@ import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 210
 
-// DFS + 3 state
+// ────────────────────────────────────────────────────────────────────────────
+// DFS + 3-state
 // function findOrder(numCourses: number, prerequisites: number[][]): number[] {
 //   const order: number[] = [];
 //   const preReqMap = new Map<number, number[]>();
@@ -39,6 +40,7 @@ import { runTests, type TestCase } from "dsa-runner";
 //   }
 // }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Kahn's Algorithm (BFS)
 // Time: O(V + E), Space: O(V + E)
 function findOrder(numCourses: number, prerequisites: number[][]): number[] {
@@ -80,6 +82,7 @@ function findOrder(numCourses: number, prerequisites: number[][]): number[] {
   return order.length === numCourses ? order : [];
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof findOrder>[] = [
   { input: [1, []], output: [0] },
   { input: [2, [[1, 0]]], output: [0, 1] },

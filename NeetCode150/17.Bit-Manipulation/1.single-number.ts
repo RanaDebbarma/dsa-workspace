@@ -1,6 +1,7 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 136
+
 // Time: O(n), Space: O(1)
 function singleNumber(nums: number[]): number {
   let res = 0;

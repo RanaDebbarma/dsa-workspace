@@ -1,5 +1,7 @@
 import { runClassTests, type ClassTestCase } from "dsa-runner";
 
+// LeetCode 703
+
 class Heap<T = number> {
   private h: T[] = [];
 
@@ -67,7 +69,7 @@ class Heap<T = number> {
   }
 }
 
-// LeetCode 703
+// Min-Heap
 // Time: O(n log k) init, O(log k) add, Space: O(k)
 class KthLargest {
   minHeap: Heap<number>;

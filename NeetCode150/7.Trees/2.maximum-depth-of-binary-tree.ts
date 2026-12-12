@@ -1,16 +1,21 @@
-import { runTests, type TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
 // LeetCode 104
-// Time: O(n), Space: O(h) (h = tree height; worst case n, best case log n)
-const solve = function maxDepth(root: TreeNode | null): number {
-  if (!root) return 0;
-  return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
-};
 
-// LeetCode 104
-// Time: O(n), Space: O(n) (iterative BFS)
-function maxDepth(root: TreeNode | null): number {
+// ────────────────────────────────────────────────────────────────────────────
+// Recursive DFS
+// Time: O(n), Space: O(h)
+// (h = tree height; worst case n, best case log n)
+function maxDepth_DFS(root: TreeNode | null): number {
+  if (!root) return 0;
+  return 1 + Math.max(maxDepth_DFS(root.left), maxDepth_DFS(root.right));
+}
+
+// ────────────────────────────────────────────────────────────────────────────
+// Iterative BFS
+// Time: O(n), Space: O(n)
+function maxDepth_BFS(root: TreeNode | null): number {
   if (!root) return 0;
 
   let depth = 0;
@@ -34,7 +39,8 @@ function maxDepth(root: TreeNode | null): number {
   return depth;
 }
 
-const cases: TestCase<typeof solve>[] = [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof maxDepth_DFS>[] = [
   {
     input: [createBinaryTree([1, 2, 3, null, null, 4])],
     output: 3,
@@ -49,4 +55,5 @@ const cases: TestCase<typeof solve>[] = [
   },
 ];
 
-runTests(solve, cases, { visualizeInput: true });
+runTests(maxDepth_DFS, cases, { visualizeInput: true });
+runCompare([maxDepth_DFS, maxDepth_BFS], cases);

@@ -1,7 +1,8 @@
 import { runTests, type TestCase } from "dsa-runner";
 
-// Brian Kernighan's Algorithm
 // LeetCode 191
+
+// Brian Kernighan's Algorithm
 // Time: O(k), Space: O(1) (k = number of set bits)
 function hammingWegiht(n: number): number {
   let ones = 0;

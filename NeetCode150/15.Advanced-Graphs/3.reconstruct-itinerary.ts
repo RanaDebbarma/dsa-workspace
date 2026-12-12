@@ -1,7 +1,8 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
-// Hierholzer's Algorithm (Eulerian Path
 // LeetCode 332
+
+// Hierholzer's Algorithm (Eulerian Path
 // Time: O(E log E), Space: O(E)
 function findItinerary(tickets: string[][]): string[] {
   const path: string[] = [];

@@ -1,6 +1,8 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 131
+
+// Backtracking
 // Time: O(n * 2^n), Space: O(n)
 function partition(s: string): string[][] {
   const partitions: string[][] = [];

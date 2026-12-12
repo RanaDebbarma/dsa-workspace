@@ -2,7 +2,8 @@ import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 323
 
-// recursive
+// ────────────────────────────────────────────────────────────────────────────
+// Recursive DFS
 // function countComponents(n: number, edges: number[][]): number {
 //   const graph: number[][] = Array.from({ length: n }, () => []);
 //   const visited = new Set<number>();
@@ -33,7 +34,8 @@ import { runTests, type TestCase } from "dsa-runner";
 //   }
 // }
 
-// itterative
+// ────────────────────────────────────────────────────────────────────────────
+// Iterative DFS
 // Time: O(V + E), Space: O(V + E)
 function countComponents(n: number, edges: number[][]): number {
   const graph: number[][] = Array.from({ length: n }, () => []);
@@ -68,6 +70,7 @@ function countComponents(n: number, edges: number[][]): number {
   return component;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof countComponents>[] = [
   {
     input: [

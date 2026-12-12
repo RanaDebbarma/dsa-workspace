@@ -1,11 +1,15 @@
 import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
+// LeetCode 110
+
 // A height-balanced binary tree is defined as a binary tree in which the left and
 // right subtrees of every node differ in height by no more than 1.
 
-// o(n^2) time and o(h) space
-// const solve = function isBalanced(root: TreeNode | null): boolean {
+// ────────────────────────────────────────────────────────────────────────────
+// Top-Down Recursion
+// Time: O(n^2), Space: O(h)
+// function isBalanced(root: TreeNode | null): boolean {
 //   if (!root) return true;
 
 //   const left = height(root.left);
@@ -20,9 +24,11 @@ import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 //   }
 // };
 
-// LeetCode 110
-// Time: O(n), Space: O(h) (h = tree height, worst case O(n))
-const solve = function isBalanced(root: TreeNode | null): boolean {
+// ────────────────────────────────────────────────────────────────────────────
+// Bottom-Up DFS
+// Time: O(n), Space: O(h)
+// (h = tree height, worst case O(n))
+function isBalanced(root: TreeNode | null): boolean {
   return height(root) !== -1;
 
   function height(node: TreeNode | null): number {
@@ -37,9 +43,10 @@ const solve = function isBalanced(root: TreeNode | null): boolean {
     if (Math.abs(left - right) > 1) return -1;
     return 1 + Math.max(left, right);
   }
-};
+}
 
-const cases: TestCase<typeof solve>[] = [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof isBalanced>[] = [
   {
     input: [createBinaryTree([3, 9, 20, null, null, 15, 7])],
     output: true,
@@ -64,4 +71,4 @@ const cases: TestCase<typeof solve>[] = [
   },
 ];
 
-runTests(solve, cases, { visualizeInput: true });
+runTests(isBalanced, cases, { visualizeInput: true });

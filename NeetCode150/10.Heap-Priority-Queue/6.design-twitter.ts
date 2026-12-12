@@ -1,5 +1,7 @@
 import { runClassTests, type ClassTestCase } from "dsa-runner";
 
+// LeetCode 355
+
 type Post = { postId: number; time: number };
 type UserProfile = {
   userId: number;
@@ -7,8 +9,9 @@ type UserProfile = {
   posts: Post[];
 };
 
-// LeetCode 355
-// Time: O(1) postTweet/follow/unfollow, O(f log f) getNewsFeed (f = followees), Space: O(u + p + e)
+// Hash Map + Max-Heap
+// Time: O(1) postTweet/follow/unfollow, O(f log f) getNewsFeed, Space: O(u + p + e)
+// (f = followees, u = users, p = posts, e = edges)
 class Twitter {
   users = new Map<number, UserProfile>();
   globalTime: number = 0;

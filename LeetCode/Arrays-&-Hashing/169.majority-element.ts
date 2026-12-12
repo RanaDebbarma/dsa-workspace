@@ -1,6 +1,10 @@
 import { runTests, type TestCase } from "dsa-runner";
 
-// intuitive o(n) time and o(n) space complexity
+// LeetCode 169
+
+// ────────────────────────────────────────────────────────────────────────────
+// Hash Map
+// Time: O(n), Space: O(n)
 // function majorityElement(nums: number[]): number {
 //   const count = new Map<number, number>();
 //   let maj = 0;
@@ -19,8 +23,9 @@ import { runTests, type TestCase } from "dsa-runner";
 //   return maj;
 // }
 
-// LeetCode 169
-// Time: O(n), Space: O(1) (Boyer–Moore Voting Algorithm)
+// ────────────────────────────────────────────────────────────────────────────
+// Boyer–Moore Voting Algorithm
+// Time: O(n), Space: O(1)
 function majorityElement(nums: number[]): number {
   let res = 0;
   let count = 0;
@@ -37,6 +42,7 @@ function majorityElement(nums: number[]): number {
   return res;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof majorityElement>[] = [
   { input: [[5, 5, 1, 1, 1, 5, 5]], output: 5 },
   { input: [[2, 2, 2]], output: 2 },

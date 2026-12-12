@@ -1,6 +1,8 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 22
+
+// Backtracking
 // Time: O(4^n / sqrt(n)), Space: O(n)
 function generateParentheses(n: number): string[] {
   let strs: string[] = [];

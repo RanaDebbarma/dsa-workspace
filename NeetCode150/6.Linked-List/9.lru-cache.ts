@@ -1,6 +1,9 @@
 import { runClassTests, type ClassTestCase } from "dsa-runner";
 
-// Production (without linkedlists)
+// LeetCode 146
+
+// ────────────────────────────────────────────────────────────────────────────
+// Map (Without Linked List)
 // class LRUCache {
 //     private capacity: number;
 //     private cache: Map<number, number>;
@@ -35,7 +38,7 @@ import { runClassTests, type ClassTestCase } from "dsa-runner";
 //     }
 // }
 
-// Optimzed -------------- (Custom Doubly Linked List)
+// ────────────────────────────────────────────────────────────────────────────
 class CacheNode {
     key: number;
     value: number;
@@ -48,7 +51,7 @@ class CacheNode {
     }
 }
 
-// LeetCode 146
+// Doubly Linked List + Hash Map
 // Time: O(1) per get/put, Space: O(capacity)
 class LRUCache {
     private capacity: number;
@@ -114,6 +117,7 @@ class LRUCache {
     }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: ClassTestCase[] = [
   {
     operations: [

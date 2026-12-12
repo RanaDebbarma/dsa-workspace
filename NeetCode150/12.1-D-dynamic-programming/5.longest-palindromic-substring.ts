@@ -1,7 +1,9 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
-// Brute-Force
 // LeetCode 5
+
+// ────────────────────────────────────────────────────────────────────────────
+// Brute-Force
 // Time: O(n^3), Space: O(n)
 function longestPalindrome_BF(s: string): string {
   const n = s.length;
@@ -28,8 +30,8 @@ function longestPalindrome_BF(s: string): string {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Bottom-Up — Tabulation
-// LeetCode 5
 // Time: O(n^2), Space: O(n^2)
 function longestPalindrome_BU(s: string): string {
   const n = s.length;
@@ -62,8 +64,8 @@ function longestPalindrome_BU(s: string): string {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Expand Around Center
-// LeetCode 5
 // Time: O(n^2), Space: O(1) auxiliary space (excluding the returned string)
 function longestPalindrome_EAC(s: string): string {
   const n = s.length;
@@ -97,6 +99,7 @@ function longestPalindrome_EAC(s: string): string {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof longestPalindrome_EAC>[] = [
   // { input: ["ababd"], output: "bab" },
   // { input: ["abbc"], output: "bb" },

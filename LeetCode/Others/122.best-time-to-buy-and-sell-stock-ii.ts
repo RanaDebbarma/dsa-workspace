@@ -1,6 +1,7 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 122
+
 // Time: O(n), Space: O(1)
 function maxProfit(prices: number[]): number {
   let totalProfit = 0;

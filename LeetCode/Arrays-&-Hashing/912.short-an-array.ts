@@ -1,7 +1,9 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 912
-// Time: O(1), Space: O(1) (stub)
+
+// Stub
+// Time: O(1), Space: O(1)
 function shortArray(nums: number[]): number[] {
   return [];
 }

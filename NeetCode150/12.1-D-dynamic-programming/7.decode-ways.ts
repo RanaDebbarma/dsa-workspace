@@ -1,7 +1,9 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
-// Brute-force
 // LeetCode 91
+
+// ────────────────────────────────────────────────────────────────────────────
+// Brute-force
 // Time: O(2^n), Space: O(n)
 function numDecodings_BF(s: string): number {
   const n = s.length;
@@ -26,8 +28,8 @@ function numDecodings_BF(s: string): number {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Top-down + memoization
-// LeetCode 91
 // Time: O(n), Space: O(n)
 function numDecodings_TDM(s: string): number {
   const n = s.length;
@@ -51,8 +53,8 @@ function numDecodings_TDM(s: string): number {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Bottom-up + tabulation
-// LeetCode 91
 // Time: O(n), Space: O(n)
 function numDecodings_BUT(s: string): number {
   const n = s.length;
@@ -77,8 +79,8 @@ function numDecodings_BUT(s: string): number {
   return dp[n];
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Bottom-up + space optimized
-// LeetCode 91
 // Time: O(n), Space: O(1)
 function numDecodings_BUSO(s: string): number {
   const n = s.length;
@@ -108,6 +110,7 @@ function numDecodings_BUSO(s: string): number {
   return prev1;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof numDecodings_BF>[] = [
   { input: ["12"], output: 2 },
   { input: ["01"], output: 0 },

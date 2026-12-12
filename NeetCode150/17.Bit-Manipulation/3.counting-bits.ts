@@ -1,8 +1,10 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 338
+
+// ────────────────────────────────────────────────────────────────────────────
 // Time: O(n * k) / O(n log n), Space: O(n) (k = bits, auxiliary space: O(1))
-function countingBits(n: number): number[] {
+function countingBits_BF(n: number): number[] {
   const res = Array(n + 1).fill(0);
 
   for (let i = 1; i <= n; i++) {
@@ -20,8 +22,8 @@ function countingBits(n: number): number[] {
   return res;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // dp approach
-// LeetCode 338
 // Time: O(n), Space: O(n) (auxiliary space: O(1))
 function countingBits_DP(n: number): number[] {
   const dp = Array(n + 1).fill(0);
@@ -32,7 +34,8 @@ function countingBits_DP(n: number): number[] {
   return dp;
 }
 
-const cases: TestCase<typeof countingBits>[] = [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof countingBits_BF>[] = [
   { input: [2], output: [0, 1, 1] },
   { input: [5], output: [0, 1, 1, 2, 1, 2] },
   { input: [4], output: [0, 1, 1, 2, 1] },
@@ -42,4 +45,4 @@ const cases: TestCase<typeof countingBits>[] = [
 ];
 
 runTests(countingBits_DP, cases, { hideBigOutput: true });
-runCompare([countingBits, countingBits_DP], cases);
+runCompare([countingBits_BF, countingBits_DP], cases);

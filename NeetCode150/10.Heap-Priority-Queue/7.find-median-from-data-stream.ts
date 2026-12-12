@@ -1,6 +1,8 @@
 import { runClassTests, type ClassTestCase } from "dsa-runner";
 
 // LeetCode 295
+
+// Two Heaps (Max-Heap + Min-Heap)
 // Time: O(log n) addNum, O(1) findMedian, Space: O(n)
 class MedianFinder {
   lowerHalf: CustomHeap<number>; // maxHeap

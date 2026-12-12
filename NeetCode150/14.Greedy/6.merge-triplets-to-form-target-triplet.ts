@@ -1,8 +1,10 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 1899
-// Time: O(2^n), Space: O(n)
+
+// ────────────────────────────────────────────────────────────────────────────
 // Brute-Force (Back-Tracking)
+// Time: O(2^n), Space: O(n)
 function mergeTriplets_BF(triplets: number[][], target: number[]): boolean {
   const n = triplets.length;
 
@@ -30,10 +32,10 @@ function mergeTriplets_BF(triplets: number[][], target: number[]): boolean {
   }
 }
 
-// LeetCode 1899
-// Time: O(n), Space: O(1)
+// ────────────────────────────────────────────────────────────────────────────
 // Optimized (Greedy)
-function mergeTriplets(triplets: number[][], target: number[]): boolean {
+// Time: O(n), Space: O(1)
+function mergeTriplets_OPT(triplets: number[][], target: number[]): boolean {
   const merged = [0, 0, 0];
 
   for (const triplet of triplets) {
@@ -50,7 +52,8 @@ function mergeTriplets(triplets: number[][], target: number[]): boolean {
   return merged.every((val, i) => val === target[i]);
 }
 
-const cases: TestCase<typeof mergeTriplets>[] = [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof mergeTriplets_OPT>[] = [
   // leetcode
   {
     input: [
@@ -110,5 +113,5 @@ const cases: TestCase<typeof mergeTriplets>[] = [
   },
 ];
 
-runTests(mergeTriplets, cases, { visualizeInput: false });
-runCompare([mergeTriplets_BF, mergeTriplets], cases);
+runTests(mergeTriplets_OPT, cases, { visualizeInput: false });
+runCompare([mergeTriplets_BF, mergeTriplets_OPT], cases);

@@ -2,6 +2,8 @@ import { matrixToString, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 51
 
+// ────────────────────────────────────────────────────────────────────────────
+// Backtracking (Hash Sets)
 // function solveNQueens(n: number): string[][] {
 //   const boards: string[][] = [];
 
@@ -41,9 +43,9 @@ import { matrixToString, runTests, type TestCase } from "dsa-runner";
 //   }
 // }
 
-// LeetCode 51
+// ────────────────────────────────────────────────────────────────────────────
+// Backtracking (Boolean Arrays)
 // Time: O(n!), Space: O(n^2)
-// using boolean array instead of set
 function solveNQueens(n: number): string[][] {
   const boards: string[][] = [];
 
@@ -98,6 +100,7 @@ function solveNQueens(n: number): string[][] {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof solveNQueens>[] = [
   {
     input: [4],

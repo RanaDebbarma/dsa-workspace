@@ -3,7 +3,7 @@ import { serializeForDisplay } from "dsa-runner/render/display.js";
 
 // LeetCode 62
 
-// ─────────────────────────────────────────────────────────────────────────────────
+// ────────────────────────────────────────────────────────────────────────────
 // Top-Down Memo
 // Time: O(m * n), Space: O(m * n)
 function uniquePaths_TDM(m: number, n: number): number {
@@ -24,7 +24,7 @@ function uniquePaths_TDM(m: number, n: number): number {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────────
+// ────────────────────────────────────────────────────────────────────────────
 // Bottom-up DP (Tabulation)
 // Time: O(m * n), Space: O(m * n)
 function uniquePaths_BUT(m: number, n: number): number {
@@ -53,7 +53,7 @@ function uniquePaths_BUT(m: number, n: number): number {
   return dp[0][0];
 }
 
-// ─────────────────────────────────────────────────────────────────────────────────
+// ────────────────────────────────────────────────────────────────────────────
 // Bottom-up tabulation [with padding]
 // Time: O(m * n), Space: O(m * n)
 function uniquePaths_BUTP(m: number, n: number): number {
@@ -71,7 +71,7 @@ function uniquePaths_BUTP(m: number, n: number): number {
   return dp[0][0];
 }
 
-// ─────────────────────────────────────────────────────────────────────────────────
+// ────────────────────────────────────────────────────────────────────────────
 // Bottom-up DP (Space Optimized)
 // Time: O(m * n), Space: O(n)
 function uniquePaths_SO(m: number, n: number): number {
@@ -93,7 +93,7 @@ function uniquePaths_SO(m: number, n: number): number {
   return dp[n - 1];
 }
 
-// ─────────────────────────────────────────────────────────────────────────────────
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof uniquePaths_BUT>[] = [
   { input: [3, 7], output: 28 },
   { input: [3, 2], output: 3 },

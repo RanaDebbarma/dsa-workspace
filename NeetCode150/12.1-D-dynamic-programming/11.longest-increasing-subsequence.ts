@@ -1,10 +1,10 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 300
 
-// time: O(2 ^ n)
-// space: O(n)
+// ────────────────────────────────────────────────────────────────────────────
 // Brute-Force (Backtrack)
+// Time: O(2^n), Space: O(n)
 function lengthOfLIS_BF(nums: number[]): number {
   const n = nums.length;
   let maxLen = 0;
@@ -26,9 +26,9 @@ function lengthOfLIS_BF(nums: number[]): number {
   }
 }
 
-// time: O(n²)
-// space: O(n)
+// ────────────────────────────────────────────────────────────────────────────
 // Top-Down Memoization
+// Time: O(n²), Space: O(n)
 function lengthOfLIS_TDM(nums: number[]): number {
   const n = nums.length;
   const memo = Array(n).fill(0);
@@ -53,9 +53,9 @@ function lengthOfLIS_TDM(nums: number[]): number {
   }
 }
 
-// time: O(n²)
-// space: O(n)
+// ────────────────────────────────────────────────────────────────────────────
 // Bottom-Up Tabulation
+// Time: O(n²), Space: O(n)
 function lengthOfLIS_BUT(nums: number[]): number {
   const n = nums.length;
   const dp = Array(n).fill(1); // LIS ending at each index (minimum length = 1)
@@ -72,10 +72,9 @@ function lengthOfLIS_BUT(nums: number[]): number {
   return Math.max(...dp); // LIS can end at any index
 }
 
-// time: O(n long n)
-// space: O(n)
-// Binary search + Greedy
-// Intuitive format
+// ────────────────────────────────────────────────────────────────────────────
+// Binary search + Greedy (Intuitive format)
+// Time: O(n log n), Space: O(n)
 function lengthOfLIS_BSG_I(nums: number[]): number {
   const n = nums.length;
   const temp: number[] = [nums[0]];
@@ -107,7 +106,9 @@ function lengthOfLIS_BSG_I(nums: number[]): number {
   }
 }
 
-// Cleaner format
+// ────────────────────────────────────────────────────────────────────────────
+// Binary search + Greedy (Cleaner format)
+// Time: O(n log n), Space: O(n)
 function lengthOfLIS_BSG_C(nums: number[]): number {
   const tails: number[] = [];
 
@@ -131,6 +132,7 @@ function lengthOfLIS_BSG_C(nums: number[]): number {
   return tails.length;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof lengthOfLIS_BUT>[] = [
   { input: [[10, 9, 2, 5, 3, 7, 101, 18]], output: 4 },
   { input: [[0, 1, 0, 3, 2, 3]], output: 4 },

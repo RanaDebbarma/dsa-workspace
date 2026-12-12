@@ -2,6 +2,8 @@ import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 90
 
+// ────────────────────────────────────────────────────────────────────────────
+// Backtracking (Include / Exclude)
 // function subsetsWithDup(nums: number[]): number[][] {
 //   const res: number[][] = [];
 
@@ -26,8 +28,8 @@ import { runTests, type TestCase } from "dsa-runner";
 //   }
 // }
 
-// alternate
-// LeetCode 90
+// ────────────────────────────────────────────────────────────────────────────
+// Backtracking (Loop + Duplicate Skip)
 // Time: O(n * 2^n), Space: O(n)
 function subsetsWithDup(nums: number[]): number[][] {
   const res: number[][] = [];
@@ -51,6 +53,7 @@ function subsetsWithDup(nums: number[]): number[][] {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof subsetsWithDup>[] = [
   { input: [[1, 2, 1]], output: [[], [1], [1, 2], [1, 1], [1, 2, 1], [2]] },
   { input: [[7, 7]], output: [[], [7], [7, 7]] },

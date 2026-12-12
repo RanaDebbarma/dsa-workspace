@@ -2,7 +2,8 @@ import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 417
 
-// recursive version
+// ────────────────────────────────────────────────────────────────────────────
+// Recursive DFS
 // function pacificAtlantic(heights: number[][]): number[][] {
 //   const ROWS = heights.length;
 //   const COLS = heights[0].length;
@@ -65,7 +66,8 @@ import { runTests, type TestCase } from "dsa-runner";
 //   }
 // }
 
-// iterative version
+// ────────────────────────────────────────────────────────────────────────────
+// Iterative DFS
 // Time: O(m * n), Space: O(m * n)
 function pacificAtlantic(heights: number[][]): number[][] {
   const ROWS = heights.length;
@@ -131,7 +133,8 @@ function pacificAtlantic(heights: number[][]): number[][] {
   }
 }
 
-// scallable to billions of cells (unnecessary for lc)
+// ────────────────────────────────────────────────────────────────────────────
+// Scalable Bitmask DFS (unnecessary for LeetCode)
 // function pacificAtlantic(heights: number[][]): number[][] {
 //   const ROWS = heights.length;
 //   const COLS = heights[0].length;
@@ -236,6 +239,7 @@ function pacificAtlantic(heights: number[][]): number[][] {
 //   return res;
 // }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof pacificAtlantic>[] = [
   {
     input: [

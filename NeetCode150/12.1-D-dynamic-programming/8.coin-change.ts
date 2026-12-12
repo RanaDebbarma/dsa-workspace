@@ -1,8 +1,11 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
-// BFS solution
 // LeetCode 322
-// Time: O(A * C), Space: O(A) (A = amount, C = coins.length)
+
+// ────────────────────────────────────────────────────────────────────────────
+// BFS solution
+// Time: O(A * C), Space: O(A)
+// (A = amount, C = coins.length)
 function coinChange_BFS(coins: number[], amount: number): number {
   const que = [0];
   const visited = new Set<number>([0]);
@@ -34,9 +37,10 @@ function coinChange_BFS(coins: number[], amount: number): number {
   return -1;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Bottom-Up + tabulation
-// LeetCode 322
-// Time: O(A * C), Space: O(A) (A = amount, C = coins.length)
+// Time: O(A * C), Space: O(A)
+// (A = amount, C = coins.length)
 function coinChange_BUT(coins: number[], amount: number): number {
 
   // amount + 1 acts like infinity
@@ -53,6 +57,7 @@ function coinChange_BUT(coins: number[], amount: number): number {
   return dp[amount] > amount ? -1 : dp[amount];
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof coinChange_BUT>[] = [
   { input: [[1, 5, 10], 12], output: 3 },
   { input: [[2], 3], output: -1 },

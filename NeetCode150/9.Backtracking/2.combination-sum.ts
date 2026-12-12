@@ -1,7 +1,10 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 39
-// Time: O(2^(t / m)), Space: O(t / m) (t = target, m = min(nums), excluding output)
+
+// Backtracking
+// Time: O(2^(t / m)), Space: O(t / m)
+// (t = target, m = min(nums), excluding output)
 function combinationSum(nums: number[], target: number): number[][] {
   const res: number[][] = [];
 

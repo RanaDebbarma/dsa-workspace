@@ -1,6 +1,8 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 973
+
+// Min-Heap
 // Time: O(n + k log n), Space: O(n)
 function kClosest(points: number[][], k: number): number[][] {
   const res = new Array<number[]>(k);

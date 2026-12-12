@@ -1,7 +1,9 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 752
-// Time: O(d + 10^4), Space: O(d + 10^4) (d = deadends.length)
+
+// Time: O(d + 10^4), Space: O(d + 10^4)
+// (d = deadends.length)
 function openLock(deadends: string[], target: string): number {
   const deadendsSet = new Set(deadends);
 

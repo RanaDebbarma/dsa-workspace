@@ -1,6 +1,7 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 88
+
 // Time: O(m + n), Space: O(1)
 function merge(
   nums1: number[],

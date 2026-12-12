@@ -1,9 +1,10 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 287
+
+// Floyd's Tortoise and Hare
 // Time: O(n), Space: O(1)
-// Floyd's Tortoise and Hare algorithm
-const solve = function findDuplicate(nums: number[]): number {
+function findDuplicate(nums: number[]): number {
   let slow = nums[0];
   let fast = nums[0];
 
@@ -23,9 +24,9 @@ const solve = function findDuplicate(nums: number[]): number {
 
   // Cycle entrance = duplicate number
   return slow;
-};
+}
 
-const cases: TestCase<typeof solve>[] = [
+const cases: TestCase<typeof findDuplicate>[] = [
   {
     input: [[1, 3, 4, 2, 2]],
     output: 2,
@@ -40,4 +41,4 @@ const cases: TestCase<typeof solve>[] = [
   },
 ];
 
-runTests(solve, cases);
+runTests(findDuplicate, cases);

@@ -3,8 +3,8 @@ import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 743
 
-// Time: O((V + E) log E), Space: O(V + E)
 // Djikstra Algorithm
+// Time: O((V + E) log E), Space: O(V + E)
 function networkDelayTime(times: number[][], n: number, k: number): number {
   // 1-indexed adjacency list: graph[from] -> [to, weight]
   const graph: [number, number][][] = Array.from({ length: n + 1 }, () => []);

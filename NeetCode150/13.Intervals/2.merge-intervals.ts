@@ -1,6 +1,7 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 56
+
 // Time: O(n log n), Space: O(n)
 function merge(intervals: number[][]): number[][] {
   if (intervals.length <= 0) return intervals;

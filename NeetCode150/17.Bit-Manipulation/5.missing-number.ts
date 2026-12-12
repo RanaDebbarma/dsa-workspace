@@ -1,6 +1,7 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 268
+
 // Time: O(1), Space: O(1) (stub)
 function missingNumber_OPT(nums: number[]): number {
   return 0;

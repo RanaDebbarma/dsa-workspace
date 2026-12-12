@@ -1,7 +1,9 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 997
-// Time: O(n + t), Space: O(n) (t = trust.length)
+
+// Time: O(n + t), Space: O(n)
+// (t = trust.length)
 function findJudge(n: number, trust: number[][]): number {
   // Track net score: in-degree minus out-degree for each person
   const trustScores = new Array(n + 1).fill(0);

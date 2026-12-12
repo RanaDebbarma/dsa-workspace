@@ -2,6 +2,7 @@ import { runTests, type TestCase } from "dsa-runner";
 import { createLinkedList, ListNode } from "dsa-runner/ds/linked-list.js";
 
 // LeetCode 206
+
 // Time: O(n), Space: O(1)
 function reverseList(head: ListNode | null): ListNode | null {
   let prev = null;

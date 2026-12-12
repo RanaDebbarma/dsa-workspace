@@ -1,6 +1,9 @@
 import { runTests, type TestCase } from "dsa-runner";
 import { Node, createRandomList } from "dsa-runner/ds/linked-list.js";
 
+// LeetCode 138
+
+// ────────────────────────────────────────────────────────────────────────────
 // function copyRandomList(head: Node | null): Node | null {
 
 //   const copy = structuredClone(head);
@@ -10,7 +13,9 @@ import { Node, createRandomList } from "dsa-runner/ds/linked-list.js";
 //   return copy;
 // }
 
-// o(n) time and space compelxity ------ (Map Approach)
+// ────────────────────────────────────────────────────────────────────────────
+// Map Approach
+// Time: O(n), Space: O(n)
 // function copyRandomList(head: Node | null): Node | null {
 //   if (!head) return null;
 
@@ -34,8 +39,9 @@ import { Node, createRandomList } from "dsa-runner/ds/linked-list.js";
 //   return hash.get(head) ?? null;
 // }
 
-// LeetCode 138
-// Time: O(n), Space: O(1) (Optimized Approach)
+// ────────────────────────────────────────────────────────────────────────────
+// Interleaved Clones
+// Time: O(n), Space: O(1)
 function copyRandomList(head: Node | null): Node | null {
   if (!head) return null;
 
@@ -78,6 +84,7 @@ function copyRandomList(head: Node | null): Node | null {
   return dummy.next;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof copyRandomList>[] = [
   {
     input: [createRandomList([[7, null], [13, 0], [11, 4], [10, 2], [1, 0]])],

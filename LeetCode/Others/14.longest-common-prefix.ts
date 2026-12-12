@@ -1,7 +1,9 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 14
-// Time: O(n * m), Space: O(1) (n = number of strings, m = shortest string length)
+
+// Time: O(n * m), Space: O(1)
+// (n = number of strings, m = shortest string length)
 function longestCommonPrefix(strs: string[]): string {
   if (!strs.length) return "";
 

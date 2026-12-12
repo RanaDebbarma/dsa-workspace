@@ -1,6 +1,7 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 27
+
 // Time: O(n), Space: O(1)
 function removeElement(nums: number[], val: number): number {
   let k = 0;

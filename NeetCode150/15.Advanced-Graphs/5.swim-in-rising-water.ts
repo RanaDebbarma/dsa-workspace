@@ -1,8 +1,9 @@
 import { MinPriorityQueue } from "dsa-runner/ds/heap.js";
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
-// Dijkstra's algorithm (Minimax shortest path)
 // LeetCode 778
+
+// Dijkstra's algorithm (Minimax shortest path)
 // Time: O(V log V), Space: O(V) (V = ROWS * COLS)
 function swimInWater(grid: number[][]): number {
   const ROWS = grid.length;

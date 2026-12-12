@@ -2,8 +2,12 @@ import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
 // LeetCode 572
-// Time: O(n * m), Space: O(h) (n = nodes in root, m = nodes in subRoot, h = tree height)
-const solve = function isSubtree(
+
+// ────────────────────────────────────────────────────────────────────────────
+// Recursive DFS
+// Time: O(n * m), Space: O(h)
+// (n = nodes in root, m = nodes in subRoot, h = tree height)
+function isSubtree(
   root: TreeNode | null,
   subRoot: TreeNode | null,
 ): boolean {
@@ -20,11 +24,12 @@ const solve = function isSubtree(
 
     return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
   }
-};
+}
 
-// Knuth-Morris-Pratt (KMP) algorithm
-// o(n + m) time and o(n + m) space
-// const solve = function isSubtree(
+// ────────────────────────────────────────────────────────────────────────────
+// Serialization + Substring Match
+// Time: O(n + m), Space: O(n + m)
+// function isSubtree(
 //   root: TreeNode | null,
 //   subRoot: TreeNode | null,
 // ): boolean {
@@ -40,7 +45,8 @@ const solve = function isSubtree(
 //   }
 // };
 
-const cases: TestCase<typeof solve>[] = [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof isSubtree>[] = [
   {
     input: [createBinaryTree([3, 4, 5, 1, 2]), createBinaryTree([4, 1, 2])],
     output: true,
@@ -62,4 +68,4 @@ const cases: TestCase<typeof solve>[] = [
   },
 ];
 
-runTests(solve, cases, { visualizeInput: true });
+runTests(isSubtree, cases, { visualizeInput: true });

@@ -1,8 +1,11 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 31
+
+// ────────────────────────────────────────────────────────────────────────────
+// Brute Force
 // Time: O(n), Space: O(1)
-function nextPermutation(nums: number[]): number[] {
+function nextPermutation_BF(nums: number[]): number[] {
   const n = nums.length;
 
   let breakPoint = -1;
@@ -37,7 +40,8 @@ function nextPermutation(nums: number[]): number[] {
   return nums;
 }
 
-// LeetCode 31
+// ────────────────────────────────────────────────────────────────────────────
+// Optimal
 // Time: O(n), Space: O(1)
 function nextPermutation_OPT(nums: number[]): number[] {
   const n = nums.length;
@@ -69,7 +73,8 @@ function nextPermutation_OPT(nums: number[]): number[] {
   return nums;
 }
 
-const cases: TestCase<typeof nextPermutation>[] = [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof nextPermutation_BF>[] = [
   { input: [[1, 2]], output: [2, 1] },
   { input: [[1, 2, 3]], output: [1, 3, 2] },
   { input: [[3, 2, 1]], output: [1, 2, 3] },
@@ -77,5 +82,5 @@ const cases: TestCase<typeof nextPermutation>[] = [
   { input: [[2, 1, 5, 4, 3, 0, 0]], output: [2, 3, 0, 0, 1, 4, 5] },
 ];
 
-runTests(nextPermutation, cases);
-runCompare([nextPermutation, nextPermutation_OPT], cases);
+runTests(nextPermutation_BF, cases);
+runCompare([nextPermutation_BF, nextPermutation_OPT], cases);

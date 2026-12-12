@@ -1,8 +1,12 @@
-import { runTests, type TestCase } from "dsa-runner";
+import { runTests, runCompare, type TestCase } from "dsa-runner";
 
 // LeetCode 78
-// Time: O(n * 2^n), Space: O(n) (2^n subsets, up to O(n) to copy each)
-const solve = function subsets(nums: number[]): number[][] {
+
+// ────────────────────────────────────────────────────────────────────────────
+// Backtracking (Include / Exclude)
+// Time: O(n * 2^n), Space: O(n)
+// (2^n subsets, up to O(n) to copy each)
+function subsets_1(nums: number[]): number[][] {
   const ans: number[][] = [];
 
   backtrack(0, []);
@@ -26,10 +30,10 @@ const solve = function subsets(nums: number[]): number[][] {
   }
 };
 
-// LeetCode 78
+// ────────────────────────────────────────────────────────────────────────────
+// Backtracking (Iterative Choice Loop)
 // Time: O(n * 2^n), Space: O(n) (excluding output)
-// alternate approach
-function subsets(nums: number[]): number[][] {
+function subsets_2(nums: number[]): number[][] {
   const res: number[][] = [];
 
   function backtrack(start: number, path: number[]): void {
@@ -50,7 +54,8 @@ function subsets(nums: number[]): number[][] {
   return res;
 }
 
-const cases: TestCase<typeof solve>[] = [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof subsets_1>[] = [
   {
     input: [[1, 2, 3]],
     output: [[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]],
@@ -58,6 +63,6 @@ const cases: TestCase<typeof solve>[] = [
   { input: [[0]], output: [[], [0]] },
 ];
 
-runTests(solve, cases);
-
-runTests(subsets, cases);
+runTests(subsets_1, cases);
+runTests(subsets_2, cases);
+runCompare([subsets_1, subsets_2], cases);

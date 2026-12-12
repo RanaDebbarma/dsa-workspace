@@ -1,8 +1,9 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 55
-// Time: O(n), Space: O(1)
+
 // Greedy
+// Time: O(n), Space: O(1)
 function canJump(nums: number[]): boolean {
   const n = nums.length;
   let maxDist = 0;
@@ -17,6 +18,7 @@ function canJump(nums: number[]): boolean {
 
   return true;
 }
+
 const cases: TestCase<typeof canJump>[] = [
   { input: [[2, 3, 1, 1, 4]], output: true },
   { input: [[3, 2, 1, 0, 4]], output: false },

@@ -1,10 +1,12 @@
 import { MinPriorityQueue } from "dsa-runner/ds/heap.js";
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
-// Modified Dijkstra's Algorithm
 // LeetCode 787
+
+// ────────────────────────────────────────────────────────────────────────────
+// Modified Dijkstra's Algorithm
 // Time: O((K + 1) * E * log((K + 1) * E)), Space: O((K + 2) * V + (K + 1) * E)
-function findCheapestPrice(
+function findCheapestPrice_BF(
   n: number,
   flights: number[][],
   src: number,
@@ -66,8 +68,8 @@ function findCheapestPrice(
   return -1;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Bellman-Ford's Algorithm
-// LeetCode 787
 // Time: O(E * (K + 1)), Space: O(V)
 function findCheapestPrice_OPT(
   n: number,
@@ -101,7 +103,8 @@ function findCheapestPrice_OPT(
   return minPrice[dst] === Infinity ? -1 : minPrice[dst];
 }
 
-const cases: TestCase<typeof findCheapestPrice>[] = [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof findCheapestPrice_BF>[] = [
   {
     input: [
       4,
@@ -166,4 +169,4 @@ const cases: TestCase<typeof findCheapestPrice>[] = [
 ];
 
 runTests(findCheapestPrice_OPT, cases);
-runCompare([findCheapestPrice, findCheapestPrice_OPT], cases);
+runCompare([findCheapestPrice_BF, findCheapestPrice_OPT], cases);

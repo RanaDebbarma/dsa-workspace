@@ -1,6 +1,7 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 200
+
 // Time: O(m * n), Space: O(m * n)
 function numIslands(grid: string[][]): number {
   let islands = 0;

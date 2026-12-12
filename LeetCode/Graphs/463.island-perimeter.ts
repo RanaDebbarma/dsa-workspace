@@ -1,6 +1,7 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 463
+
 // Time: O(m * n), Space: O(m * n)
 function islandPerimeter(grid: number[][]): number {
   const ROWS = grid.length;

@@ -1,8 +1,12 @@
 import { runTests, type TestCase } from "dsa-runner";
 import { createCyclicLinkedList, ListNode } from "dsa-runner/ds/linked-list.js";
 
-// o(n) time and o(n) space
-// const solve = function hasCycle(head: ListNode | null): boolean {
+// LeetCode 141
+
+// ────────────────────────────────────────────────────────────────────────────
+// Hash Set
+// Time: O(n), Space: O(n)
+// function hasCycle(head: ListNode | null): boolean {
 //   let curr = head;
 //   const seen = new Set<ListNode>();
 
@@ -15,9 +19,10 @@ import { createCyclicLinkedList, ListNode } from "dsa-runner/ds/linked-list.js";
 //   return false;
 // };
 
-// LeetCode 141
-// Time: O(n), Space: O(1) (Floyd's Tortoise and Hare algorithm)
-const solve = function hasCycle(head: ListNode | null): boolean {
+// ────────────────────────────────────────────────────────────────────────────
+// Floyd's Tortoise and Hare
+// Time: O(n), Space: O(1)
+function hasCycle(head: ListNode | null): boolean {
   let slow = head;
   let fast = head;
 
@@ -29,9 +34,10 @@ const solve = function hasCycle(head: ListNode | null): boolean {
   }
 
   return false;
-};
+}
 
-const cases: TestCase<typeof solve>[] = [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof hasCycle>[] = [
   {
     input: [createCyclicLinkedList([3, 2, 0, -4], 1)],
     output: true,
@@ -51,4 +57,4 @@ const cases: TestCase<typeof solve>[] = [
   },
 ];
 
-runTests(solve, cases);
+runTests(hasCycle, cases);

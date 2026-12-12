@@ -1,7 +1,9 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 2486
-// Time: O(n), Space: O(1) (n = s.length)
+
+// Time: O(n), Space: O(1)
+// (n = s.length)
 function appendCharacters(s: string, t: string): number {
   let i = 0;
 

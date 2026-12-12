@@ -1,7 +1,8 @@
-import { runTests, type TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 70
 
+// ────────────────────────────────────────────────────────────────────────────
 // Memoization (Top-Down DP)
 // Time: O(n), Space: O(n)
 function climbStairsRecursive(n: number): number {
@@ -23,6 +24,7 @@ function climbStairsRecursive(n: number): number {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Tabulation (Bottom-up DP)
 // Time: O(n), Space: O(n)
 function climbStairsIterative(n: number): number {
@@ -39,6 +41,7 @@ function climbStairsIterative(n: number): number {
   return dp[n];
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Optimized Tabulation (Bottom-up DP)
 // Time: O(n), Space: O(1)
 function climbStairs(n: number): number {
@@ -55,6 +58,7 @@ function climbStairs(n: number): number {
   return prev2;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof climbStairs>[] = [
   { input: [2], output: 2 },
   { input: [3], output: 3 },
@@ -62,3 +66,4 @@ const cases: TestCase<typeof climbStairs>[] = [
 ];
 
 runTests(climbStairs, cases);
+runCompare([climbStairsRecursive, climbStairsIterative, climbStairs], cases);

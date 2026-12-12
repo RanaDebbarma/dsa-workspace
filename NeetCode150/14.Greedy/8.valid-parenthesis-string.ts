@@ -1,8 +1,9 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 678
-// Time: O(n), Space: O(1)
+
 // greedy
+// Time: O(n), Space: O(1)
 function checkValidString(s: string): boolean {
   let minOpen = 0;
   let maxOpen = 0;

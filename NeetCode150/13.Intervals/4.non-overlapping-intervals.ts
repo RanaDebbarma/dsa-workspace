@@ -1,6 +1,7 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 435
+
 // Time: O(n log n), Space: O(1) auxiliary space
 function eraseOverlapIntervals(intervals: number[][]): number {
   // Sort intervals by start time.

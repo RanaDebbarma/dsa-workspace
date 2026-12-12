@@ -1,11 +1,11 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 import { stressCases } from "dsa-runner/utils/gen.js";
 
 // LeetCode 416
 
-// Time: O(2ⁿ)
-// Space: O(n) — recursion stack
+// ────────────────────────────────────────────────────────────────────────────
 // Brute-Force (my first approach)
+// Time: O(2ⁿ), Space: O(n) — recursion stack
 // function canPartition_BF(nums: number[]): boolean {
 //   const n = nums.length;
 //   const totalSum = nums.reduce((acc, nxt) => acc + nxt, 0);
@@ -27,7 +27,9 @@ import { stressCases } from "dsa-runner/utils/gen.js";
 //   }
 // }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Brute-Force (cleaner approach)
+// Time: O(2ⁿ), Space: O(n)
 function canPartition_BF(nums: number[]): boolean {
   const n = nums.length;
   const totalSum = nums.reduce((acc, nxt) => acc + nxt, 0);
@@ -50,9 +52,9 @@ function canPartition_BF(nums: number[]): boolean {
   }
 }
 
-// Time: O(n² × target)
-// Space: O(n x target)
+// ────────────────────────────────────────────────────────────────────────────
 // Top-Down Memoization
+// Time: O(n² × target), Space: O(n × target)
 // function canPartition_TDM(nums: number[]): boolean {
 //   const n = nums.length;
 //   const totalSum = nums.reduce((acc, nxt) => acc + nxt, 0);
@@ -78,9 +80,9 @@ function canPartition_BF(nums: number[]): boolean {
 //   }
 // }
 
-// Time: O(n × target)
-// Space: O(n x target)
+// ────────────────────────────────────────────────────────────────────────────
 // Top-Down Memo II
+// Time: O(n × target), Space: O(n × target)
 function canPartition_TDM(nums: number[]): boolean {
   const n = nums.length;
   const totalSum = nums.reduce((acc, nxt) => acc + nxt, 0);
@@ -105,9 +107,9 @@ function canPartition_TDM(nums: number[]): boolean {
   }
 }
 
-// Time: O(n × target)
-// Space: O(n x target)
+// ────────────────────────────────────────────────────────────────────────────
 // Bottom-Up Tabulation (2D DP)
+// Time: O(n × target), Space: O(n × target)
 function canPartition_BUT(nums: number[]): boolean {
   const n = nums.length;
   const totalSum = nums.reduce((acc, curr) => acc + curr, 0);
@@ -127,10 +129,9 @@ function canPartition_BUT(nums: number[]): boolean {
   return dp[n][target];
 }
 
-// Time: O(n × target)
-// Space: O(target)
-// Bottom-Up DP (1D Space Optimized)
-// 0/1 Knapsack (Subset sum variant)
+// ────────────────────────────────────────────────────────────────────────────
+// Bottom-Up DP (1D Space Optimized) — 0/1 Knapsack (Subset sum variant)
+// Time: O(n × target), Space: O(target)
 function canPartition_KS(nums: number[]): boolean {
   const totalSum = nums.reduce((acc, nxt) => acc + nxt, 0);
 
@@ -155,6 +156,7 @@ function canPartition_KS(nums: number[]): boolean {
   return dp[target];
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof canPartition_BUT>[] = [
   { input: [[1, 5, 11, 5]], output: true },
   { input: [[1, 2, 3, 5]], output: false },

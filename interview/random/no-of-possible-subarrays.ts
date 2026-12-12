@@ -1,3 +1,7 @@
+import { runCompare, runTests, type TestCase } from "dsa-runner";
+
+// LeetCode 3835
+
 /*
 Problem: Count Subarrays with Bounded Cost
 
@@ -25,9 +29,6 @@ Example:
 Follow-up: Can you solve this in $O(n)$ time complexity using two monotonic deques?
 */
 
-import { runCompare, runTests, type TestCase } from "dsa-runner";
-
-// LeetCode 3835
 // Time: O(n), Space: O(n)
 function subArrays(nums: number[], k: number): number {
   const n = nums.length;

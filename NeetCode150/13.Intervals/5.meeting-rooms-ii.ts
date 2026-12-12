@@ -1,6 +1,8 @@
 import { MinPriorityQueue } from "dsa-runner/ds/heap.js";
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
+// LeetCode 253
+
 class Interval {
   start: number;
   end: number;
@@ -11,7 +13,6 @@ class Interval {
   }
 }
 
-// LeetCode 253
 // Time: O(n log n), Space: O(n)
 // Min-heap tracks the end times of currently occupied rooms.
 function minMeetingRooms(intervals: Interval[]): number {

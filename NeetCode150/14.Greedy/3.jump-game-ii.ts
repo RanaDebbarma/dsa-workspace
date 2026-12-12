@@ -1,8 +1,9 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 45
-// Time: O(n), Space: O(1)
+
 // Greedy
+// Time: O(n), Space: O(1)
 function jump(nums: number[]): number {
   const n = nums.length;
   let farthestReach  = 0;

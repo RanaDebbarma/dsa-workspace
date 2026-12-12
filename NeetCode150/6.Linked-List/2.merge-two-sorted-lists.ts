@@ -2,6 +2,7 @@ import { runTests, type TestCase } from "dsa-runner";
 import { createLinkedList, ListNode } from "dsa-runner/ds/linked-list.js";
 
 // LeetCode 21
+
 // Time: O(n + m), Space: O(1)
 function mergeTwoLists(
   list1: ListNode | null,

@@ -3,6 +3,8 @@ import { runCompare, runTests, type TestCase } from "dsa-runner";
 import { stressCases } from "dsa-runner/utils/gen.js";
 
 // LeetCode 1851
+
+// ────────────────────────────────────────────────────────────────────────────
 // Time: O(n log n + n * m), Space: O(n + m)
 function minInterval_BF(intervals: number[][], queries: number[]): number[] {
   const n = intervals.length;
@@ -34,7 +36,7 @@ function minInterval_BF(intervals: number[][], queries: number[]): number[] {
   return result;
 }
 
-// LeetCode 1851
+// ────────────────────────────────────────────────────────────────────────────
 // Time: O(n log n + m log m), Space: O(n + m)
 function minInterval_OPT(intervals: number[][], queries: number[]): number[] {
   const n = intervals.length;
@@ -78,6 +80,7 @@ function minInterval_OPT(intervals: number[][], queries: number[]): number[] {
   return result;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof minInterval_OPT>[] = [
   {
     input: [

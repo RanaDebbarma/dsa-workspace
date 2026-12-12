@@ -1,6 +1,8 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 190
+
+// ────────────────────────────────────────────────────────────────────────────
 // Time: O(1), Space: O(1) (always processes exactly 32 bits)
 function reverseBits_1(n: number): number {
   let rev = 0;
@@ -17,7 +19,7 @@ function reverseBits_1(n: number): number {
   return rev >>> 0;
 }
 
-// LeetCode 190
+// ────────────────────────────────────────────────────────────────────────────
 // Time: O(1), Space: O(1) (always processes exactly 32 bits)
 function reverseBits_2(n: number): number {
   let rev = 0;
@@ -34,6 +36,7 @@ function reverseBits_2(n: number): number {
   return rev >>> 0;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof reverseBits_1>[] = [
   { input: [43261596], output: 964176192 },
   // 43261596:	00000010100101000001111010011100

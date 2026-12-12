@@ -1,10 +1,9 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 2086
 
-// time: O(n)
-// space: O(1)
 // Greedy
+// Time: O(n), Space: O(1)
 function minimumBuckets(hamsters: string): number {
   let buckets = 0;
   let i = 0;

@@ -1,6 +1,7 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 213
+
 // Time: O(n), Space: O(1)
 function rob(nums: number[]): number {
   const n = nums.length;

@@ -1,12 +1,14 @@
 import { runClassTests, type ClassTestCase } from "dsa-runner";
 
+// LeetCode 208
+
 class TrieNode {
   children = new Array(26).fill(null);
   isWord = false;
 }
 
-// LeetCode 208
-// Time: O(m) per operation, Space: O(t) (m = word/prefix length, t = total Trie nodes)
+// Time: O(m) per operation, Space: O(t)
+// (m = word/prefix length, t = total Trie nodes)
 class PrefixTree {
   private root: TrieNode;
 

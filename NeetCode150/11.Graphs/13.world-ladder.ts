@@ -2,7 +2,9 @@ import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 127
 
-// Time: O(m^2 * n), Space: O(m * n) (m = word length, n = wordList.length)
+// BFS
+// Time: O(m^2 * n), Space: O(m * n)
+// (m = word length, n = wordList.length)
 function ladderLength(
   beginWord: string,
   endWord: string,

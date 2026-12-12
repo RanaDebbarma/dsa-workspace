@@ -1,10 +1,12 @@
 import { MinPriorityQueue } from "dsa-runner/ds/heap.js";
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
-// Prim's algorithm (Minimum Spanning Tree)
 // LeetCode 1584
+
+// ────────────────────────────────────────────────────────────────────────────
+// Prim's algorithm (Minimum Spanning Tree)
 // Time: O(V² log V), Space: O(V²) (heap can contain multiple entries per vertex)
-function minCostConnectPoints(points: number[][]): number {
+function minCostConnectPoints_Prim(points: number[][]): number {
   const n = points.length;
   const minDist = Array(n).fill(Infinity);
   const visited = new Array(n).fill(false);
@@ -46,8 +48,8 @@ function minCostConnectPoints(points: number[][]): number {
   return totalCost;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Kruskal's Algorithm — Minimum Spanning Tree
-// LeetCode 1584
 // Time: O(V² log V), Space: O(V²)
 function minCostConnectPoints_KuA(points: number[][]): number {
   const n = points.length;
@@ -145,8 +147,8 @@ class DSU<T> {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Prim's algorithm [optimal] (Minimum Spanning Tree)
-// LeetCode 1584
 // Time: O(V²), Space: O(V)
 function minCostConnectPoints_OPT(points: number[][]): number {
   const n = points.length;
@@ -187,7 +189,8 @@ function minCostConnectPoints_OPT(points: number[][]): number {
   return totalCost;
 }
 
-const cases: TestCase<typeof minCostConnectPoints>[] = [
+// ────────────────────────────────────────────────────────────────────────────
+const cases: TestCase<typeof minCostConnectPoints_Prim>[] = [
   {
     input: [
       [
@@ -238,6 +241,6 @@ const cases: TestCase<typeof minCostConnectPoints>[] = [
 
 runTests(minCostConnectPoints_OPT, cases, { gridMode: "plane" });
 runCompare(
-  [minCostConnectPoints, minCostConnectPoints_KuA, minCostConnectPoints_OPT],
+  [minCostConnectPoints_Prim, minCostConnectPoints_KuA, minCostConnectPoints_OPT],
   cases,
 );

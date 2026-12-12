@@ -1,8 +1,9 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 269
-// Time: O(N + V + E), Space: O(V + E)
+
 // Graph Construction + Kahn's Topological Sort (BFS)
+// Time: O(N + V + E), Space: O(V + E)
 function foreignDictionary(words: string[]): string {
   const len = words.length;
   const graph = new Map<string, Set<string>>();

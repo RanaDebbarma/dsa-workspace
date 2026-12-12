@@ -1,6 +1,7 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 695
+
 // Time: O(m * n), Space: O(m * n)
 function maxAreaOfIsland(grid: number[][]): number {
   let maxArea = 0;

@@ -2,7 +2,9 @@ import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 684
 
-// O(n^2) time and O(n) space complexity -------- Brute Force
+// ────────────────────────────────────────────────────────────────────────────
+// Brute Force
+// Time: O(n^2), Space: O(n)
 // function findRedundantConnection(edges: number[][]): number[] {
 //   const n = edges.length;
 //   for (let i = n - 1; i >= 0; i--) {
@@ -36,8 +38,10 @@ import { runTests, type TestCase } from "dsa-runner";
 //   }
 // }
 
-// Union-Find (α = inverse Ackermann function, α(n) ≈ 1)
+// ────────────────────────────────────────────────────────────────────────────
+// Union-Find
 // Time: O(n * α(n)), Space: O(n)
+// (α = inverse Ackermann function, α(n) ≈ 1)
 function findRedundantConnection(edges: number[][]): number[] {
   const n = edges.length + 1;
   const parent = Array.from({ length: n }, (_, i) => i);
@@ -76,6 +80,7 @@ function findRedundantConnection(edges: number[][]): number[] {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof findRedundantConnection>[] = [
   {
     input: [

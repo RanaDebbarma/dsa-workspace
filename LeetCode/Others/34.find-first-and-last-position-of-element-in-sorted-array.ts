@@ -1,6 +1,7 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 34
+
 // Time: O(log n), Space: O(1)
 function findFirstAndLastPositionOfElementInSortedArray(
   nums: number[],

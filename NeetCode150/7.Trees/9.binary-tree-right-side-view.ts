@@ -2,8 +2,10 @@ import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
 // LeetCode 199
+
+// BFS
 // Time: O(n), Space: O(n)
-const solve = function rightSideView(root: TreeNode | null): number[] {
+function rightSideView(root: TreeNode | null): number[] {
   if (!root) return [];
 
   const result: number[] = [];
@@ -24,9 +26,9 @@ const solve = function rightSideView(root: TreeNode | null): number[] {
   }
 
   return result;
-};
+}
 
-const cases: TestCase<typeof solve>[] = [
+const cases: TestCase<typeof rightSideView>[] = [
   {
     input: [createBinaryTree([1, 2, 3, null, 5, null, 4])],
     output: [1, 3, 4],
@@ -45,4 +47,4 @@ const cases: TestCase<typeof solve>[] = [
   },
 ];
 
-runTests(solve, cases, { visualizeInput: true });
+runTests(rightSideView, cases, { visualizeInput: true });

@@ -2,6 +2,8 @@ import { runTests, type TestCase } from "dsa-runner";
 import { createLinkedList, ListNode } from "dsa-runner/ds/linked-list.js";
 
 // LeetCode 143
+
+// ────────────────────────────────────────────────────────────────────────────
 // Time: O(n), Space: O(1)
 function reorderList(head: ListNode | null): void {
   // Base case: 0, 1, or 2 nodes don't need reordering
@@ -45,11 +47,13 @@ function reorderList(head: ListNode | null): void {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 function solve(head: ListNode | null): ListNode | null {
   reorderList(head);
   return head;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof solve>[] = [
   {
     input: [createLinkedList([1, 2, 3, 4])],

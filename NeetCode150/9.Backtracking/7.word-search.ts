@@ -1,7 +1,10 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 79
-// Time: O(m * n * 3^L), Space: O(L) (L = word.length)
+
+// Backtracking (DFS)
+// Time: O(m * n * 3^L), Space: O(L)
+// (L = word.length)
 function exist(board: string[][], word: string): boolean {
   const rows = board.length;
   const cols = board[0].length;

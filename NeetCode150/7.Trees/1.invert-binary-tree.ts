@@ -1,8 +1,13 @@
 import { runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
-// o(n) time & o(h) space(h: height of tree) ------- recursive
-// const solve = function invertTree(root: TreeNode | null): TreeNode | null {
+// LeetCode 226
+
+// ────────────────────────────────────────────────────────────────────────────
+// Recursive DFS (In-place Swap)
+// Time: O(n), Space: O(h)
+// (h = tree height)
+// function invertTree(root: TreeNode | null): TreeNode | null {
 //   if (!root) return null;
 
 //   [root.left, root.right] = [root.right, root.left];
@@ -13,9 +18,11 @@ import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 //   return root;
 // };
 
-// LeetCode 226
-// Time: O(n), Space: O(h) (h = tree height)
-const solve = function invertTree(root: TreeNode | null): TreeNode | null {
+// ────────────────────────────────────────────────────────────────────────────
+// Recursive DFS
+// Time: O(n), Space: O(h)
+// (h = tree height)
+function invertTree(root: TreeNode | null): TreeNode | null {
   if (!root) return root;
 
   const left = invertTree(root.left);
@@ -25,11 +32,11 @@ const solve = function invertTree(root: TreeNode | null): TreeNode | null {
   root.right = left;
 
   return root;
-};
+}
 
-
+// ────────────────────────────────────────────────────────────────────────────
 // Note: smartCompare automatically compares Binary Trees recursively!
-const cases: TestCase<typeof solve>[] = [
+const cases: TestCase<typeof invertTree>[] = [
   {
     input: [createBinaryTree([1, 2, 3, 4, 5, 6, 7])],
     output: createBinaryTree([1, 3, 2, 7, 6, 5, 4]),
@@ -44,4 +51,4 @@ const cases: TestCase<typeof solve>[] = [
   },
 ];
 
-runTests(solve, cases);
+runTests(invertTree, cases);

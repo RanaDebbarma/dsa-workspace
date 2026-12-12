@@ -1,9 +1,8 @@
-import { runCompare, runTests, TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 1574
 
-// Time: O(n)
-// Space: O(1)
+// Time: O(n), Space: O(1)
 function findLengthOfShortestSubarray(arr: number[]): number {
   const n = arr.length;
 

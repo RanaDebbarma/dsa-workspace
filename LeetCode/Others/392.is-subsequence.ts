@@ -1,8 +1,9 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 392
+
 // Time: O(n), Space: O(1)
-const solve = function isSubsequence(s: string, t: string): boolean {
+function isSubsequence(s: string, t: string): boolean {
   
   let i = 0;
   for (const ch of t) {
@@ -12,12 +13,12 @@ const solve = function isSubsequence(s: string, t: string): boolean {
   }
 
   return s.length === i;
-};
+}
 
-const cases: TestCase<typeof solve>[] = [
+const cases: TestCase<typeof isSubsequence>[] = [
   { input: ["abc", "lahbgdc"], output: true },
   { input: ["axc", "ahbgdc"], output: false },
   { input: ["node", "neetcode"], output: true },
 ];
 
-runTests(solve, cases);
+runTests(isSubsequence, cases);

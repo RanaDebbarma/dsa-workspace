@@ -1,6 +1,7 @@
 import { runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 71
+
 // Time: O(n), Space: O(n)
 function simplifyPath(path: string): string {
   const len = path.length;

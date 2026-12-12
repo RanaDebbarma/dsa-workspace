@@ -1,6 +1,6 @@
 //-------- (Input Array is Sorted) ------------------------//
 
-import { runTests } from "#runner";
+import { runTests } from "dsa-runner";
 
 function twoSum(numbers: number[], target: number): number[] {
   let l = 0;

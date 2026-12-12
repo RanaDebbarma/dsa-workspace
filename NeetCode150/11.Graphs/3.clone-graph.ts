@@ -1,5 +1,5 @@
-import { runTests } from "#runner";
-import { createGraph, GraphNode } from "#ds/graph.js";
+import { runTests } from "dsa-runner";
+import { createGraph, GraphNode } from "dsa-runner/ds/graph.js";
 
 // LeetCode 133
 

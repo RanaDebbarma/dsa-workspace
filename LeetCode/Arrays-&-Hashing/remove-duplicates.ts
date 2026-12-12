@@ -1,4 +1,4 @@
-import { runTests } from "#runner";
+import { runTests } from "dsa-runner";
 
 function removeDuplicates(nums: number[]): number {
   const n = nums.length;

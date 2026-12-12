@@ -1,5 +1,5 @@
-import { MinPriorityQueue } from "#ds/heap.js";
-import { runCompare, runTests, TestCase } from "#runner";
+import { MinPriorityQueue } from "dsa-runner/ds/heap.js";
+import { runCompare, runTests, TestCase } from "dsa-runner";
 
 // LeetCode 778
 

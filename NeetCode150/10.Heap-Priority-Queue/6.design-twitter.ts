@@ -1,4 +1,4 @@
-import { runClassTests } from "#runner";
+import { runClassTests } from "dsa-runner";
 
 // LeetCode 355
 

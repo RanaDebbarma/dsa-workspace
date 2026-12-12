@@ -1,4 +1,4 @@
-import { runTests } from "#runner";
+import { runTests } from "dsa-runner";
 
 function longestCommonPrefix(strs: string[]): string {
   if (!strs.length) return "";

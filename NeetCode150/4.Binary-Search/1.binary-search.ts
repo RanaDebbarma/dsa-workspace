@@ -1,4 +1,4 @@
-import { runTests } from "#runner";
+import { runTests } from "dsa-runner";
 
 // Optimal (monotonic stack)
 function search(nums: number[], target: number): number {

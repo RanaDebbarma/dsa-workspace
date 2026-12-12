@@ -1,5 +1,5 @@
-import { runCompare, runTests, TestCase } from "#runner";
-import { serializeForDisplay } from "#render/display.js";
+import { runCompare, runTests, TestCase } from "dsa-runner";
+import { serializeForDisplay } from "dsa-runner/render/display.js";
 
 // LeetCode 62
 

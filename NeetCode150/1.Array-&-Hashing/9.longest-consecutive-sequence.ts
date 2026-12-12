@@ -1,4 +1,4 @@
-import { runTests } from "#runner";
+import { runTests } from "dsa-runner";
 
 function longestConsecutive(nums: number[]): number {
   if (nums.length === 0) return 0;

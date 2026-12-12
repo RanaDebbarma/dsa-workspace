@@ -1,4 +1,4 @@
-import { runTests } from "#runner";
+import { runTests } from "dsa-runner";
 
 const myFunc = function search(nums: number[], target: number): number {
   let l = 0;

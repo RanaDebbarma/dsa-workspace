@@ -1,4 +1,4 @@
-import { runTests, TestCase } from "#runner";
+import { runTests, TestCase } from "dsa-runner";
 
 // LeetCode 150
 

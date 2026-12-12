@@ -1,5 +1,5 @@
-import { runTests } from "#runner";
-import { createCyclicLinkedList, ListNode } from "#ds/linked-list.js";
+import { runTests } from "dsa-runner";
+import { createCyclicLinkedList, ListNode } from "dsa-runner/ds/linked-list.js";
 
 // LeetCode 141
 

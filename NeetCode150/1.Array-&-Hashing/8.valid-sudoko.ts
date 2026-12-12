@@ -1,4 +1,4 @@
-import { runTests } from "#runner";
+import { runTests } from "dsa-runner";
 
 function isValidSudoku(board: string[][]): boolean {
   // validator function

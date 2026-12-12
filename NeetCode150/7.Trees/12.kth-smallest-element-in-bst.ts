@@ -1,5 +1,5 @@
-import { runTests } from "#runner";
-import { createBinaryTree, TreeNode } from "#ds/tree.js";
+import { runTests } from "dsa-runner";
+import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
 // LeetCode 230
 

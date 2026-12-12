@@ -1,5 +1,5 @@
-import { PriorityQueue } from "#ds/heap.js";
-import { runCompare, runTests, TestCase } from "#runner";
+import { PriorityQueue } from "dsa-runner/ds/heap.js";
+import { runCompare, runTests, TestCase } from "dsa-runner";
 
 // LeetCode 743
 

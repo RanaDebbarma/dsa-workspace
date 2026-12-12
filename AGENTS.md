@@ -1,6 +1,6 @@
 # DSAWorkspace — Framework & Agent Instructions
 
-This repository is a local TypeScript practice and testing framework for LeetCode and NeetCode problems. It runs tests with zero external test runner boilerplate using `tsx`.
+This repository is a local TypeScript practice workspace for LeetCode and NeetCode problems powered by `dsa-runner` and Bun.
 
 ---
 
@@ -8,34 +8,29 @@ This repository is a local TypeScript practice and testing framework for LeetCod
 
 * **Run any problem file**:
   ```bash
-  pnpm exec tsx "<path-to-file>"
+  bun "<path-to-file>"
   # Examples:
-  # pnpm exec tsx "NeetCode150/10.Heap-Priority-Queue/1.kth-largest-element-in-a-stream.ts"
-  # pnpm exec tsx "NeetCode150/7.Trees/1.invert-binary-tree.ts"
-  ```
-* **Run framework test suite**:
-  ```bash
-  pnpm test
+  # bun "NeetCode150/10.Heap-Priority-Queue/1.kth-largest-element-in-a-stream.ts"
+  # bun "NeetCode150/7.Trees/1.invert-binary-tree.ts"
   ```
 * **CLI helper scripts**:
-  * `pnpm new`: Interactively scaffolds a new solution file, auto-detecting the most recently modified directory, calculating the next problem number, and parsing test cases from clipboard.
-  * `pnpm template [file]`: Applies/replaces boilerplate template into an existing file.
-  * `pnpm populate [file]`: Appends parsed LeetCode test cases from clipboard into `runTests` or `runClassTests`.
-  * `pnpm title [input]`: Formats problem title and copies slug to clipboard.
+  * `bun new` (or `bunx dsa new`): Interactively scaffolds a new solution file, auto-detecting the most recently modified directory, calculating the next problem number, and parsing test cases from clipboard.
+  * `bun template [file]` (or `bunx dsa template [file]`): Applies/replaces boilerplate template into an existing file.
+  * `bun populate [file]` (or `bunx dsa populate [file]`): Appends parsed LeetCode test cases from clipboard into `runTests` or `runClassTests`.
 
 ---
 
 ## 📦 Imports & Subpaths
 
-TypeScript path aliases are configured in `package.json` and `tsconfig.json`:
+All runner, data structure, and utility imports come from the `dsa-runner` package:
 
 ```typescript
-import { runTests, runClassTests, runCompare } from "#runner";
-import { TreeNode, createBinaryTree } from "#ds/tree.js";
-import { ListNode, createLinkedList, createCyclicLinkedList } from "#ds/linked-list.js";
-import { GraphNode, createGraph } from "#ds/graph.js";
-import { MinPriorityQueue, MaxPriorityQueue, PriorityQueue, MinHeap, MaxHeap } from "#ds/heap.js";
-import { smartCompare, compareUnorderedArrays } from "#utils/compare.js";
+import { runTests, runClassTests, runCompare } from "dsa-runner";
+import { TreeNode, createBinaryTree } from "dsa-runner/ds/tree.js";
+import { ListNode, createLinkedList, createCyclicLinkedList } from "dsa-runner/ds/linked-list.js";
+import { GraphNode, createGraph } from "dsa-runner/ds/graph.js";
+import { MinPriorityQueue, MaxPriorityQueue, PriorityQueue, MinHeap, MaxHeap } from "dsa-runner/ds/heap.js";
+import { smartCompare, compareUnorderedArrays } from "dsa-runner/utils/compare.js";
 ```
 
 ---

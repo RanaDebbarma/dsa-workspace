@@ -1,4 +1,4 @@
-import { runTests } from "#runner";
+import { runTests } from "dsa-runner";
 
 function containsDuplicate(nums: number[]): boolean {
   const seen = new Set<number>();

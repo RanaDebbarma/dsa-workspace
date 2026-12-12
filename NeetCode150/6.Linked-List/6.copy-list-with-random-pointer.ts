@@ -1,5 +1,5 @@
-import { runTests } from "#runner";
-import { Node, createRandomList } from "#ds/linked-list.js";
+import { runTests } from "dsa-runner";
+import { Node, createRandomList } from "dsa-runner/ds/linked-list.js";
 
 // LeetCode 138
 

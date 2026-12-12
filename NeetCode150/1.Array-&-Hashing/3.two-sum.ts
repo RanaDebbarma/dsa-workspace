@@ -1,4 +1,4 @@
-import { runTests } from "#runner";
+import { runTests } from "dsa-runner";
 
 function twoSum(nums: number[], target: number): number[] {
   const seen = new Map<number, number>();

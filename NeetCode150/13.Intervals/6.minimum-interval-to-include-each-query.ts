@@ -1,6 +1,6 @@
-import { MinPriorityQueue } from "#ds/heap.js";
-import { runCompare, runTests, TestCase } from "#runner";
-import { stressCases } from "#utils/gen.js";
+import { MinPriorityQueue } from "dsa-runner/ds/heap.js";
+import { runCompare, runTests, TestCase } from "dsa-runner";
+import { stressCases } from "dsa-runner/utils/gen.js";
 
 // LeetCode 1851
 

@@ -1,4 +1,4 @@
-import { runTests } from "#runner";
+import { runTests } from "dsa-runner";
 
 // O(n) time and space complexity
 // function isPalindrome(s: string) {

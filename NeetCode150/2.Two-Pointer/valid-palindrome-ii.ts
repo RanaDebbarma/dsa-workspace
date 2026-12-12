@@ -1,4 +1,4 @@
-import { runTests } from "#runner";
+import { runTests } from "dsa-runner";
 
 function validPalindrome(s: string): boolean {
   let l = 0;

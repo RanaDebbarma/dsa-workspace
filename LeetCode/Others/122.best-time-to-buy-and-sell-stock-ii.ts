@@ -1,4 +1,4 @@
-import { runTests } from "#runner";
+import { runTests } from "dsa-runner";
 
 function maxProfit(prices: number[]): number {
   let totalProfit = 0;

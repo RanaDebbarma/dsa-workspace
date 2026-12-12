@@ -2,16 +2,8 @@
   "compilerOptions": {
     "strict": true,
     "moduleDetection": "force",
-    "types": ["node"],
-    "moduleResolution": "NodeNext",
-    "module": "NodeNext",
-    "paths": {
-      "#ds/*": ["./src/ds/*"],
-      "#runner": ["./src/runner/index.ts"],
-      "#runner/*": ["./src/runner/*"],
-      "#utils/*": ["./src/utils/*"],
-      "#render/*": ["./src/render/*"],
-      "#cli/*": ["./src/cli/*"]
-    }
+    "moduleResolution": "bundler",
+    "module": "Preserve",
+    "noEmit": true
   }
 }

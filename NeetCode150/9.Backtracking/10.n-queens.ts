@@ -1,4 +1,4 @@
-import { matrixToString, runTests } from "#runner";
+import { matrixToString, runTests } from "dsa-runner";
 
 // LeetCode 51
 

@@ -1,4 +1,4 @@
-import { runTests } from "#runner";
+import { runTests } from "dsa-runner";
 
 function isAnagram(s: string, t: string): boolean {
   if (s.length !== t.length) return false;

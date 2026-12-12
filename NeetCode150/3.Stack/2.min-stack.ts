@@ -1,4 +1,4 @@
-import { runClassTests } from "#runner";
+import { runClassTests } from "dsa-runner";
 
 class MinStack {
   #stack: number[] = [];

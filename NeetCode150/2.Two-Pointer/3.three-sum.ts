@@ -1,4 +1,4 @@
-import { runTests } from "#runner";
+import { runTests } from "dsa-runner";
 
 // function threeSum(nums: number[]): number[][] {
 //   const result: number[][] = [];

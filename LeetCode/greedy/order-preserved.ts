@@ -1,4 +1,4 @@
-import { runCompare, runTests, TestCase } from "#runner";
+import { runCompare, runTests, TestCase } from "dsa-runner";
 
 // time: O(n + m)
 // space: O(n)

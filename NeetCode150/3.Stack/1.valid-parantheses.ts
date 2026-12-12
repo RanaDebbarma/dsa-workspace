@@ -1,4 +1,4 @@
-import { runTests, TestCase } from "#runner";
+import { runTests, TestCase } from "dsa-runner";
 
 function isValid(s: string): boolean {
   // if length is odd it returns

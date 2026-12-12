@@ -1,4 +1,4 @@
-import { runTests } from "#runner";
+import { runTests } from "dsa-runner";
 // LeetCode 424
 
 // BruteForce o(n^2) time and o(n) space

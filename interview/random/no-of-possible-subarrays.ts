@@ -25,7 +25,7 @@ Example:
 Follow-up: Can you solve this in $O(n)$ time complexity using two monotonic deques?
 */
 
-import { runCompare, runTests, TestCase } from "#runner";
+import { runCompare, runTests, TestCase } from "dsa-runner";
 
 function subArrays(nums: number[], k: number): number {
   const n = nums.length;

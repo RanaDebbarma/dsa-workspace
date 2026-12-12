@@ -1,4 +1,4 @@
-import { runTests } from "#runner";
+import { runTests } from "dsa-runner";
 
 // O(nlogn) due to sorting
 // function topKFrequent(nums: number[], k: number): number[] {

@@ -1,4 +1,6 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
+import { serializeForDisplay } from "dsa-runner/render/display.js";
+import { stressCase } from "dsa-runner/utils/gen.js";
 
 // LeetCode 1143
 
@@ -28,14 +30,14 @@ function lowestCommonSubsequence_TDM(text1: string, text2: string): number {
   const n = text1.length;
   const m = text2.length;
 
-  const memo = Array.from({ length: n }, () => Array(m).fill(-1));
+  const memo = Array.from({ length: n }, () => Array(m));
 
   return dfs(0, 0);
 
   function dfs(s1: number, s2: number): number {
     if (s1 >= n || s2 >= m) return 0;
 
-    if (memo[s1][s2] !== -1) return memo[s1][s2];
+    if (memo[s1][s2] !== undefined) return memo[s1][s2];
 
     if (text1[s1] === text2[s2]) {
       return (memo[s1][s2] = 1 + dfs(s1 + 1, s2 + 1));
@@ -46,9 +48,10 @@ function lowestCommonSubsequence_TDM(text1: string, text2: string): number {
 }
 
 // ────────────────────────────────────────────────────────────────────────────
-// Bottom-up tabulation
+// Bottom-up tabulation (reverse loop/ suffix LCS)
 // Time: O(m * n), Space: O(n * m)
-function lowestCommonSubsequence_BUT(text1: string, text2: string): number {
+// How much LCS can I build from these positions onward?
+function lowestCommonSubsequence_BUTR(text1: string, text2: string): number {
   const n = text1.length;
   const m = text2.length;
 
@@ -68,6 +71,81 @@ function lowestCommonSubsequence_BUT(text1: string, text2: string): number {
 }
 
 // ────────────────────────────────────────────────────────────────────────────
+// Bottom-up tabulation (forward loop/ prefix LCS)
+// Time: O(m * n), Space: O(n * m)
+// What's the LCS we've managed to build using these prefixes?
+function lowestCommonSubsequence_BUTF(text1: string, text2: string): number {
+  const n = text1.length;
+  const m = text2.length;
+
+  const dp = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
+
+  for (let r = 1; r <= n; r++) {
+    for (let c = 1; c <= m; c++) {
+      // string idx start from 0
+      if (text1[r - 1] === text2[c - 1]) {
+        dp[r][c] = 1 + dp[r - 1][c - 1];
+      } else {
+        dp[r][c] = Math.max(dp[r - 1][c], dp[r][c - 1]);
+      }
+    }
+  }
+
+  // console.log(
+  //   serializeForDisplay(dp, {
+  //     forceGrid: true,
+  //     rowLabels: [0, ...text1],
+  //     colLabels: [0, ...text2],
+  //   }),
+  // ); // debug
+
+  return dp[n][m];
+}
+
+// ────────────────────────────────────────────────────────────────────────────
+// Bottom-up tabulation (Space Optimized/ 1-D array)
+// Time: O(m * n), Space: O(m)
+function lowestCommonSubsequence_SO(text1: string, text2: string): number {
+  const n = text1.length;
+  const m = text2.length;
+
+  let prev = Array(m + 1).fill(0);
+  let curr = Array(m + 1).fill(0);
+
+  // // debug start
+  // console.log(
+  //   serializeForDisplay(prev, {
+  //     forceGrid: true,
+  //     rowLabels: [0],
+  //     colLabels: [0, ...text2],
+  //   }),
+  // ); // debug end
+
+  for (let r = 1; r <= n; r++) {
+    for (let c = 1; c <= m; c++) {
+      if (text1[r - 1] === text2[c - 1]) {
+        curr[c] = 1 + prev[c - 1];
+      } else {
+        curr[c] = Math.max(curr[c - 1], prev[c]);
+      }
+    }
+
+    [prev, curr] = [curr, prev];
+    curr.fill(0);
+
+    // // debug start
+    // console.log(
+    //   serializeForDisplay(prev, {
+    //     forceGrid: true,
+    //     rowLabels: [text1[r - 1]],
+    //   }),
+    // ); // debug end
+  }
+
+  return prev[m];
+}
+
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof lowestCommonSubsequence_BF>[] = [
   { input: ["abcde", "ace"], output: 3 },
   { input: ["abc", "abc"], output: 3 },
@@ -80,15 +158,21 @@ const cases: TestCase<typeof lowestCommonSubsequence_BF>[] = [
   { input: ["abc", "bac"], output: 2 },
   { input: ["a", "aa"], output: 1 },
   { input: ["abcz", "zabc"], output: 3 },
-  { input: ["zabc", "abcz"], output: 3 },
+
+  stressCase(
+    lowestCommonSubsequence_SO,
+    (rng) => [rng.string(1000), rng.string(1000)],
+    { seed: 10, hideLogs: true, showStringInput: false },
+  ),
 ];
 
-runTests(lowestCommonSubsequence_TDM, cases);
+runTests(lowestCommonSubsequence_SO, cases);
 runCompare(
   [
-    lowestCommonSubsequence_BF,
+    // lowestCommonSubsequence_BF,
     lowestCommonSubsequence_TDM,
-    lowestCommonSubsequence_BUT,
+    lowestCommonSubsequence_BUTF,
+    lowestCommonSubsequence_SO,
   ],
   cases,
 );

@@ -1,4 +1,5 @@
 import { runCompare, runTests, type TestCase } from "dsa-runner";
+import { stressCase } from "dsa-runner/utils/gen.js";
 
 // LeetCode 53
 
@@ -53,11 +54,6 @@ function maxSubarray_KA(nums: number[]): number {
   return maxSum;
 }
 
-const range = { min: 1, max: 1000 };
-const bigInput = Array.from({ length: 1000 }, () =>
-  Math.floor(Math.random() * (range.max - range.min) + range.min),
-);
-
 // ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof maxSubarray_KA>[] = [
   { input: [[-2, 1, -3, 4, -1, 2, 1, -5, 4]], output: 6 },
@@ -66,12 +62,12 @@ const cases: TestCase<typeof maxSubarray_KA>[] = [
   { input: [[2, -3, 4, -2, 2, 1, -1, 4]], output: 8 },
   { input: [[-1]], output: -1 },
 
-  // big input
-  {
-    input: [bigInput],
-    output: maxSubarray_KA(bigInput),
-    showStringInput: false,
-  },
+  // stressTest
+  stressCase(
+    maxSubarray_KA,
+    (rng) => [rng.array(1000, () => rng.int(0, 1000))],
+    { seed: 1, showStringInput: false },
+  ),
 ];
 
 runTests(maxSubarray_KA, cases);

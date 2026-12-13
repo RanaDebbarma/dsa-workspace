@@ -104,8 +104,13 @@ function lowestCommonSubsequence_BUTF(text1: string, text2: string): number {
 
 // ────────────────────────────────────────────────────────────────────────────
 // Bottom-up tabulation (Space Optimized/ 1-D array)
-// Time: O(m * n), Space: O(m)
+// Time: O(m * n), Space: O(min(m,n))
 function lowestCommonSubsequence_SO(text1: string, text2: string): number {
+  // Keep the shorter string in the column dimension.
+  if (text1.length < text2.length) {
+    [text1, text2] = [text2, text1];
+  }
+
   const n = text1.length;
   const m = text2.length;
 
@@ -147,8 +152,13 @@ function lowestCommonSubsequence_SO(text1: string, text2: string): number {
 
 // ────────────────────────────────────────────────────────────────────────────
 // Bottom-up tabulation (Optimal/ 1-D array)
-// Time: O(m * n), Space: O(m)
+// Time: O(m * n), Space: O(min(m,n))
 function lowestCommonSubsequence_OPT(text1: string, text2: string): number {
+  // Keep the shorter string in the column dimension.
+  if (text1.length < text2.length) {
+    [text1, text2] = [text2, text1];
+  }
+
   const n = text1.length;
   const m = text2.length;
 

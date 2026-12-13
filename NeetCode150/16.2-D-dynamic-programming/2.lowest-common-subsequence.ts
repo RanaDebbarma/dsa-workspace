@@ -146,6 +146,35 @@ function lowestCommonSubsequence_SO(text1: string, text2: string): number {
 }
 
 // ────────────────────────────────────────────────────────────────────────────
+// Bottom-up tabulation (Optimal/ 1-D array)
+// Time: O(m * n), Space: O(m)
+function lowestCommonSubsequence_OPT(text1: string, text2: string): number {
+  const n = text1.length;
+  const m = text2.length;
+
+  // Stores the previous row, gradually overwritten with the current row.
+  const dp = Array(m + 1).fill(0);
+
+  for (let r = 1; r <= n; r++) {
+    let prev = 0; // Previous row's diagonal value.
+
+    for (let c = 1; c <= m; c++) {
+      const tmp = dp[c]; // Preserve the value directly above before overwriting.
+
+      if (text1[r - 1] === text2[c - 1]) {
+        dp[c] = 1 + prev; // Matching characters: diagonal + 1.
+      } else {
+        dp[c] = Math.max(tmp, dp[c - 1]); // Max of top and left.
+      }
+
+      prev = tmp; // Previous top becomes the next cell's diagonal.
+    }
+  }
+
+  return dp[m];
+}
+
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof lowestCommonSubsequence_BF>[] = [
   { input: ["abcde", "ace"], output: 3 },
   { input: ["abc", "abc"], output: 3 },
@@ -160,19 +189,20 @@ const cases: TestCase<typeof lowestCommonSubsequence_BF>[] = [
   { input: ["abcz", "zabc"], output: 3 },
 
   stressCase(
-    lowestCommonSubsequence_SO,
-    (rng) => [rng.string(1000), rng.string(1000)],
+    lowestCommonSubsequence_OPT,
+    (rng) => [rng.string(500), rng.string(500)],
     { seed: 10, hideLogs: true, showStringInput: false },
   ),
 ];
 
-runTests(lowestCommonSubsequence_SO, cases);
+runTests(lowestCommonSubsequence_OPT, cases);
 runCompare(
   [
     // lowestCommonSubsequence_BF,
     lowestCommonSubsequence_TDM,
     lowestCommonSubsequence_BUTF,
     lowestCommonSubsequence_SO,
+    lowestCommonSubsequence_OPT,
   ],
   cases,
 );

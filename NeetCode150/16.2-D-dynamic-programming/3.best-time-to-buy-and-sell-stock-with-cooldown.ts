@@ -121,9 +121,48 @@ function maxProfit_BUT(prices: number[]): number {
 }
 
 // ────────────────────────────────────────────────────────────────────────────
-// Optimal
+// Bottom-Up Space Optimization
+// Time: O(n), Space: O(1)
+
+// function maxProfit_OPT(prices: number[]): number {
+//   let prev2NotHolding = 0;
+//   let prevNotHolding = 0;
+//   let prevHolding = -Infinity;
+
+//   for (const price of prices) {
+//     // Preserve dp[i - 1][0] before updating the current states.
+//     const prev = prevNotHolding;
+
+//     // NOT HOLDING: Skip today or sell today.
+//     prevNotHolding = Math.max(prevNotHolding, prevHolding + price);
+
+//     // HOLDING: Keep holding or buy today.
+//     // Use dp[i - 2][0] to enforce the one-day cooldown.
+//     prevHolding = Math.max(prevHolding, prev2NotHolding - price);
+
+//     // Advance the state from two days ago.
+//     prev2NotHolding = prev;
+//   }
+
+//   // Finish without holding a stock.
+//   return prevNotHolding;
+// }
+
+// concise
 function maxProfit_OPT(prices: number[]): number {
-  return 0;
+  let prevCash = 0; // Max cash 2 days ago (dp[i - 2], eligible to buy)
+  let cash = 0; // Max cash yesterday / today (dp[i - 1] -> dp[i])
+  let holding = -Infinity; // Max profit while holding a stock
+
+  for (const price of prices) {
+    const yesterdayCash = cash;
+
+    cash = Math.max(cash, holding + price); // Rest or sell
+    holding = Math.max(holding, prevCash - price); // Hold or buy using pre-cooldown cash
+    prevCash = yesterdayCash; // Shift window forward
+  }
+
+  return cash;
 }
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -137,4 +176,4 @@ const cases: TestCase<typeof maxProfit_OPT>[] = [
 ];
 
 runTests(maxProfit_BUT, cases);
-runCompare([maxProfit_BFB, maxProfit_TDM, maxProfit_BUT], cases);
+runCompare([maxProfit_BFB, maxProfit_TDM, maxProfit_BUT, maxProfit_OPT], cases);

@@ -41,8 +41,37 @@ function coinChange_BFS(coins: number[], amount: number): number {
 // Bottom-Up + tabulation
 // Time: O(A * C), Space: O(A)
 // (A = amount, C = coins.length)
-function coinChange_BUT(coins: number[], amount: number): number {
+function coinChange_TDM(coins: number[], amount: number): number {
+  // amount + 1 acts like infinity
+  const memo = Array(amount + 1);
+  return dfs(amount);
 
+  function dfs(rem: number): number {
+    if (rem < 0) return -1;
+    if (rem === 0) return 0;
+
+    if (memo[rem] !== undefined) return memo[rem];
+
+    let minCoins = Infinity;
+
+    // Try every coin and recursively find the 
+    // minimum for the remaining amount
+    for (const coin of coins) {
+      const res = dfs(rem - coin);
+      if (res >= 0 && res < minCoins) {
+        minCoins = res + 1;
+      }
+    }
+
+    return (memo[rem] = minCoins === Infinity ? -1 : minCoins);
+  }
+}
+
+// ────────────────────────────────────────────────────────────────────────────
+// Bottom-Up + tabulation
+// Time: O(A * C), Space: O(A)
+// (A = amount, C = coins.length)
+function coinChange_BUT(coins: number[], amount: number): number {
   // amount + 1 acts like infinity
   const dp = Array(amount + 1).fill(amount + 1);
   dp[0] = 0;
@@ -66,5 +95,5 @@ const cases: TestCase<typeof coinChange_BUT>[] = [
   { input: [[2, 6, 8], 99], output: -1 },
 ];
 
-runTests(coinChange_BUT, cases);
-runCompare([coinChange_BFS, coinChange_BUT], cases);
+runTests(coinChange_TDM, cases);
+runCompare([coinChange_BFS, coinChange_TDM, coinChange_BUT], cases);

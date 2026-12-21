@@ -4,8 +4,8 @@
   "workspaces": {
     "": {
       "name": "dsa-workspace",
-      "dependencies": {
-        "dsa-runner": "^1.0.0",
+      "devDependencies": {
+        "dsa-runner": "^1.1.0",
       },
     },
   },
@@ -16,7 +16,7 @@
 
     "chalk": ["chalk@5.6.2", "", {}, "sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA=="],
 
-    "dsa-runner": ["dsa-runner@1.0.0", "", { "dependencies": { "@clack/prompts": "^1.7.0", "chalk": "^5.6.2" }, "bin": { "dsa": "dist/cli/index.js" } }, "sha512-8Mog+WGpA0Lj/rmLHsjohL9ybzE2FhmjOJYIgnq6xWurPzq0JVqxO5QXy3+OQ+1fT3+8Hu3SRQ8Oaku6Iaq1Jg=="],
+    "dsa-runner": ["dsa-runner@1.1.0", "", { "dependencies": { "@clack/prompts": "^1.7.0", "chalk": "^5.6.2" }, "bin": { "dsa": "dist/cli/index.js" } }, "sha512-Xbm3FJc8VS9bBRKWXshFqPp/X9WDwVS2Od0VRxTkYCuTxSHAPOr4/OWDDBgQHU0uoAsM6WwmgXhMY+Yi3UiKWg=="],
 
     "fast-string-truncated-width": ["fast-string-truncated-width@3.0.3", "", {}, "sha512-0jjjIEL6+0jag3l2XWWizO64/aZVtpiGE3t0Zgqxv0DPuxiMjvB3M24fCyhZUO4KomJQPj3LTSUnDP3GpdwC0g=="],
 

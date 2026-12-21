@@ -7,8 +7,7 @@
     "populate": "dsa populate",
     "template": "dsa template"
   },
-  "dependencies": {
-    "dsa-runner": "^1.0.0"
-  },
-  "devDependencies": {}
+  "devDependencies": {
+    "dsa-runner": "^1.1.0"
+  }
 }

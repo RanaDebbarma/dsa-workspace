@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "target": "ESNext",
     "strict": true,
     "moduleDetection": "force",
     "moduleResolution": "bundler",

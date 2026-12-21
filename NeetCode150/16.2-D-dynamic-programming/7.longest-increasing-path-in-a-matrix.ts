@@ -2,6 +2,7 @@ import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 329
 
+// ────────────────────────────────────────────────────────────────────────────
 // Brute-Force
 // Time: 	O(N²), Space: O(N)
 // N = ROW x COL
@@ -49,6 +50,7 @@ function longestIncreasingPath_BF(matrix: number[][]): number {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Top-Down-Memoization
 // Time: 	O(N), Space: O(N)
 // N = ROW x COL
@@ -100,11 +102,13 @@ function longestIncreasingPath_TDM(matrix: number[][]): number {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Optimal
 function longestIncreasingPath_OPT(matrix: number[][]): number {
   return 0;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof longestIncreasingPath_OPT>[] = [
   {
     input: [

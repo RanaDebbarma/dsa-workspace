@@ -3,6 +3,7 @@ import { stressCase } from "dsa-runner/utils/gen.js";
 
 // LeetCode 312
 
+// ────────────────────────────────────────────────────────────────────────────
 // Brute-Force
 // Time: O(n!) | Space: O(n)
 function maxCoins_BF(nums: number[]): number {
@@ -32,11 +33,12 @@ function maxCoins_BF(nums: number[]): number {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Top-Down Memoization / Interval DP
 // Time: O(N^3) | Space: O(N^2) memo + O(N) stack
 function maxCoins_TDM(nums: number[]): number {
   // Pad with unpopped 1-walls at both ends
-  const balloons = [1, ...nums, 1]; 
+  const balloons = [1, ...nums, 1];
   const size = balloons.length;
 
   // -1 sentinel (0 is a valid answer if nums has 0s)
@@ -47,7 +49,7 @@ function maxCoins_TDM(nums: number[]): number {
   // Max coins from bursting balloons STRICTLY inside (left, right)
   function burst(left: number, right: number): number {
     // No balloons left between the walls
-    if (right - left <= 1) return 0; 
+    if (right - left <= 1) return 0;
 
     const cached = memo[left][right];
     if (cached !== -1) return cached;
@@ -66,11 +68,13 @@ function maxCoins_TDM(nums: number[]): number {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Optimal
 function maxCoins_OPT(nums: number[]): number {
   return 0;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof maxCoins_OPT>[] = [
   { input: [[3, 1, 5, 8]], output: 167 },
   { input: [[1, 5]], output: 10 },

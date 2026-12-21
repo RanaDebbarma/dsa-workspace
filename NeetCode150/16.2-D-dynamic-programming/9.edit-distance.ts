@@ -2,6 +2,7 @@ import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 72
 
+// ────────────────────────────────────────────────────────────────────────────
 // Brute-Force
 // Time: O(3^N), Space: O(N)
 // N = len1 + len2
@@ -24,6 +25,7 @@ function minDistance_BF(word1: string, word2: string): number {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Top-Down-Memoization
 // Time: O(N), Space: O(N)
 // N = len1 x len2
@@ -52,11 +54,13 @@ function minDistance_TDM(word1: string, word2: string): number {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Optimal
 function minDistance_OPT(word1: string, word2: string): number {
   return 0;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof minDistance_OPT>[] = [
   { input: ["horse", "ros"], output: 3 },
   { input: ["intention", "execution"], output: 5 },

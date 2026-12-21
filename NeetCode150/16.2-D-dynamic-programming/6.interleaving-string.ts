@@ -3,6 +3,7 @@ import { stressCase } from "dsa-runner/utils/gen.js";
 
 // LeetCode 97
 
+// ────────────────────────────────────────────────────────────────────────────
 // Brute-Force
 // Time: O(2^n), Space: O(n)
 function isInterLeave_BF(s1: string, s2: string, s3: string): boolean {
@@ -26,6 +27,7 @@ function isInterLeave_BF(s1: string, s2: string, s3: string): boolean {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Top-Down-Memoization
 // Time: O(l1 * l2), Space: O(l1 * l2)
 function isInterLeave_TDM(s1: string, s2: string, s3: string): boolean {
@@ -55,11 +57,13 @@ function isInterLeave_TDM(s1: string, s2: string, s3: string): boolean {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Optimal
 function isInterLeave_OPT(s1: string, s2: string, s3: string): boolean {
   return false;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof isInterLeave_OPT>[] = [
   { input: ["aabcc", "dbbca", "aadbbcbcac"], output: true },
   { input: ["aabcc", "dbbca", "aadbbbaccc"], output: false },

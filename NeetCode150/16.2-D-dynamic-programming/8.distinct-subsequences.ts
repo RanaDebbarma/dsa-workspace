@@ -3,6 +3,7 @@ import { stressCase } from "dsa-runner/utils/gen.js";
 
 // LeetCode 115
 
+// ────────────────────────────────────────────────────────────────────────────
 // Brute-Force
 // Time: O(2^m), Space: O(m)
 function numDistinct_BF(s: string, t: string): number {
@@ -27,6 +28,7 @@ function numDistinct_BF(s: string, t: string): number {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Top-Down-Memoization
 // Time: O(m * n), Space: O(m * n)
 function numDistinct_TDM(s: string, t: string): number {
@@ -55,11 +57,13 @@ function numDistinct_TDM(s: string, t: string): number {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Optimal
 function numDistinct_OPT(s: string, t: string): number {
   return 0;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof numDistinct_OPT>[] = [
   { input: ["rabbbit", "rabbit"], output: 3 },
   { input: ["babgbag", "bag"], output: 5 },

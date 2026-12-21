@@ -2,6 +2,7 @@ import { runCompare, runTests, type TestCase } from "dsa-runner";
 
 // LeetCode 494
 
+// ────────────────────────────────────────────────────────────────────────────
 // Brute-Force
 // Time: O(2^n), Space: O(n)
 function findTargetSumWays_BF(nums: number[], target: number): number {
@@ -22,6 +23,7 @@ function findTargetSumWays_BF(nums: number[], target: number): number {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Top-Down Memoization
 // Time: O(n * S), Space: O(n * S)
 // S = sum of all elements in nums
@@ -54,11 +56,13 @@ function findTargetSumWays_TDM(nums: number[], target: number): number {
   }
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 // Optimal
 function findTargetSumWays_OPT(nums: number[], target: number): number {
   return 0;
 }
 
+// ────────────────────────────────────────────────────────────────────────────
 const cases: TestCase<typeof findTargetSumWays_OPT>[] = [
   { input: [[1, 1, 1, 1, 1], 3], output: 5 },
   { input: [[2, 2, 2], 2], output: 3 },

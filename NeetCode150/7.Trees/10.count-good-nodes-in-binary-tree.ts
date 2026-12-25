@@ -1,4 +1,4 @@
-import { runTests, type TestCase } from "dsa-runner";
+import { runCompare, runTests, type TestCase } from "dsa-runner";
 import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 
 // LeetCode 1448
@@ -6,7 +6,7 @@ import { createBinaryTree, TreeNode } from "dsa-runner/ds/tree.js";
 // DFS
 // Time: O(n), Space: O(h)
 // (h = tree height)
-function goodNodes(root: TreeNode | null): number {
+function goodNodes_1(root: TreeNode | null): number {
   let numberOfGoodNodes = 0;
 
   dfs(root, -Infinity);
@@ -23,7 +23,24 @@ function goodNodes(root: TreeNode | null): number {
   }
 }
 
-const cases: TestCase<typeof goodNodes>[] = [
+function goodNodes_2(root: TreeNode | null): number {
+  if (!root) return 0;
+
+  return dfs(root, -Infinity);
+
+  function dfs(node: TreeNode | null, maxSoFar: number): number {
+    if (!node) return 0;
+
+    const nextMax = Math.max(maxSoFar, node.val);
+    const next = dfs(node.left, nextMax) + dfs(node.right, nextMax);
+
+    if (maxSoFar <= node.val) {
+      return 1 + next;
+    } else return next;
+  }
+}
+
+const cases: TestCase<typeof goodNodes_1>[] = [
   {
     input: [createBinaryTree([3, 1, 4, 3, null, 1, 5])],
     output: 4,
@@ -38,4 +55,5 @@ const cases: TestCase<typeof goodNodes>[] = [
   },
 ];
 
-runTests(goodNodes, cases, { visualizeInput: true });
+runTests(goodNodes_2, cases, { visualizeInput: true });
+runCompare([goodNodes_1, goodNodes_2], cases);

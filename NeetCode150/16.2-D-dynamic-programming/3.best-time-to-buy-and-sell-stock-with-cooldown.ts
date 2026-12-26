@@ -54,16 +54,13 @@ function maxProfit_BFB(prices: number[]): number {
 // Time: O(n), Space: O(n)
 function maxProfit_TDM(prices: number[]): number {
   const n = prices.length;
-
   const memo = Array.from({ length: n }, () => Array(2));
-
   return dfs(0, false);
 
   function dfs(i: number, holding: boolean): number {
     if (i >= n) return 0;
 
     const bIdx = Number(holding);
-
     if (memo[i][bIdx] !== undefined) return memo[i][bIdx];
 
     const price = prices[i];
@@ -81,6 +78,34 @@ function maxProfit_TDM(prices: number[]): number {
       dfs(i + 1, true) - price,
       dfs(i + 1, holding),
     ));
+  }
+}
+
+// ────────────────────────────────────────────────────────────────────────────
+// TDM (clean readable)
+// Time: O(n) | Space: O(n)
+function maxProfit(prices: number[]): number {
+  const days = prices.length;
+  const memo: number[][] = Array.from({ length: days }, () => Array(2));
+  return dfs(0, false);
+
+  function dfs(i: number, haveStock: boolean): number {
+    if (i >= days) return 0;
+
+    // memo index
+    const mIdx = haveStock ? 1 : 0;
+    const cached = memo[i][mIdx];
+    if (cached !== undefined) return cached;
+
+    if (!haveStock) {
+      const buy = -prices[i] + dfs(i + 1, true);
+      const skip = dfs(i + 1, false);
+      return (memo[i][mIdx] = Math.max(buy, skip));
+    }
+
+    const sell = prices[i] + dfs(i + 2, false);
+    const skip = dfs(i + 1, true);
+    return (memo[i][mIdx] = Math.max(sell, skip));
   }
 }
 

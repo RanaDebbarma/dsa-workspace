@@ -82,8 +82,22 @@ runClassTests(MyClass, [
     operations: ["MyClass", "methodA", "methodB"],
     args: [[/* constructor args */], [/* methodA args */], [/* methodB args */]],
     expected: [null, expectedA, expectedB],
+    // unordered?: boolean;
+    // hideLogs?: boolean;
+    // onStep?: (ctx: ClassStepContext) => void;
   },
-]);
+], {
+  // ClassTestOptions (all optional):
+  // showHeader?: boolean;       // Default: true
+  // unordered?: boolean;        // Default: false
+  // showHint?: boolean;         // Default: true (when showDiff: true)
+  // hideLogs?: boolean;         // Default: false
+  // onlyFailedLogs?: boolean;   // Default: false
+  // onStep?: (ctx: ClassStepContext) => void; // Runs after each step in its own log-capture block
+  // showStepTime?: boolean;     // Default: false
+  // failuresOnly?: boolean;     // Default: false
+  // showDiff?: boolean;         // Default: false
+});
 ```
 
 ### 3. Comparing Multiple Implementations (`runCompare` / `runTests`)

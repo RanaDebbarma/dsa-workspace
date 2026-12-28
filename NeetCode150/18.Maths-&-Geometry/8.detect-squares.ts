@@ -76,7 +76,7 @@ runClassTests(DetectSquares, [
       "count",
       "add",
       "count",
-
+      // edge
       "add",
       "add",
       "add",
@@ -91,12 +91,40 @@ runClassTests(DetectSquares, [
       [[14, 8]],
       [[11, 2]],
       [[11, 10]],
-
+      // edge
       [[3, 10]],
       [[3, 10]],
       [[3, 10]],
       [[11, 10]],
     ],
-    expected: [null, null, null, null, 1, 0, null, 2, null, null, null, 8],
+    expected: [
+      null,
+      null,
+      null,
+      null,
+      1,
+      0,
+      null,
+      2,
+      // edege
+      null,
+      null,
+      null,
+      8,
+    ],
+    onStep: (() => {
+      const points: [number, number][] = [];
+      return ({ op, args, result, isConstructor }) => {
+        if (isConstructor) {
+          points.length = 0;
+          return;
+        }
+        if (op === "add") {
+          points.push(args[0] as [number, number]);
+        } else if (op === "count" && points.length > 0) {
+          console.log(serializeForDisplay(points, { visualizeAs: "plane" }));
+        }
+      };
+    })(),
   },
 ]);
